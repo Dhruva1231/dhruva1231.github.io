@@ -1,119 +1,4 @@
 {
-  "andrews-bald": [
-    {
-      "src": "andrews-bald/IMG_3093-poster.jpg",
-      "video": "andrews-bald/IMG_3093.mp4",
-      "duration": 12,
-      "aspect": 1.78,
-      "caption": null
-    },
-    {
-      "src": "andrews-bald/IMG_3161.jpg",
-      "caption": null
-    },
-    {
-      "src": "andrews-bald/IMG_3076.jpg",
-      "live": "andrews-bald/IMG_3076.mp4",
-      "caption": null
-    }
-  ],
-  "atl": [
-    {
-      "src": "atl/IMG_1691.jpg",
-      "live": "atl/IMG_1691.mp4",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_3612.jpg",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_5665.jpg",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_1858.jpg",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_5661.jpg",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_3890.jpg",
-      "live": "atl/IMG_3890.mp4",
-      "caption": null
-    },
-    {
-      "src": "atl/IMG_3891.jpg",
-      "live": "atl/IMG_3891.mp4",
-      "caption": null
-    }
-  ],
-  "black-rock": [
-    {
-      "src": "black-rock/IMG_3910.jpg",
-      "caption": null
-    },
-    {
-      "src": "black-rock/IMG_1130.jpg",
-      "live": "black-rock/IMG_1130.mp4",
-      "caption": null
-    }
-  ],
-  "drive-home": [
-    {
-      "src": "drive-home/IMG_4498.jpg",
-      "live": "drive-home/IMG_4498.mp4",
-      "caption": null
-    }
-  ],
-  "elk": [
-    {
-      "src": "elk/IMG_3704-poster.jpg",
-      "video": "elk/IMG_3704.mp4",
-      "duration": 15,
-      "aspect": 1.78,
-      "caption": null
-    },
-    {
-      "src": "elk/IMG_2944.jpg",
-      "live": "elk/IMG_2944.mp4",
-      "caption": null
-    },
-    {
-      "src": "elk/IMG_3717-poster.jpg",
-      "video": "elk/IMG_3717.mp4",
-      "duration": 9,
-      "aspect": 1.78,
-      "caption": null
-    }
-  ],
-  "gorge-floor": [
-    {
-      "src": "gorge-floor/IMG_9571.jpg",
-      "caption": null
-    },
-    {
-      "src": "gorge-floor/1eb4f76b-f809-47e2-a243-aed25e213a3f.jpg",
-      "caption": null
-    },
-    {
-      "src": "gorge-floor/IMG_9577.jpg",
-      "caption": null
-    }
-  ],
-  "kuwohi": [
-    {
-      "src": "kuwohi/IMG_4155.jpg",
-      "caption": null
-    },
-    {
-      "src": "kuwohi/IMG_3066.jpg",
-      "live": "kuwohi/IMG_3066.mp4",
-      "caption": null
-    }
-  ],
   "lake-dock": [
     {
       "src": "lake-dock/IMG_9276 2.jpg",
@@ -129,13 +14,6 @@
     },
     {
       "src": "lake-dock/IMG_9287.jpg",
-      "caption": null
-    }
-  ],
-  "newfound-gap": [
-    {
-      "src": "newfound-gap/IMG_3616.jpg",
-      "live": "newfound-gap/IMG_3616.mp4",
       "caption": null
     }
   ],
@@ -157,20 +35,6 @@
       "caption": null
     }
   ],
-  "pickleball": [],
-  "rabun-bald": [
-    {
-      "src": "rabun-bald/IMG_1127.jpg",
-      "live": "rabun-bald/IMG_1127.mp4",
-      "caption": null
-    }
-  ],
-  "roadtrip-up": [
-    {
-      "src": "roadtrip-up/8AE66026-4FDE-4D04-AD23-494776B915EE.jpg",
-      "caption": null
-    }
-  ],
   "rock-falls": [
     {
       "src": "rock-falls/IMG_9297 2.jpg",
@@ -186,13 +50,6 @@
     },
     {
       "src": "rock-falls/IMG_9318.jpg",
-      "caption": null
-    }
-  ],
-  "steaks": [
-    {
-      "src": "steaks/IMG_2389.jpg",
-      "live": "steaks/IMG_2389.mp4",
       "caption": null
     }
   ],
@@ -257,7 +114,6 @@
       "caption": null
     }
   ],
-  "tallulah-rim": [],
   "waterfall-1121": [
     {
       "src": "waterfall-1121/IMG_0381.jpg",
