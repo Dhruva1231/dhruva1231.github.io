@@ -1000,7 +1000,8 @@ function invikta(id, x, y, rot, face, dark) {
       <path d="M-13.2 -6.4l2 -1.6 -1 1.4h1.6l-2.3 2 1-1.5z" fill="#fff"/>
     </g>`;
 }
-const art = id => `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${ART[id]()}</svg>`;
+// Moments added from photos have no cartoon of their own; they fall back to a placeholder (the photo covers it).
+const art = id => `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${(ART[id] || ART.pickleball)()}</svg>`;
 
 // ---------- Build the board ----------
 const $ = id => document.getElementById(id);
