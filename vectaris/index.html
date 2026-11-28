@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vectaris Solutions — AI advisory and engineering</title>
+<style>
+  :root {
+    --bg: #05070a;
+    --panel: #0b0f14;
+    --line: rgba(230, 240, 235, .10);
+    --text: #eef3ef;
+    --muted: rgba(238, 243, 239, .62);
+    --dim: rgba(238, 243, 239, .40);
+    --signal: #2dd4bf;
+    --signal-ink: #0a0d06;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .label { font: 400 13px/1.4 var(--mono); color: var(--dim); }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 10px; vertical-align: middle; }
+  .soft { color: var(--muted); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(5,7,10,.9); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 600 16px var(--sans); letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 36px; height: 36px; flex: none; display: block; }
+  .wordmark { display: flex; flex-direction: column; line-height: 1; }
+  .wordmark b { font: 700 16px var(--sans); letter-spacing: .14em; }
+  .wordmark small { font: 400 9px var(--mono); letter-spacing: .34em; color: var(--dim); margin-top: 5px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav ul a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
+  .nav ul a:hover { color: var(--text); }
+  .status { font: 400 13px var(--mono); color: var(--muted); display: flex; align-items: center; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 8px; font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--text); transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+  .btn.primary { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); font-weight: 600; }
+  .btn.primary:hover { background: #7fe9da; }
+  .btn.ghost:hover { border-color: rgba(238,243,239,.35); }
+  .btn .arr { transition: transform .2s var(--ease); }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 96px; min-height: min(86vh, 760px); display: flex; align-items: center; overflow: hidden; }
+  .hero .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+  .hero h1 { font: 600 clamp(44px, 5.6vw, 74px)/0.98 var(--sans); letter-spacing: -.035em; margin: 28px 0 28px; }
+  .hero h1 .soft { color: var(--muted); }
+  .hero h1 .signal-dot { color: var(--signal); }
+  .hero .lede { font-size: 19px; color: var(--muted); max-width: 46ch; margin: 0 0 40px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .fig { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(620px, 56vw); aspect-ratio: 1; z-index: 1; }
+  #net { width: 100%; height: 100%; display: block; }
+
+  /* Strip: static, no loop */
+  .strip { border-block: 1px solid var(--line); background: var(--panel); }
+  .strip .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-block: 18px; font: 400 14px var(--mono); color: var(--muted); }
+
+  section { padding: 120px 0; }
+  .sec-head { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 56px; }
+  h2 { font: 600 clamp(34px, 4.4vw, 58px)/1.02 var(--sans); letter-spacing: -.03em; margin: 14px 0 0; max-width: 18ch; }
+
+  /* Problem */
+  .problem .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .problem .big { font-size: 26px; line-height: 1.4; margin: 0; }
+  .problem .small { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
+  .problem .q { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .problem .q li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; font-size: 17px; }
+  .problem .q li span { font: 400 13px var(--mono); color: var(--signal); padding-top: 3px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .svc { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 32px; min-height: 260px; display: flex; flex-direction: column; transition: border-color .25s var(--ease); overflow: hidden; }
+  .svc:hover { border-color: rgba(45,212,191,.45); }
+  .svc .idx { font: 400 14px var(--mono); color: var(--signal); }
+  .svc h3 { font: 600 34px var(--sans); letter-spacing: -.02em; margin: auto 0 12px; padding-top: 48px; }
+  .svc p { margin: 0; color: var(--muted); font-size: 16px; max-width: 42ch; }
+  .svc .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--signal); width: 0; transition: width .6s var(--ease); }
+  .svc:hover .bar { width: 100%; }
+
+  /* Product */
+  .product { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .product .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); font: 400 13px var(--mono); color: var(--muted); }
+  .product .body { display: grid; grid-template-columns: 1.1fr .9fr; }
+  .product .copy { padding: 48px; }
+  .product .copy h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  .product .copy p { color: var(--muted); font-size: 17px; margin: 20px 0 32px; max-width: 46ch; }
+  .flow { padding: 28px; border-left: 1px solid var(--line); background: #070a0d; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .flow .row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .flow .row:last-of-type { border-bottom: 0; }
+  .flow .state { color: var(--dim); }
+  .flow .state.on { color: var(--signal); }
+  .flow .note { margin-top: 18px; color: var(--dim); font-size: 13px; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .why div { background: var(--bg); padding: 36px 30px; }
+  .why h3 { font: 600 22px var(--sans); letter-spacing: -.01em; margin: 0 0 10px; }
+  .why p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Close */
+  .close { border-top: 1px solid var(--line); }
+  .close .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: end; }
+  .close p { color: var(--muted); font-size: 18px; max-width: 44ch; margin: 22px 0 0; }
+  .close .stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Entrance */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .3s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 960px) {
+    .hero .grid, .problem .cols, .product .body, .close .wrap { grid-template-columns: 1fr; }
+    .hero .fig { position: relative; top: auto; right: auto; transform: none; width: 100%; max-width: 480px; margin: 0 auto; }
+    .hero { min-height: 0; padding-top: 48px; }
+    .flow { border-left: 0; border-top: 1px solid var(--line); }
+    .why { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .nav ul, .status { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 80px 0; }
+    .product .copy { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#0b0f14;border-bottom:1px solid rgba(230,240,235,.1);padding:10px 24px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#9aa5a0;text-align:center">Design draft by Dhruva Sharma. Not an official Vectaris Solutions site. Copy and claims pending review.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+  
+  <g fill="#2dd4bf" opacity=".45">
+    <circle cx="92" cy="50" r="2"/><circle cx="88.8" cy="66.1" r="2"/><circle cx="79.7" cy="79.7" r="2"/><circle cx="66.1" cy="88.8" r="2"/>
+    <circle cx="50" cy="92" r="2"/><circle cx="33.9" cy="88.8" r="2"/><circle cx="20.3" cy="79.7" r="2"/><circle cx="11.2" cy="66.1" r="2"/>
+    <circle cx="8" cy="50" r="2"/><circle cx="11.2" cy="33.9" r="2"/><circle cx="20.3" cy="20.3" r="2"/><circle cx="33.9" cy="11.2" r="2"/>
+    <circle cx="50" cy="8" r="2"/><circle cx="66.1" cy="11.2" r="2"/><circle cx="79.7" cy="20.3" r="2"/><circle cx="88.8" cy="33.9" r="2"/>
+  </g>
+  <g transform="rotate(-18 50 50)">
+    <ellipse cx="50" cy="50" rx="44" ry="14" fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity=".7"/>
+    <circle cx="83.7" cy="41" r="4.5" fill="#2dd4bf"/>
+  </g>
+  <polyline points="28,30 50,74 72,30" fill="none" stroke="#eef3ef" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/>
+</svg><span class="wordmark"><b>VECTARIS</b><small>SOLUTIONS</small></span></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="status"><span class="dot"></span>AI advisory &amp; engineering</div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="label rise"><span class="dot"></span>Principal-led AI advisory &amp; engineering</div>
+        <h1 class="rise d1">We help you see where AI fits<span class="signal-dot">.</span> <span class="soft">Then we build it in.</span></h1>
+        <p class="lede rise d2">Most enterprises are past the pilot. Very few are past the pilot. We find where AI changes a number, then build, staff and run it with you.</p>
+        <div class="ctas rise d3">
+          <a class="btn primary" href="#contact">Book a conversation <span class="arr">→</span></a>
+          <a class="btn ghost" href="#services">See services</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <canvas id="net"></canvas>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap">
+      <span>Find it</span><span>Build it</span><span>Staff it</span><span>Market it</span>
+    </div>
+  </div>
+
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">The problem</div>
+        <h2>Most enterprises are past the pilot. <span class="soft">Very few are past the pilot.</span></h2>
+      </div>
+      <div class="cols">
+        <div>
+          <p class="big">You have run the experiments. Someone demoed something impressive. A vendor showed you a dashboard. And then it stalled.</p>
+          <p class="small" style="margin-top:24px">Not because the technology failed, but because nobody had answered the harder questions.</p>
+        </div>
+        <ul class="q">
+          <li><span>01</span>Where does this actually change a number?</li>
+          <li><span>02</span>Is the data good enough to trust?</li>
+          <li><span>03</span>Who owns it after launch?</li>
+          <li><span>04</span>What happens when it's wrong?</li>
+        </ul>
+      </div>
+      <p class="small" style="margin-top:40px; font-size:18px">Those are operating questions, not AI questions. They're the ones we start with.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">What we do</div>
+        <h2>Four things, <span class="soft">in the order they usually happen.</span></h2>
+      </div>
+      <div class="services">
+        <article class="svc"><span class="idx">01</span>
+          <h3>Find it</h3><p>A structured audit of your operation to identify where AI creates measurable value, and where it doesn't.</p><span class="bar"></span></article>
+        <article class="svc"><span class="idx">02</span>
+          <h3>Build it</h3><p>Custom AI systems designed, engineered and deployed into your environment. Production quality, documented, yours to operate.</p><span class="bar"></span></article>
+        <article class="svc"><span class="idx">03</span>
+          <h3>Staff it</h3><p>Dedicated engineering pods from our India delivery center. Senior oversight onshore, capacity offshore.</p><span class="bar"></span></article>
+        <article class="svc"><span class="idx">04</span>
+          <h3>Market it</h3><p>AI-native content and demand generation for teams that need volume without losing editorial control.</p><span class="bar"></span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="product">
+    <div class="wrap">
+      <div class="product">
+        <div class="head"><span><span class="dot"></span>Food &amp; beverage planning</span><span>Design partner preview</span></div>
+        <div class="body">
+          <div class="copy">
+            <div class="label">Building now</div>
+            <h2>We're building the product we wish existed.</h2>
+            <p>An AI planning platform built around perishability: demand forecasting, shelf-life-aware replenishment and waste attribution. For companies that find enterprise planning suites too slow and too expensive.</p>
+            <a class="btn primary" href="#contact">Become a design partner <span class="arr">→</span></a>
+          </div>
+          <div class="flow" aria-label="Example planning flow">
+            <div class="row"><span>Ingest batches</span><span class="state on">done</span></div>
+            <div class="row"><span>Forecast demand</span><span class="state on">done</span></div>
+            <div class="row"><span>Check shelf life</span><span class="state on">done</span></div>
+            <div class="row"><span>Replenish stock</span><span class="state on">done</span></div>
+            <div class="row"><span>Attribute waste</span><span class="state on">done</span></div>
+            <div class="note">Example flow, not a customer result.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Why Vectaris</div>
+        <h2>The principal, <span class="soft">not a pyramid.</span></h2>
+      </div>
+      <div class="why">
+        <div><h3>Operator, not just advisor</h3><p>We ask what it costs before we ask what's possible.</p></div>
+        <div><h3>Engineering pods, senior oversight</h3><p>Dedicated engineering capacity from our India delivery center, with senior people onshore.</p></div>
+        <div><h3>We'll tell you when AI isn't the answer</h3><p>Some problems are process problems wearing a technology costume.</p></div>
+        <div><h3>Principal-led</h3><p>The person who diagnoses your business is the person accountable for what gets built.</p></div>
+        <div><h3>Built around your environment</h3><p>Systems designed, deployed and documented to be yours to operate.</p></div>
+        <div><h3>Start with a conversation</h3><p>Thirty minutes about your operation, not your technology stack.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="wrap">
+      <div>
+        <div class="label">Start here</div>
+        <h2 style="margin-top:14px">Start with a conversation, <span class="soft">not a proposal.</span></h2>
+        <p>Thirty minutes. We'll ask about your operation, not your technology stack. You'll leave knowing whether there's something here worth pursuing.</p>
+      </div>
+      <div class="stack">
+        <a class="btn primary" href="#">Book a conversation <span class="arr">→</span></a>
+        <span class="label">Principal-led engagements</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© Vectaris Solutions · From AI vision to business value</span>
+    <span class="label">Draft v5, not published</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('net');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const N = 110, R = 1;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2;
+    const r = Math.sqrt(1 - y * y);
+    const t = i * 2.399963;
+    pts.push({ x: Math.cos(t) * r * R, y: y * R, z: Math.sin(t) * r * R });
+  }
+  const edges = [];
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const a = pts[i], b = pts[j];
+    if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 0.36) edges.push([i, j]);
+  }
+  const pulses = Array.from({ length: 14 }, () => ({ e: Math.floor(Math.random() * edges.length), t: Math.random() }));
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function project(p, ry, rx) {
+    let x = p.x * Math.cos(ry) + p.z * Math.sin(ry);
+    let z = -p.x * Math.sin(ry) + p.z * Math.cos(ry);
+    let y = p.y * Math.cos(rx) - z * Math.sin(rx);
+    z = p.y * Math.sin(rx) + z * Math.cos(rx);
+    const s = 0.78 * Math.min(w, h) / 2;
+    const f = 2.6 / (2.6 - z);
+    return { x: w / 2 + x * s * f, y: h / 2 - y * s * f, z, f };
+  }
+
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = (now - t0) / 1000; t0 = now;
+    ctx.clearRect(0, 0, w, h);
+    const ry = now * 0.00013, rx = 0.35 + Math.sin(now * 0.0002) * 0.12;
+    const P = pts.map(p => project(p, ry, rx));
+
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = P[i], b = P[j];
+      const alpha = 0.05 + ((a.z + b.z) / 2 + 1) * 0.12;
+      ctx.strokeStyle = `rgba(45,212,191,${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    // Orbit ring, the same tilt family as the logo mark
+    ctx.strokeStyle = 'rgba(96,165,250,.6)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let k = 0; k <= 120; k++) {
+      const th = (k / 120) * Math.PI * 2;
+      const p = project({ x: Math.cos(th) * 1.1, y: 0, z: Math.sin(th) * 1.1 }, ry, rx);
+      k === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    const orb = project({ x: Math.cos(now * 0.0004) * 1.1, y: 0, z: Math.sin(now * 0.0004) * 1.1 }, ry, rx);
+    ctx.fillStyle = '#2dd4bf';
+    ctx.beginPath(); ctx.arc(orb.x, orb.y, 4, 0, Math.PI * 2); ctx.fill();
+
+    for (const q of pulses) {
+      q.t += dt * 0.35;
+      if (q.t > 1) { q.t = 0; q.e = Math.floor(Math.random() * edges.length); }
+      const [i, j] = edges[q.e];
+      const a = P[i], b = P[j];
+      ctx.fillStyle = 'rgba(45,212,191,.95)';
+      ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * q.t, a.y + (b.y - a.y) * q.t, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const p of P) {
+      ctx.fillStyle = `rgba(238,243,239,${(0.25 + (p.z + 1) * 0.35).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * p.f, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+  if (reduce) frame(performance.now());
+})();
+</script>
+</body>
+</html>
