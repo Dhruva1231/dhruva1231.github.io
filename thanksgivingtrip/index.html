@@ -363,6 +363,7 @@ body {
 .polaroid.ghost { filter: none; }
 .polaroid.ghost > :not(.ppin) { visibility: hidden; }
 .polaroid.scard.parked { visibility: hidden; }
+.polaroid.scard.sback:not(.actor) .tab { visibility: hidden; }   /* only the pile's front card shows its caption */
 .polaroid.scard.actor { transition: none; will-change: transform; z-index: 2; }
 .polaroid.scard.actor.held, .polaroid.scard.actor.front { filter: drop-shadow(0 2px 2px rgba(30,18,6,.45)); }
 .scard .livebadge, .scard .vbadge { display: none; }
@@ -671,16 +672,16 @@ body {
 // One entry per polaroid, in yarn (trip) order.
 // x = horizontal center and y = top edge on the desktop board, both in % of the board; r = tilt in degrees.
 const TRIP = [
-  { id: 'waterfall-1121', caption: 'waterfall 11/21', x: 38, y: 4.5, r: -4, frame: 'a' },
-  { id: 'lake-dock', caption: 'lake dock 11/21', x: 61, y: 3, r: 3, frame: 'b' },
+  { id: 'waterfall-video-2', caption: 'Anna Ruby Falls 11/21 (video)', x: 38, y: 4.5, r: -4, frame: 'a' },
+  { id: 'waterfall-video', caption: 'Raven Cliff Falls 11/22 (video)', x: 61, y: 3, r: 3, frame: 'b' },
   { id: 'sunset-drive', caption: 'sunset on the drive 11/21', x: 83, y: 5.5, r: -2, frame: 'c' },
-  { id: 'waterfall-video-2', caption: 'Anna Ruby Falls 11/21 (video)', x: 84, y: 29.5, r: 5, frame: 'a' },
-  { id: 'rock-falls', caption: 'Raven Cliff Falls 11/22', x: 62, y: 28, r: -3, frame: 'b' },
-  { id: 'woods-hike', caption: 'Raven Cliff trail 11/22', x: 39, y: 30, r: 2, frame: 'c' },
-  { id: 'waterfall-video', caption: 'Raven Cliff Falls 11/22 (video)', x: 17, y: 28.5, r: -5, frame: 'a' },
+  { id: 'waterfall-1121', caption: 'waterfall 11/21', x: 84, y: 29.5, r: 5, frame: 'a' },
+  { id: 'lake-dock', caption: 'lake dock 11/21', x: 62, y: 28, r: -3, frame: 'b' },
+  { id: 'rock-falls', caption: 'Raven Cliff Falls 11/22', x: 39, y: 30, r: 2, frame: 'c' },
+  { id: 'woods-hike', caption: 'Raven Cliff trail 11/22', x: 17, y: 28.5, r: -5, frame: 'a' },
   { id: 'overlook-hike', caption: 'Yonah Mountain 11/23 @ overlook', x: 16.5, y: 53, r: 4, frame: 'b' },
   { id: 'sunset-overlook', caption: 'sunset from Yonah 11/23', x: 38, y: 52, r: -2, frame: 'c' },
-  { id: 'sunset-trees', caption: 'sunset through the trees 11/23 @ Yonah', x: 61, y: 54, r: 3, frame: 'a' }
+  { id: 'sunset-trees', caption: 'sunset through the trees 11/23 @ Yonah', x: 61, y: 54, r: 3, frame: 'a' },
 ];
 const PHOTO_EXTS = ['jpg', 'jpeg', 'png', 'JPG'];
 // Polaroid frame images (1200px wide, transparent photo window). Percentages are of the frame image:
@@ -1130,6 +1131,7 @@ function buildStack(i, entries) {
     el.className = 'polaroid scard';
     el.tabIndex = -1;
     el.setAttribute('aria-hidden', 'true');
+    el.classList.add('sback');
     el.innerHTML = cardInner(d.frame, '');
     el.querySelector('.tab > span').textContent = d.caption;
     applyLook(el, st, k + 1);
@@ -1228,7 +1230,7 @@ async function loadPhotos() {
 // Seen photos (by manifest src) are remembered in localStorage; without storage every visit develops them again.
 // ?develop=reset forgets them. A photo develops once it's a front card and 60% on screen, or swiped to the front.
 // Until then, every card showing it (front, pile or a moving card) holds the undeveloped look.
-const DEV_KEY = 'tgtrip.developed', DEV_MS = 5000, DEV_STAGGER = 150;
+const DEV_KEY = 'tgtrip.developed', DEV_MS = 1800, DEV_STAGGER = 150;
 const devSeen = new Set(), devRuns = new Map(), devImgs = new Map();   // seen srcs; src -> start time; src -> imgs
 let devNext = 0, devRaf = 0;
 try {
