@@ -2028,6 +2028,13 @@ function syncVideo(el) {
     el.classList.remove('vplaying');
     return;
   }
+  // One decoding video at a time: the newest one takes over, so the others drop back to their posters.
+  for (const o of document.querySelectorAll('video.vid')) {
+    const oc = o.closest('.polaroid');
+    if (oc === el) continue;
+    o.pause(); o.removeAttribute('src'); o.load(); o.remove();
+    if (oc) oc.classList.remove('vplaying');
+  }
   if (!v) {
     v = document.createElement('video');
     v.className = 'vid';
