@@ -44,6 +44,10 @@
   .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
   .nav ul a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
   .nav ul a:hover { color: var(--text); }
+  .nav li.sub { position: relative; }
+  .nav ul.menu { display: none; position: absolute; top: 100%; left: -14px; flex-direction: column; gap: 0; min-width: 200px; background: rgba(5,7,10,.98); border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; }
+  .nav ul.menu a { display: block; padding: 8px 16px; white-space: nowrap; }
+  .nav li.sub:hover ul.menu, .nav li.sub:focus-within ul.menu { display: flex; }
   .status { font: 400 13px var(--mono); color: var(--muted); display: flex; align-items: center; }
 
   /* Buttons */
@@ -202,8 +206,12 @@
     <a class="brand" href="/vectaris/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><g fill="#2dd4bf" opacity=".45"><circle cx="92" cy="50" r="2"/><circle cx="88.8" cy="66.1" r="2"/><circle cx="79.7" cy="79.7" r="2"/><circle cx="66.1" cy="88.8" r="2"/><circle cx="50" cy="92" r="2"/><circle cx="33.9" cy="88.8" r="2"/><circle cx="20.3" cy="79.7" r="2"/><circle cx="11.2" cy="66.1" r="2"/><circle cx="8" cy="50" r="2"/><circle cx="11.2" cy="33.9" r="2"/><circle cx="20.3" cy="20.3" r="2"/><circle cx="33.9" cy="11.2" r="2"/><circle cx="50" cy="8" r="2"/><circle cx="66.1" cy="11.2" r="2"/><circle cx="79.7" cy="20.3" r="2"/><circle cx="88.8" cy="33.9" r="2"/></g><g transform="rotate(-18 50 50)"><ellipse cx="50" cy="50" rx="44" ry="14" fill="none" stroke="#60a5fa" stroke-width="1.6" opacity=".7"/><circle cx="83.7" cy="41" r="4.5" fill="#2dd4bf"/></g><polyline points="28,30 50,74 72,30" fill="none" stroke="#eef3ef" stroke-width="9" stroke-linejoin="miter"/></svg><span class="wordmark"><b>VECTARIS</b><small>SOLUTIONS</small></span></a>
     <ul>
       <li><a href="/vectaris/">Home</a></li>
-      <li><a href="#staffing" aria-current="page">Professional IT Services</a></li>
-      <li><a href="#models">Engagements</a></li>
+      <li><a href="/vectaris/#services">Services</a></li>
+      <li class="sub"><a href="#staffing" aria-current="page">Professional IT Services</a>
+        <ul class="menu">
+          <li><a href="#models">Engagements</a></li>
+        </ul>
+      </li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="status"><span class="dot"></span>IT staffing</div>
