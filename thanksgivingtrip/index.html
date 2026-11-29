@@ -302,7 +302,7 @@ body {
   left: calc(var(--wl) - .3%); top: calc(var(--wt) - .3%);
   width: calc(var(--ww) + .6%); height: calc(var(--wh) + .6%);
 }
-.photo { background: #2b2c3a; filter: sepia(.25) saturate(.85) contrast(.94) brightness(1.03); }
+.photo { background: #2b2c3a; filter: sepia(.08) saturate(1.08) contrast(1) brightness(1.08); }
 .photo svg, .photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .photo img { object-fit: cover; object-position: center; }
 .polaroid.has-photo .photo svg { display: none; }
@@ -1243,15 +1243,15 @@ const smooth = t => t * t * (3 - 2 * t);
 function devPaint(im, u) {
   if (reducedMotion.matches) {
     im.style.opacity = u.toFixed(3);
-    im.style.filter = 'sepia(.25) saturate(.85) contrast(.94) brightness(1.03)';
+    im.style.filter = 'sepia(.08) saturate(1.08) contrast(1) brightness(1.08)';
     return;
   }
   // 0–40%: dark shapes come up out of the base, flat and soft. 40–100%: contrast, color and sharpness arrive;
   // the base showing through keeps it cool until the warmth (sepia) comes in at the end.
   const a = smooth(Math.min(1, u / .4)), b = smooth(Math.max(0, (u - .4) / .6)), w = smooth(Math.max(0, (u - .7) / .3));
   im.style.opacity = (.5 * a + .5 * b).toFixed(3);
-  im.style.filter = `sepia(${(.25 * w).toFixed(3)}) saturate(${(.03 + .82 * b).toFixed(3)}) contrast(${(.6 + .34 * b).toFixed(3)}) ` +
-    `brightness(${(.5 + .15 * a + .38 * b).toFixed(3)}) blur(${(4 * (1 - b)).toFixed(2)}px)`;
+  im.style.filter = `sepia(${(.08 * w).toFixed(3)}) saturate(${(.03 + 1.05 * b).toFixed(3)}) contrast(${(.6 + .4 * b).toFixed(3)}) ` +
+    `brightness(${(.5 + .15 * a + .43 * b).toFixed(3)}) blur(${(4 * (1 - b)).toFixed(2)}px)`;
 }
 const devAt = (t0, now) => Math.max(0, Math.min(1, (now - t0) / (reducedMotion.matches ? 400 : DEV_MS)));
 function devPrep(im, src) {
