@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vectaris Solutions — Professional IT Services</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #05070a;
+    --panel: #0b0f14;
+    --line: rgba(230, 240, 235, .10);
+    --text: #eef3ef;
+    --muted: rgba(238, 243, 239, .62);
+    --dim: rgba(238, 243, 239, .40);
+    --signal: #2dd4bf;
+    --signal-ink: #0a0d06;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .label { font: 400 13px/1.4 var(--mono); color: var(--dim); }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 10px; vertical-align: middle; }
+  .soft { color: var(--muted); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(5,7,10,.9); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 600 16px var(--sans); letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 36px; height: 36px; flex: none; display: block; }
+  .wordmark { display: flex; flex-direction: column; line-height: 1; }
+  .wordmark b { font: 700 16px var(--sans); letter-spacing: .14em; }
+  .wordmark small { font: 400 9px var(--mono); letter-spacing: .34em; color: var(--dim); margin-top: 5px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav ul a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
+  .nav ul a:hover { color: var(--text); }
+  .status { font: 400 13px var(--mono); color: var(--muted); display: flex; align-items: center; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 8px; font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--text); transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+  .btn.primary { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); font-weight: 600; }
+  .btn.primary:hover { background: #7fe9da; }
+  .btn.ghost:hover { border-color: rgba(238,243,239,.35); }
+  .btn .arr { transition: transform .2s var(--ease); }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 96px; min-height: min(86vh, 760px); display: flex; align-items: center; overflow: hidden; }
+  .hero .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+  .hero h1 { font: 600 clamp(44px, 5.6vw, 74px)/0.98 var(--sans); letter-spacing: -.035em; margin: 28px 0 28px; }
+  .hero h1 .soft { color: var(--muted); }
+  .hero h1 .signal-dot { color: var(--signal); }
+  .hero .lede { font-size: 19px; color: var(--muted); max-width: 46ch; margin: 0 0 40px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .fig { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(620px, 56vw); aspect-ratio: 1; z-index: 1; }
+  #net { width: 100%; height: 100%; display: block; }
+
+  /* Strip: static, no loop */
+  .strip { border-block: 1px solid var(--line); background: var(--panel); }
+  .strip .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-block: 18px; font: 400 14px var(--mono); color: var(--muted); }
+
+  section { padding: 120px 0; }
+  .sec-head { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 56px; }
+  h2 { font: 600 clamp(34px, 4.4vw, 58px)/1.02 var(--sans); letter-spacing: -.03em; margin: 14px 0 0; max-width: 18ch; }
+
+  /* Problem */
+  .problem .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .problem .big { font-size: 26px; line-height: 1.4; margin: 0; }
+  .problem .small { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
+  .problem .q { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .problem .q li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; font-size: 17px; }
+  .problem .q li span { font: 400 13px var(--mono); color: var(--signal); padding-top: 3px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .svc { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 32px; min-height: 260px; display: flex; flex-direction: column; transition: border-color .25s var(--ease); overflow: hidden; }
+  .svc:hover { border-color: rgba(45,212,191,.45); }
+  .svc .idx { font: 400 14px var(--mono); color: var(--signal); }
+  .svc h3 { font: 600 34px var(--sans); letter-spacing: -.02em; margin: auto 0 12px; padding-top: 48px; }
+  .svc p { margin: 0; color: var(--muted); font-size: 16px; max-width: 42ch; }
+  .svc .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--signal); width: 0; transition: width .6s var(--ease); }
+  .svc:hover .bar { width: 100%; }
+
+  /* Product */
+  .product { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .product .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); font: 400 13px var(--mono); color: var(--muted); }
+  .product .body { display: grid; grid-template-columns: 1.1fr .9fr; }
+  .product .copy { padding: 48px; }
+  .product .copy h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  .product .copy p { color: var(--muted); font-size: 17px; margin: 20px 0 32px; max-width: 46ch; }
+  .flow { padding: 28px; border-left: 1px solid var(--line); background: #070a0d; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .flow .row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .flow .row:last-of-type { border-bottom: 0; }
+  .flow .state { color: var(--dim); }
+  .flow .state.on { color: var(--signal); }
+  .flow .note { margin-top: 18px; color: var(--dim); font-size: 13px; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .why div { background: var(--bg); padding: 36px 30px; }
+  .why h3 { font: 600 22px var(--sans); letter-spacing: -.01em; margin: 0 0 10px; }
+  .why p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Close */
+  .close { border-top: 1px solid var(--line); }
+  .close .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: end; }
+  .close p { color: var(--muted); font-size: 18px; max-width: 44ch; margin: 22px 0 0; }
+  .close .stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Entrance */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .3s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 960px) {
+    .hero .grid, .problem .cols, .product .body, .close .wrap { grid-template-columns: 1fr; }
+    .hero .fig { position: relative; top: auto; right: auto; transform: none; width: 100%; max-width: 480px; margin: 0 auto; }
+    .hero { min-height: 0; padding-top: 48px; }
+    .flow { border-left: 0; border-top: 1px solid var(--line); }
+    .why { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .nav ul, .status { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 80px 0; }
+    .product .copy { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+<style>
+  .nav ul a[aria-current="page"] { color: var(--text); }
+  .page-hero { padding: 80px 0 72px; }
+  .page-hero h1 { font: 600 clamp(40px, 5vw, 66px)/1.02 var(--sans); letter-spacing: -.03em; margin: 22px 0 24px; max-width: 20ch; }
+  .page-hero .lede { font-size: 19px; color: var(--muted); max-width: 58ch; margin: 0 0 36px; }
+  .intro .lead { font: 500 clamp(26px, 3vw, 36px)/1.2 var(--sans); letter-spacing: -.02em; max-width: 30ch; margin: 0 0 28px; }
+  .intro p { color: var(--muted); font-size: 17px; max-width: 66ch; margin: 0 0 18px; }
+  .asks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+  .ask { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+  .ask h3 { font: 600 19px var(--sans); margin: 0 0 8px; }
+  .ask p { margin: 0; color: var(--muted); font-size: 15px; }
+  .inds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .ind { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 30px; }
+  .ind h3 { font: 600 22px var(--sans); margin: 0 0 10px; letter-spacing: -.01em; }
+  .ind p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .ind .roles { font: 400 13px/1.6 var(--mono); color: var(--dim); margin: 0; }
+  .ind.wide { grid-column: 1 / -1; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
+  th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 500 13px var(--mono); color: var(--dim); background: var(--panel); }
+  td { color: var(--muted); }
+  td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .models { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .model { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 30px; display: flex; flex-direction: column; }
+  .model h3 { font: 600 24px var(--sans); margin: 0 0 12px; letter-spacing: -.01em; }
+  .model p { color: var(--muted); font-size: 16px; margin: 0 0 16px; }
+  .model .best { margin-top: auto; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .model .best b { color: var(--signal); font-weight: 500; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .step { padding: 30px 26px; border-right: 1px solid var(--line); }
+  .step:last-child { border-right: 0; }
+  .step .n { font: 400 14px var(--mono); color: var(--signal); }
+  .step h3 { font: 600 20px var(--sans); margin: 18px 0 10px; }
+  .step p { color: var(--muted); font-size: 15px; margin: 0; }
+  .contact-block .email { font: 500 18px var(--mono); color: var(--text); word-break: break-all; }
+  .contact-block .ctas { margin-top: 28px; }
+  @media (max-width: 960px) {
+    .asks, .inds, .models { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(2) { border-right: 0; }
+    .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .nav ul { display: none; }
+  }
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#0b0f14;border-bottom:1px solid rgba(230,240,235,.1);padding:10px 24px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#9aa5a0;text-align:center">Design draft by Dhruva Sharma. Not an official Vectaris Solutions site. Copy and claims pending review.</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/vectaris/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><g fill="#2dd4bf" opacity=".45"><circle cx="92" cy="50" r="2"/><circle cx="88.8" cy="66.1" r="2"/><circle cx="79.7" cy="79.7" r="2"/><circle cx="66.1" cy="88.8" r="2"/><circle cx="50" cy="92" r="2"/><circle cx="33.9" cy="88.8" r="2"/><circle cx="20.3" cy="79.7" r="2"/><circle cx="11.2" cy="66.1" r="2"/><circle cx="8" cy="50" r="2"/><circle cx="11.2" cy="33.9" r="2"/><circle cx="20.3" cy="20.3" r="2"/><circle cx="33.9" cy="11.2" r="2"/><circle cx="50" cy="8" r="2"/><circle cx="66.1" cy="11.2" r="2"/><circle cx="79.7" cy="20.3" r="2"/><circle cx="88.8" cy="33.9" r="2"/></g><g transform="rotate(-18 50 50)"><ellipse cx="50" cy="50" rx="44" ry="14" fill="none" stroke="#60a5fa" stroke-width="1.6" opacity=".7"/><circle cx="83.7" cy="41" r="4.5" fill="#2dd4bf"/></g><polyline points="28,30 50,74 72,30" fill="none" stroke="#eef3ef" stroke-width="9" stroke-linejoin="miter"/></svg><span class="wordmark"><b>VECTARIS</b><small>SOLUTIONS</small></span></a>
+    <ul>
+      <li><a href="/vectaris/">Home</a></li>
+      <li><a href="#staffing" aria-current="page">Professional IT Services</a></li>
+      <li><a href="#models">Engagements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="status"><span class="dot"></span>IT staffing</div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero page-hero" id="staffing">
+    <div class="wrap grid">
+      <div>
+        <div class="label rise"><span class="dot"></span>Professional IT Services</div>
+        <h1 class="rise d1">IT talent from people who have hired it, <span class="soft">run it, and answered for it.</span></h1>
+        <p class="lede rise d2">Vectaris Solutions places experienced IT professionals with enterprise and mid-market teams across technology, healthcare, retail, supply chain and cybersecurity. Contract, contract-to-hire, direct hire or a managed team, matched by someone who understands the work, not just the job description.</p>
+        <div class="ctas rise d3">
+          <a class="btn primary" href="#contact">Tell us who you need <span class="arr">→</span></a>
+          <a class="btn ghost" href="#models">See how engagements work</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true"><canvas id="net"></canvas></div>
+  </div>
+
+  <section class="intro">
+    <div class="wrap">
+      <div class="label">Why it matters</div>
+      <p class="lead" style="margin-top:18px">Staffing is where technology projects are actually won or lost.</p>
+      <p>Most IT initiatives that stall don't fail on the technology. They fail because the right person wasn't in the seat, or arrived three months late, or didn't understand the business they were building for. That is as true for an AI program as it is for an ERP upgrade or a SOC.</p>
+      <p>Our founder has spent more than twenty years on this problem: as a solution architect, as a technical recruiter, and as co-founder of Bridge Technologies and Solutions, a cybersecurity and digital operations firm that placed and managed consultants at enterprise and federal clients from 2008 until its acquisition in 2023.</p>
+      <p>Vectaris Solutions brings that same practice forward. We screen for the skills you asked for and the judgment you didn't think to ask for. And because we also advise on and build AI systems, we can tell you which roles you actually need for the work ahead, not just fill the ones already on the org chart.</p>
+      <div class="asks">
+        <div class="ask"><h3>Technical screening by people who have done the work</h3><p>Candidates are assessed on what they can build and run, not on keyword matches.</p></div>
+        <div class="ask"><h3>Onshore leadership, onshore and offshore capacity</h3><p>Consultants on site or remote in the U.S., backed by our delivery center in India when you need scale.</p></div>
+        <div class="ask"><h3>One accountable point of contact</h3><p>The principal stays involved from the first conversation through the engagement.</p></div>
+        <div class="ask"><h3>We make it right</h3><p>If a placement isn't working, we replace them quickly and don't argue about it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Industries we serve</div>
+        <h2>Different industries, different stakes. <span class="soft">Same standard.</span></h2>
+        <p class="soft" style="margin:18px 0 0;max-width:60ch;font-size:17px">Every industry has its own systems, regulations and failure modes. We staff for the context, not just the skill set.</p>
+      </div>
+      <div class="inds">
+        <div class="ind"><h3>Technology &amp; telecommunications</h3><p>Product teams, platform engineering and large-scale programs move fast and hire faster. We supply engineers, architects and delivery leads who can join a running program and contribute in the first week, including specialist teams stood up on tight timelines.</p><p class="roles">Software engineers, cloud and DevOps engineers, solution architects, QA and test automation, program and project managers.</p></div>
+        <div class="ind"><h3>Healthcare</h3><p>Healthcare IT runs on systems where downtime and data errors affect patients. We place professionals who understand clinical and administrative workflows, interoperability and the privacy obligations that come with protected health information.</p><p class="roles">EHR analysts and integration engineers, healthcare data analysts, application support, HIPAA-aware security and compliance staff.</p></div>
+        <div class="ind"><h3>Retail &amp; consumer</h3><p>Retail margins leave little room for systems that don't work at the point of sale or in the stockroom. Our founder has operated a multi-location retail and food business for fifteen years, so we know what the people on the floor need from technology.</p><p class="roles">POS and commerce engineers, merchandising and pricing analysts, BI and reporting developers, store systems support.</p></div>
+        <div class="ind"><h3>Supply chain &amp; logistics</h3><p>Forecasting, warehousing, transportation and replenishment depend on data that is clean, timely and connected. We staff the people who build and keep those systems running, from ERP and WMS specialists to the data engineers feeding planning models.</p><p class="roles">ERP and WMS consultants, supply chain and demand planning analysts, data engineers, integration developers.</p></div>
+        <div class="ind"><h3>Cybersecurity</h3><p>Security talent is scarce and the cost of a wrong hire is high. Our founder's previous firm was built around cybersecurity and digital operations work for enterprise and federal clients, under round-the-clock service levels and formal audit. We bring that rigor to every security placement.</p><p class="roles">Security analysts and SOC staff, security engineers and architects, identity and access management, GRC and compliance specialists.</p></div>
+        <div class="ind"><h3>Energy &amp; public sector</h3><p>We also support infrastructure-heavy organizations, including utilities and government programs, where documentation, background verification and process discipline are part of the job.</p><p class="roles">Business and systems analysts, infrastructure engineers, application developers, project managers.</p></div>
+        <div class="ind wide"><h3>Data &amp; AI, across every industry</h3><p>This is where our two practices meet. As teams move AI from pilot to production, they need people who can do the work: data engineers to make the data usable, ML and AI engineers to build and evaluate models, and analysts who can tell whether the output is right. We help you work out which of those roles you actually need, then fill them.</p><p class="roles">Data engineers, ML/AI engineers, MLOps engineers, analytics engineers, AI product managers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Roles we staff</div>
+        <h2>From a single specialist to a full delivery team.</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Discipline</th><th>Roles</th></tr></thead>
+          <tbody>
+            <tr><td>Software &amp; applications</td><td>Full-stack, back-end and mobile developers; application support; QA and test automation</td></tr>
+            <tr><td>Cloud &amp; infrastructure</td><td>Cloud engineers, DevOps and SRE, network and systems administrators</td></tr>
+            <tr><td>Data &amp; AI</td><td>Data engineers, BI developers, data scientists, ML/AI and MLOps engineers</td></tr>
+            <tr><td>Cybersecurity</td><td>SOC analysts, security engineers and architects, IAM, GRC and compliance</td></tr>
+            <tr><td>Enterprise systems</td><td>ERP, CRM, EHR and WMS consultants; integration developers</td></tr>
+            <tr><td>Architecture &amp; leadership</td><td>Solution and enterprise architects, technical leads, program and project managers, business analysts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Engagement models</div>
+        <h2>Hire the way that fits the work.</h2>
+      </div>
+      <div class="models">
+        <div class="model"><h3>Contract staffing</h3><p>Skilled professionals for a defined project, a backlog or a gap on the team. You direct the work; we handle recruiting, onboarding, payroll and replacement if it isn't working.</p><div class="best"><b>BEST FOR</b><br>Project peaks, specialist skills you need for months rather than years, covering leave or attrition.</div></div>
+        <div class="model"><h3>Contract-to-hire</h3><p>Work with someone on a contract basis first, then bring them on permanently when you're confident in the fit. Both sides find out what the job really is before committing.</p><div class="best"><b>BEST FOR</b><br>Critical roles where fit matters as much as skill, and new roles you're still defining.</div></div>
+        <div class="model"><h3>Direct hire</h3><p>We find, screen and present candidates for permanent roles on your team. You make the offer; they join your payroll from day one.</p><div class="best"><b>BEST FOR</b><br>Leadership, architecture and long-term core team positions.</div></div>
+        <div class="model"><h3>Managed teams</h3><p>A dedicated team working on your program, typically a technical lead, engineers, QA and DevOps, with onshore oversight and capacity from our delivery center in India. We own delivery management and quality; you own the priorities.</p><div class="best"><b>BEST FOR</b><br>Sustained engineering programs, AI and data builds, and work that needs to scale up or down without rehiring.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">How it works</div>
+        <h2>Four steps, <span class="soft">one point of contact.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Understand the need</h3><p>A short call about the work, the team and the environment, not just the job description. If the role you've written isn't the role you need, we'll say so.</p></div>
+        <div class="step"><span class="n">02</span><h3>Shortlist</h3><p>We source and technically screen candidates, then present a small number we'd stand behind, with notes on why each fits.</p></div>
+        <div class="step"><span class="n">03</span><h3>Place and onboard</h3><p>We handle offers, paperwork, background verification and onboarding so the person can start contributing quickly.</p></div>
+        <div class="step"><span class="n">04</span><h3>Stay accountable</h3><p>We check in with you and the consultant throughout. If something isn't working, we fix it fast, including replacing the placement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close contact-block" id="contact">
+    <div class="wrap">
+      <div>
+        <div class="label">Start here</div>
+        <h2 style="margin-top:14px">Tell us who you need. <span class="soft">One role or a whole team.</span></h2>
+        <p>Starting next week or next quarter. Give us thirty minutes and we'll tell you honestly what the market looks like for the skills you need, and how we'd find them.</p>
+      </div>
+      <div class="stack">
+        <a class="btn primary" href="mailto:shiva@vectarissolutions.com">Start a staffing conversation <span class="arr">→</span></a>
+        <span class="label">Prefer email?</span>
+        <span class="email">shiva@vectarissolutions.com</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© Vectaris Solutions · Professional IT Services</span>
+    <span class="label">Draft, for review</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('net');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const N = 110, R = 1;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2;
+    const r = Math.sqrt(1 - y * y);
+    const t = i * 2.399963;
+    pts.push({ x: Math.cos(t) * r * R, y: y * R, z: Math.sin(t) * r * R });
+  }
+  const edges = [];
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const a = pts[i], b = pts[j];
+    if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 0.36) edges.push([i, j]);
+  }
+  const pulses = Array.from({ length: 14 }, () => ({ e: Math.floor(Math.random() * edges.length), t: Math.random() }));
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function project(p, ry, rx) {
+    let x = p.x * Math.cos(ry) + p.z * Math.sin(ry);
+    let z = -p.x * Math.sin(ry) + p.z * Math.cos(ry);
+    let y = p.y * Math.cos(rx) - z * Math.sin(rx);
+    z = p.y * Math.sin(rx) + z * Math.cos(rx);
+    const s = 0.78 * Math.min(w, h) / 2;
+    const f = 2.6 / (2.6 - z);
+    return { x: w / 2 + x * s * f, y: h / 2 - y * s * f, z, f };
+  }
+
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = (now - t0) / 1000; t0 = now;
+    ctx.clearRect(0, 0, w, h);
+    const ry = now * 0.00013, rx = 0.35 + Math.sin(now * 0.0002) * 0.12;
+    const P = pts.map(p => project(p, ry, rx));
+
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = P[i], b = P[j];
+      const alpha = 0.05 + ((a.z + b.z) / 2 + 1) * 0.12;
+      ctx.strokeStyle = `rgba(45,212,191,${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    // Orbit ring, the same tilt family as the logo mark
+    ctx.strokeStyle = 'rgba(96,165,250,.6)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let k = 0; k <= 120; k++) {
+      const th = (k / 120) * Math.PI * 2;
+      const p = project({ x: Math.cos(th) * 1.1, y: 0, z: Math.sin(th) * 1.1 }, ry, rx);
+      k === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    const orb = project({ x: Math.cos(now * 0.0004) * 1.1, y: 0, z: Math.sin(now * 0.0004) * 1.1 }, ry, rx);
+    ctx.fillStyle = '#2dd4bf';
+    ctx.beginPath(); ctx.arc(orb.x, orb.y, 4, 0, Math.PI * 2); ctx.fill();
+
+    for (const q of pulses) {
+      q.t += dt * 0.35;
+      if (q.t > 1) { q.t = 0; q.e = Math.floor(Math.random() * edges.length); }
+      const [i, j] = edges[q.e];
+      const a = P[i], b = P[j];
+      ctx.fillStyle = 'rgba(45,212,191,.95)';
+      ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * q.t, a.y + (b.y - a.y) * q.t, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const p of P) {
+      ctx.fillStyle = `rgba(238,243,239,${(0.25 + (p.z + 1) * 0.35).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * p.f, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+  if (reduce) frame(performance.now());
+})();
+</script>
+</body>
+</html>
