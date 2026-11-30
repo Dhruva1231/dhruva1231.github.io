@@ -674,6 +674,17 @@
       ctx.fillStyle = `rgba(238,243,239,${(0.25 + (p.z + 1) * 0.35).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * p.f, 0, Math.PI * 2); ctx.fill();
     }
+    // Logo V, drawn flat in the middle of the globe (same geometry as the logo mark)
+    {
+      const sR = 0.78 * Math.min(w, h) / 2;
+      const k = sR * 0.5 / 50;
+      const X = u => w / 2 + (u - 50) * k, Y = v => h / 2 + (v - 50) * k;
+      ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+      ctx.strokeStyle = 'rgba(5,7,10,.55)'; ctx.lineWidth = 9 * k + 4;
+      ctx.beginPath(); ctx.moveTo(X(28), Y(30)); ctx.lineTo(X(50), Y(74)); ctx.lineTo(X(72), Y(30)); ctx.stroke();
+      ctx.strokeStyle = '#eef3ef'; ctx.lineWidth = 9 * k;
+      ctx.beginPath(); ctx.moveTo(X(28), Y(30)); ctx.lineTo(X(50), Y(74)); ctx.lineTo(X(72), Y(30)); ctx.stroke();
+    }
     if (!reduce) requestAnimationFrame(frame);
   }
 
