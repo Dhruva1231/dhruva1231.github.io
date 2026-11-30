@@ -47,7 +47,7 @@
   .nav li.sub { position: relative; }
   .nav ul.menu { display: none; position: absolute; top: 100%; left: -14px; flex-direction: column; gap: 0; min-width: 200px; background: rgba(5,7,10,.98); border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; }
   .nav ul.menu a { display: block; padding: 8px 16px; white-space: nowrap; }
-  .nav li.sub:hover ul.menu, .nav li.sub:focus-within ul.menu { display: flex; }
+  .nav li.sub:hover ul.menu, .nav li.sub:focus-within ul.menu, .nav li.sub.open ul.menu { display: flex; }
   .status { font: 400 13px var(--mono); color: var(--muted); display: flex; align-items: center; }
 
   /* Buttons */
@@ -431,6 +431,16 @@
   window.addEventListener('resize', resize);
   requestAnimationFrame(frame);
   if (reduce) frame(performance.now());
+})();
+</script>
+<script>
+// Keep the Engagements sub-menu open after a click (touch and mouse), close it on outside click.
+(() => {
+  const sub = document.querySelector('.nav li.sub');
+  if (!sub) return;
+  const link = sub.querySelector(':scope > a');
+  link.addEventListener('click', () => sub.classList.toggle('open'));
+  document.addEventListener('click', (e) => { if (!sub.contains(e.target)) sub.classList.remove('open'); });
 })();
 </script>
 </body>
