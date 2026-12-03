@@ -54,6 +54,24 @@ li{margin:4px 0}
 .q li{margin:10px 0}
 footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -442,5 +460,13 @@ details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);fon
 Compiled Dec 3 2026 from the files on hand: the Lecture 32, 33 and 34 slides (HCE Fall 2026, public versions); Radin; Alejandra, “Reimagining Open Science Through a Feminist Lens” (Medium); Ottinger, “Data Hopes”; and the “Feminist Data Manifest-No.” The reading list comes from the bCourses schedule as of Nov 17. Quotes were checked against the source text. Also Radin, “‘Digital Natives’” (Osiris 2017), added after the first rebuild. Not covered: the optional readings. Summaries are paraphrased study notes. Read the originals before quoting anything.
 </footer>
 </main>
+<a class="top" href="#" aria-label="Back to top">↑ Top</a>
+<script>
+document.querySelectorAll('table').forEach(function(t){
+  var h=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent});
+  if(!h.length)return; t.classList.add('stack');
+  t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(td,i){if(h[i])td.setAttribute('data-label',h[i])})});
+});
+</script>
 </body>
 </html>
