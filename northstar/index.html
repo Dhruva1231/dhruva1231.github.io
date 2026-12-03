@@ -163,6 +163,42 @@
   </tbody>
 </table>
 
+<h2>Words used on this page</h2>
+<div class="card">
+  <dl>
+    <dt><strong>Repo (repository)</strong></dt>
+    <dd>A project folder that GitHub keeps a copy of, with its full edit history.</dd>
+    <dt><strong>Commit</strong></dt>
+    <dd>A saved snapshot of changes to files. It stays on your computer until you push it.</dd>
+    <dt><strong>Push</strong></dt>
+    <dd>Uploading saved commits to GitHub so others, including the website, can see them.</dd>
+    <dt><strong>Pending commits</strong></dt>
+    <dd>Saved snapshots waiting to be uploaded.</dd>
+    <dt><strong>Digest</strong></dt>
+    <dd>An automatic summary file. Northstar's digests list Claude Code sessions by project.</dd>
+    <dt><strong>Ingest</strong></dt>
+    <dd>Reading data from a source, such as Claude Code logs or iMessage, into a local database.</dd>
+    <dt><strong>Lock</strong></dt>
+    <dd>A marker that says a job is running. A stale lock is one left behind after the job stopped, so later runs stop too.</dd>
+    <dt><strong>Hourly job (launchd)</strong></dt>
+    <dd>A task scheduled to run every hour on macOS. Launchd is the system that runs it.</dd>
+    <dt><strong>Privacy scan</strong></dt>
+    <dd>A check for passwords, keys, emails, or other personal details before anything goes to GitHub.</dd>
+    <dt><strong>Upstream</strong></dt>
+    <dd>The original project Northstar was built from. A mirror is a read-only copy of it on your computer.</dd>
+    <dt><strong>Context packet</strong></dt>
+    <dd>A short, cited summary of what Northstar knows, built for one task, so any AI tool can pick up the work.</dd>
+    <dt><strong>Records file (records.jsonl)</strong></dt>
+    <dd>A running log of decisions, progress, and handoffs. New entries go at the end, and old ones are not edited.</dd>
+    <dt><strong>Transcript</strong></dt>
+    <dd>The saved log of one Claude Code session on your computer.</dd>
+    <dt><strong>GitHub Pages / CNAME</strong></dt>
+    <dd>GitHub Pages hosts the website. The CNAME file tells it which domain name to use.</dd>
+    <dt><strong>Co-Authored-By line</strong></dt>
+    <dd>A credit line in a commit message that names the AI that helped write it.</dd>
+  </dl>
+</div>
+
 <h2>Why the differences</h2>
 <div class="card">
   <p>Northstar keeps the same record-and-context core as the upstream. It replaces the automatic review loop and the remote agent transport with explicit owner approval. The rule is that nothing enters your context or your repo without you deciding it should. Automatic ingestion is still there, but it writes digests, not claims.</p>
