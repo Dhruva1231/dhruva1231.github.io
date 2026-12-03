@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIES Walkthrough Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study tool: patient, exact, dense with working parts
+   IDEA the write-ahead log itself, a numbered tape of records with chain arrows, that every tool reads from
+   PICTURE the live log tape with prevLSN arcs above and undoNextLSN arcs below, stepping through recovery
+   COLOUR deep sea ground in both themes, sky and signal pink as the two arrow colours, white ink, one hue per transaction
+   TYPE Hanken Grotesk light and heavy for text, JetBrains Mono for his code
+   LAYOUT title strip, then the simulator full width (tape, then narration+code beside the tables); sections below in bands; phone stacks tape, narration, tables */
+:root{color-scheme:dark;--bg:#0a2540;--p1:#0f2f55;--p2:#143c69;--ink:#fff;--mute:#b4cce3;--sky:#8fd3ff;--pink:#ff5c8a;--mint:#6fe3b1;--line:rgba(143,211,255,.22);--ok:#6fe3b1;--bad:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:#0c2a4a}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;font-weight:300;color:var(--mute);max-width:70ch}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+code{overflow-wrap:anywhere;background:var(--p2);padding:1px 5px;border-radius:4px}
+nav.sec{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.96);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px);backdrop-filter:blur(6px)}
+nav.sec a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--p2);color:#fff}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--p2);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button[aria-pressed=true],button.on{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:16px}
+.small{font-size:14px;color:var(--mute)}
+/* simulator */
+.tape{overflow-x:auto;background:#081e36;border:1px solid var(--line);border-radius:14px;margin:14px 0}
+.tape svg{display:block;height:220px}
+.tape text{font-family:"Hanken Grotesk",sans-serif}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.narr{font-size:17px;line-height:1.55;min-height:5.5em}
+.narr.warn{border-color:var(--pink);box-shadow:inset 4px 0 0 var(--pink)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--p2);color:var(--sky);margin-right:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.checks span{font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid}
+.checks .y{border-color:var(--ok);color:var(--ok)}.checks .n{border-color:var(--bad);color:var(--bad)}
+.code{background:#071a2f;border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-top:10px}
+.code .ln{display:grid;grid-template-columns:3.4em minmax(0,1fr);white-space:pre;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.6;padding-right:12px}
+.code .ln i{font-style:normal;color:#5f7f9f;text-align:right;padding-right:12px;user-select:none}
+.code .ln.hot{background:rgba(143,211,255,.16)}
+.code .ln.hot i{color:var(--sky)}
+.code .ln.prov{color:#8aa6c2}
+.code .ln.sel{background:rgba(255,92,138,.2)}
+.code.click .ln{cursor:pointer}
+.code.click .ln:hover{background:rgba(143,211,255,.09)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.chg td{background:rgba(111,227,177,.16)}
+.tabs4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.simgrid.nocode{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.tabs4 .wide{grid-column:span 2}}
+.tabs4 h4{margin:0 0 6px;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.steprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.steprow input[type=range]{flex:1 1 200px;accent-color:var(--sky);min-height:44px}
+.phase button{min-width:0}
+.verify{margin-top:12px}
+.verify .y{color:var(--ok)}.verify .n{color:var(--bad);font-weight:700}
+.bugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.bug{display:flex;gap:10px;align-items:flex-start;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bug input{width:22px;height:22px;margin-top:3px;accent-color:var(--pink);flex:none}
+.bug b{display:block}
+.bug button{min-height:36px;padding:4px 10px;font-size:14px;margin-top:6px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* diagrams */
+.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}
+.zone{border-radius:14px;padding:14px;border:2px solid var(--sky);transition:opacity .4s,filter .4s}
+.zone.disk{border-color:var(--mint)}
+.zone h4{margin:0 0 8px}
+.zone .box{background:var(--p2);border-radius:9px;padding:8px 10px;margin:6px 0;font-size:15px}
+.crashed .zone.ram{opacity:.3;filter:grayscale(1)}
+.crashed .zone.ram h4::after{content:" (wiped)";color:var(--pink)}
+.passes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.passes .panel b{color:var(--sky)}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.glos .panel h3{margin-top:0}
+/* functions */
+.fgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+.flist{display:flex;flex-direction:column;gap:6px}
+.flist button{text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px}
+.expl{position:sticky;top:70px}
+.fview{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+details.qa{background:var(--p1);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+details.qa p{color:var(--mute)}
+/* packer */
+.pk{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+.pk label{display:block;font-weight:600;margin-top:10px}
+.pk input[type=range]{width:100%;accent-color:var(--sky);min-height:36px}
+.recs{display:flex;flex-wrap:wrap;gap:10px}
+.rec{width:150px;background:#081e36;border:1px solid var(--line);border-radius:10px;padding:8px}
+.rec .bar{height:90px;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;background:#04121f}
+.rec .bar span{display:block}
+.rec.bad{border-color:var(--pink)}
+.sr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+.sr label{font-weight:600;display:block}
+select{width:100%}
+/* mock */
+.mock textarea{width:100%;min-height:110px;font:16px/1.5 "Hanken Grotesk",sans-serif;background:#071a2f;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.score{font-size:44px;font-weight:800;line-height:1}
+.pts label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.pts input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--mint)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.cheat .panel h3{margin-top:0}
+.cheat ol,.cheat ul{margin:0;padding-left:20px}
+.cheat li{margin:4px 0}
+.copy{min-height:36px;padding:4px 10px;font-size:14px}
+@media(max-width:900px){.simgrid,.fview,.fgrid,.pk{grid-template-columns:minmax(0,1fr)}.flist{flex-direction:row;flex-wrap:wrap}.expl{position:static}}
+@media(max-width:600px){.passes,.mem{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:4px 5px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{nav.sec,.band:not(#cheat){display:none}body{background:#fff;color:#000}.panel{background:#fff;border-color:#999}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+  <div class="wrap">
+    <h1>ARIES recovery, in your own code</h1>
+    <p class="lede">Your Project 5 <code>ARIESRecoveryManager.java</code>, run line by line on real log records. Step through a crash, flip a bug on and watch recovery go wrong, then practise the walkthrough: two functions, 1 point for showing the code and 2 for the discussion, 6 points in all.</p>
+  </div>
+</header>
+<nav class="sec" aria-label="Sections">
+  <a href="#sim">Simulator</a><a href="#picture">Big picture</a><a href="#concepts">Concepts</a><a href="#functions">Your functions</a><a href="#ckpt">Checkpoint packer</a><a href="#fuzzy">Fuzzy checkpoints</a><a href="#mock">Mock walkthrough</a><a href="#cheat">Cheat sheet</a><a href="#lecture">Project vs lecture</a>
+</nav>
+
+<section class="band" id="sim">
+  <div class="wrap">
+    <div class="row" id="presets" role="group" aria-label="Scenario"></div>
+    <div class="tape" id="tape" aria-label="The log"><svg id="tapesvg" role="img" aria-label="Log records with prevLSN and undoNextLSN arrows"></svg></div>
+    <div class="row phase" id="phases" role="group" aria-label="Jump to phase"></div>
+    <div class="steprow">
+      <button id="prev" aria-label="Previous step">← Back</button>
+      <button id="next" aria-label="Next step">Next →</button>
+      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Step">
+      <span id="count" class="small mono"></span>
+    </div>
+    <div class="simgrid" id="simgrid" style="margin-top:14px">
+      <div>
+        <div class="panel narr" id="narr" aria-live="polite"></div>
+        <div id="verify" class="verify"></div>
+      </div>
+      <div class="code" id="simcode" style="margin-top:0"></div>
+    </div>
+    <div class="tabs4" id="tables" style="margin-top:14px"></div>
+    <p class="small" style="margin-top:12px">Arcs above the tape are prevLSN links, one colour per transaction. Dashed pink arcs below come from CLRs and point to their undoNextLSN. The dashed line marks flushedLSN: everything to its left is on disk. LSNs are small illustrative numbers; real RookieDB LSNs are byte offsets. Each page here has two slots so writes to different parts of a page stay visible.</p>
+
+    <h3>Add operations yourself</h3>
+    <div class="panel">
+      <div class="ops" id="ops">
+        <label class="small" for="opT">Transaction</label><select id="opT" style="width:auto"></select>
+        <label class="small" for="opP">Page</label><select id="opP" style="width:auto"></select>
+        <label class="small" for="opO">Slot</label><select id="opO" style="width:auto"><option value="0">0</option><option value="1">1</option></select>
+      </div>
+      <div class="ops" id="opbtns" style="margin-top:10px"></div>
+      <p class="small" id="opmsg" style="margin:10px 0 0">Operations are added to the end of the current scenario's forward processing. Crash and recover runs restart() on whatever you've built.</p>
+    </div>
+
+    <h3>Break it</h3>
+    <p class="small">Each switch changes one line of your code to a plausible wrong version. The demo button loads a scenario where the damage is visible; step to the end and the check under the narration shows which page came back wrong.</p>
+    <div class="bugs" id="bugs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="picture">
+  <div class="wrap">
+    <h2>The problem: memory can hold changes the disk doesn't, and the reverse</h2>
+    <p>The database keeps pages in a buffer pool in memory and writes them to disk later. A crash wipes memory. Two promises still have to hold. <b>Atomicity</b>: a transaction that didn't commit leaves no trace. But the buffer manager is allowed to write a dirty page to disk before the transaction commits (<b>STEAL</b>), so uncommitted changes can already be on disk. <b>Durability</b>: a committed transaction's changes survive. But commit doesn't force pages to disk (<b>NO-FORCE</b>), so committed changes can be missing from disk. After a crash, the disk may have changes that must be removed and be missing changes that must be added. The log is what lets recovery do both.</p>
+    <div id="memwrap">
+      <div class="mem">
+        <div class="zone ram"><h4>Memory</h4>
+          <div class="box">Buffer pool: P1 "T1a" (dirty), P4 "T3a" (dirty)</div>
+          <div class="box">Transaction table: T2 ABORTING, T3 RUNNING</div>
+          <div class="box">Dirty page table: P1:30, P3:50, P4:80</div>
+          <div class="box">Log tail not yet flushed</div></div>
+        <div class="zone disk"><h4>Disk</h4>
+          <div class="box">Data pages: P2 has T2's uncommitted write (STEAL)</div>
+          <div class="box">P3 lacks T1's committed write (NO-FORCE)</div>
+          <div class="box">Log up to flushedLSN, master record at LSN 0</div></div>
+      </div>
+      <button id="memcrash">Crash</button>
+    </div>
+    <h3>Write-ahead logging: two rules</h3>
+    <p><b>1. A log record describing a change to a page reaches disk before the page does.</b> Otherwise a page could hold a change that no log record explains, and nobody could undo it. In RookieDB this is <code>pageFlushHook</code>: before the buffer manager writes a page, it flushes the log up to that page's pageLSN.</p>
+    <p><b>2. All of a transaction's records, including its commit record, reach disk before commit returns.</b> Otherwise a "committed" transaction could be lost. That is the <code>flushToLSN</code> in your <code>commit</code>.</p>
+    <h3>Restart: three passes</h3>
+    <div class="passes">
+      <div class="panel"><b>Analysis</b><p>Start at the last checkpoint, scan forward, rebuild the transaction table and DPT as of the crash. Winners (committed) get their End record; losers become RECOVERY_ABORTING.</p></div>
+      <div class="panel"><b>Redo</b><p>From the smallest recLSN, reapply every change that might be missing, losers' included. Afterwards the database matches the instant of the crash: "repeating history".</p></div>
+      <div class="panel"><b>Undo</b><p>Roll back all losers together in one backward pass, writing a CLR for every undone change, then an End record for each.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px"><code>restart()</code> is provided: analysis → redo → clean DPT → undo → checkpoint.</p>
+  </div>
+</section>
+
+<section class="band" id="concepts">
+  <div class="wrap">
+    <h2>Seven numbers and pointers carry the whole algorithm</h2>
+    <div class="glos" id="glos"></div>
+    <h3>The universal pattern</h3>
+    <p>Almost every forward-processing function you wrote does these three things: make a record whose <b>prevLSN = the transaction's current lastLSN</b>, <b>append</b> it to get its new LSN, then <b>set lastLSN = that LSN</b>. That is what builds each transaction's backward chain, the arcs above the tape.</p>
+    <h3>Transaction statuses only move forward</h3>
+    <p class="mono" style="background:var(--p1);padding:12px;border-radius:10px;overflow-x:auto;white-space:pre">RUNNING → COMMITTING → COMPLETE
+RUNNING → ABORTING → COMPLETE            normal operation, rolled back by end()
+RUNNING → RECOVERY_ABORTING → COMPLETE   during restart, rolled back by restartUndo()</p>
+    <h3>Log record types in RookieDB</h3>
+    <div class="scroll" style="overflow-x:auto">
+      <table class="stack" id="rtypes"><thead><tr><th>Record</th><th>Has transNum</th><th>Undoable</th><th>Redoable</th><th>Analysis does to the DPT</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="small">Free-page and undo-alloc-page remove the page from the DPT because they take effect on disk immediately. Data from before a free survives because RookieDB logs an update from the old bytes to zeroes just before freeing the page; undoing that update restores them.</p>
+  </div>
+</section>
+
+<section class="band alt" id="functions">
+  <div class="wrap">
+    <h2>Your eleven functions, with every line explained</h2>
+    <p>The code is exactly what is in your repo, with its real line numbers, so you can scroll the same file during the walkthrough. Greyed lines came from the skeleton. Click any line for what it does and why.</p>
+    <div class="fgrid">
+      <div class="flist" id="flist" role="group" aria-label="Function"></div>
+      <div>
+        <div class="chip" id="ftask"></div>
+        <h3 id="fname" class="mono" style="font-size:22px;margin-top:8px"></h3>
+        <p id="fsum"></p>
+        <div class="fview">
+          <div class="code click" id="fcode" style="margin-top:0"></div>
+          <div class="panel expl" id="fexpl" aria-live="polite"></div>
+        </div>
+        <h3>Discussion questions staff may ask</h3>
+        <div id="fqs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ckpt">
+  <div class="wrap">
+    <h2>Packing a checkpoint into End records</h2>
+    <p>One log record must fit in one 4096-byte page. An EndCheckpoint record takes 5 header bytes, 16 bytes per DPT entry and 17 per transaction entry. Your loops add DPT entries first, then transactions, and before each add ask <code>fitsInOneRecord(size + 1, …)</code>. The spec's example is 200 dirty pages and 300 transactions.</p>
+    <div class="pk">
+      <div class="panel">
+        <label for="pkD">Dirty pages: <span id="pkDv"></span></label><input type="range" id="pkD" min="0" max="600" value="200">
+        <label for="pkT">Transactions: <span id="pkTv"></span></label><input type="range" id="pkT" min="0" max="600" value="300">
+        <label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="pkClear" style="width:20px;height:20px;accent-color:var(--pink);flex:none"><span>Use <code>.clear()</code> instead of <code>new HashMap&lt;&gt;()</code>, on a log that keeps record objects</span></label>
+        <p class="small" style="margin-top:12px"><span class="dot" style="background:var(--sky)"></span>DPT entries <span class="dot" style="background:var(--pink);margin-left:10px"></span>transaction entries</p>
+      </div>
+      <div><div class="recs" id="recs"></div><p id="pkmsg" style="margin-top:12px"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fuzzy">
+  <div class="wrap">
+    <h2>Fuzzy checkpoints: why analysis needs three extra rules</h2>
+    <p>Transactions keep running while a checkpoint is taken, so things can happen between the Begin and End records that the snapshot doesn't know about. Example 2 in the simulator has exactly that: T5 commits and ends, and T6 aborts, after the snapshot was copied at @10 but before it was written at @20.</p>
+    <div class="scroll" style="overflow-x:auto"><table class="stack"><thead><tr><th class="n">LSN</th><th>Record</th></tr></thead><tbody>
+      <tr><td class="n">5</td><td>T5 updates P7 (prevLSN 0)</td></tr><tr><td class="n">8</td><td>T6 updates P9 (prevLSN 0)</td></tr><tr><td class="n">10</td><td>BeginCheckpoint</td></tr><tr><td class="n">12</td><td>T6 Abort (prevLSN 8)</td></tr><tr><td class="n">15</td><td>T5 Commit (prevLSN 5)</td></tr><tr><td class="n">18</td><td>T5 End (prevLSN 15)</td></tr><tr><td class="n">20</td><td>EndCheckpoint: DPT {P7:5, P9:8}; transactions {T5: (RUNNING, 5), T6: (RUNNING, 8)}</td></tr>
+    </tbody></table></div>
+    <h3>Rule 1: the checkpoint's recLSN wins</h3>
+    <p>The scan starts at @10 and never sees @5 or @8. Without the checkpoint's DPT, P7 and P9 would be missing, redo would have nothing to do, and T5's committed write to P7 would be lost. And when the scan did see a later update to a page before reaching the End record, putIfAbsent would have stored that later LSN; <code>put</code> replaces it with the checkpoint's earlier, true recLSN.</p>
+    <h3>Rule 2: skip transactions in endedTransactions</h3>
+    <p>The snapshot still lists T5 as RUNNING, but the scan already saw its End at @18. Without the check, T5 is re-added as RUNNING, aborted after the scan, and its committed write to P7 is undone. That breaks durability.</p>
+    <h3>Rule 3: only take a status that is more advanced</h3>
+    <p>The scan moved T6 to RECOVERY_ABORTING at @12 (rank 1). The snapshot says RUNNING (rank 0), which is just stale, so T6 keeps RECOVERY_ABORTING. The same goes for lastLSN: the snapshot's 8 is smaller than the 12 already seen, so 12 stays.</p>
+    <div class="row" style="margin:14px 0 20px"><button data-load="ex2">Load example 2 in the simulator</button></div>
+    <h3>Status rank: does analysis take the checkpoint's status?</h3>
+    <div class="panel">
+      <div class="sr">
+        <div><label for="srA">Status analysis already has</label><select id="srA"></select></div>
+        <div><label for="srB">Status in the checkpoint</label><select id="srB"></select></div>
+      </div>
+      <p id="srOut" style="margin:14px 0 0;font-size:17px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mock">
+  <div class="wrap">
+    <h2>Mock walkthrough</h2>
+    <p>Two functions are drawn at random, as staff would. For each: walk through the code out loud (1 point), then answer two discussion questions (2 points). Grade yourself honestly against the model answer.</p>
+    <div class="row"><button id="mkNew">Draw two functions</button><span class="small">Score <span class="score" id="mkScore">0</span> / 6</span></div>
+    <div id="mkBody" class="mock" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="band alt" id="cheat">
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Cheat sheet</h2><button class="copy" id="cheatCopy">Copy as text</button></div>
+    <div class="cheat" id="cheatBody" style="margin-top:14px">
+      <div class="panel"><h3>Forward processing</h3><ul>
+        <li>Pattern: prevLSN = lastLSN → append → lastLSN = new LSN.</li>
+        <li><b>logPageWrite</b>: update record (before + after bytes); DPT <code>putIfAbsent</code> so recLSN stays the first dirtier; returns the pageLSN.</li>
+        <li><b>commit</b>: record, <code>flushToLSN</code> (durability), COMMITTING.</li>
+        <li><b>abort</b>: record, ABORTING. No undo, no flush.</li>
+        <li><b>end</b>: if ABORTING, <code>rollbackToLSN(t, 0)</code>; End built after rollback; COMPLETE; remove.</li>
+        <li><b>rollbackToSavepoint</b>: <code>rollbackToLSN(t, savepointLSN)</code>; status unchanged.</li></ul></div>
+      <div class="panel"><h3>Rolling back (rollbackToLSN, restartUndo)</h3><ol>
+        <li>Start at newest record, or its undoNextLSN if it's a CLR.</li>
+        <li>While currentLSN &gt; target (strictly).</li>
+        <li>If undoable: <code>clr = record.undo(lastLSN)</code> (builds only), append, lastLSN = CLR, <code>clr.redo()</code> applies it.</li>
+        <li>Next = undoNextLSN if present, else prevLSN.</li>
+        <li>restartUndo: always the largest pending LSN across losers; next 0 → End, remove.</li></ol></div>
+      <div class="panel"><h3>Checkpoint</h3><ul>
+        <li>Begin; DPT entries then transaction entries; <code>fitsInOneRecord(size + 1, …)</code>.</li>
+        <li>Full → append, then <code>new HashMap</code>, not <code>.clear()</code>: the record object references the old map (RookieDB copies it to bytes at append, but don't rely on that).</li>
+        <li>Transaction entries are (status, lastLSN).</li>
+        <li>Final End always; flush; then master → Begin.</li>
+        <li>Record size 5 + 16·DPT + 17·txn ≤ 4096. 200 + 300 → 200+52, 240, 8.</li></ul></div>
+      <div class="panel"><h3>Analysis</h3><ul>
+        <li>Start at master's checkpoint.</li>
+        <li>transNum present → add if missing, lastLSN = this LSN.</li>
+        <li>Update / CLR → DPT putIfAbsent. Free page / undo-alloc page → remove.</li>
+        <li>Commit → COMMITTING. Abort → RECOVERY_ABORTING. End → cleanup, COMPLETE, remove, endedTransactions.</li>
+        <li>EndCheckpoint: DPT <code>put</code>; skip ended; larger lastLSN; status only if higher rank; ABORTING → RECOVERY_ABORTING.</li>
+        <li>After: COMMITTING → End, remove. RUNNING → RECOVERY_ABORTING + Abort, lastLSN = it. Copy keys first.</li></ul></div>
+      <div class="panel"><h3>Redo</h3><ul>
+        <li>Empty DPT → return. Start at min recLSN.</li>
+        <li>Partition and alloc-page records: always redo.</li>
+        <li>Page changes: redo only if (1) page in DPT, (2) LSN ≥ recLSN, (3) pageLSN &lt; LSN.</li>
+        <li>Cheap checks first; fetch page, unpin in <code>finally</code>.</li>
+        <li>Losers too: repeat history.</li></ul></div>
+      <div class="panel"><h3>Ranks and pointers</h3><ul>
+        <li>statusRank: RUNNING 0; COMMITTING, ABORTING, RECOVERY_ABORTING 1; COMPLETE 2.</li>
+        <li>lastLSN: transaction's newest record. pageLSN: last record that changed a page. recLSN: first record that dirtied it since its flush.</li>
+        <li>undoNextLSN on a CLR = prevLSN of the record it undid.</li>
+        <li>CLRs are redoable, never undoable.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lecture">
+  <div class="wrap">
+    <h2>Where the project differs from lecture (use lecture on exams)</h2>
+    <div class="scroll" style="overflow-x:auto"><table class="stack"><thead><tr><th>Area</th><th>Project (RookieDB)</th><th>Lecture</th></tr></thead><tbody>
+      <tr><td>Forward processing</td><td>Logs page and partition allocations and frees</td><td>No such logging</td></tr>
+      <tr><td>Checkpoints</td><td>The end checkpoint can span several records</td><td>One end checkpoint record</td></tr>
+      <tr><td>Restart</td><td>Removes non-dirty pages from the DPT after redo</td><td>No such step</td></tr>
+      <tr><td>Restart</td><td>Takes a checkpoint after undo</td><td>No such step</td></tr>
+      <tr><td>Analysis</td><td>Single pass; merges each EndCheckpoint when it is reached</td><td>Loads the checkpoint's tables first, then scans (same result)</td></tr>
+      <tr><td>Analysis</td><td>Handles alloc and free records; free-page and undo-alloc-page remove from the DPT</td><td>No such records</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:16px">Code shown is read from your repo's <code>ARIESRecoveryManager.java</code> (commit <span class="mono">e2d716f</span>). The simulator models update, CLR, commit, abort, end and checkpoint records; alloc and free records are described in text only.</p>
+  </div>
+</section>
+
+<script src="code.js"></script>
+<script src="content.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
