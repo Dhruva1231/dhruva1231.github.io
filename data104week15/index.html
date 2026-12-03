@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Section Prep: Week 13 (Open Science &amp; Data From Below)</title>
+<meta name="description" content="DATA C104 section prep for Thursday Dec 3: Week 13 lectures 32–34 (Open Science; Data From Below), the cases for the warm-up quiz, nuances, and discussion prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Section prep: Week 13 (Open Science &amp; Data From Below)</h1>
+<p class="sub">For Thursday's section. Covers last week's lectures and readings, Nov 16–20 (lectures 32–34). Week 14 was Thanksgiving, with no lectures. Two goals: knowing the cases cold for the 10-minute written warm-up, and having real things to say in discussion.</p>
+
+<nav class="toc" aria-label="Contents">
+<span class="label">Contents</span>
+<ol>
+<li><a href="#map">The week at a glance</a></li>
+<li><a href="#quiz">Part 1: Quiz survival kit (cases, numbers, terms)</a></li>
+<li><a href="#read">Part 2: Reading walkthroughs</a></li>
+<li><a href="#connect">How it connects to earlier weeks</a></li>
+<li><a href="#nuance">Part 3: Nuances to argue about</a></li>
+<li><a href="#life">Part 4: Your own experience (prompts)</a></li>
+<li><a href="#discuss">Discussion questions</a></li>
+<li><a href="#selftest">Self-test</a></li>
+</ol>
+</nav>
+
+<!-- ===================================================== -->
+<h2 id="map">1. The week at a glance</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Day</th><th>Lecture</th><th>Required</th><th>Optional</th></tr></thead>
+<tbody>
+<tr><td>Mon 11/16</td><td>32 · Open Science</td><td>Denisse Alejandra, “Reimagining Open Science Through a Feminist Lens” (Medium). <strong>I couldn't read this one; see §2c.</strong></td><td>Sabina Leonelli, <i>Philosophy of Open Science</i> (Cambridge Elements, 2023); Srinivasan, “Stop the Robot Apocalypse” (see the Week 11 page); Claude Constitution</td></tr>
+<tr><td>Wed 11/18</td><td>33 · Data From Below</td><td>Gwen Ottinger, “Data Hopes” (from <i>The Science of Repair</i>); “Feminist Data Manifest-No”</td><td>—</td></tr>
+<tr><td>Fri 11/20</td><td>34 · (no title on the calendar)</td><td>None listed</td><td>—</td></tr>
+</tbody></table></div>
+
+<div class="card key">
+<span class="label">The one-sentence version</span>
+<p>“Data from below” asks who gets to make knowledge and what it's for. Ottinger shows that the science people need is often not the science that proves harm, but the science that keeps hope alive and creates new routes to justice. The Manifest says the same from another side: refuse data systems that turn people into data points, and insist on consent, accountability and care.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="quiz">2. Part 1: Quiz survival kit</h2>
+
+<h3>2a. The cases</h3>
+<p>These are the examples most likely to show up in a short-answer question. Each one can be used to illustrate a concept.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Case</th><th>Key facts</th><th>Illustrates</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Benicia vs. Valero</strong> (Ottinger)</td>
+<td>Valero wanted to bring crude oil in by rail (CBR). A 2008 settlement, negotiated by the Good Neighbor Steering Committee (GNSC), led to an air monitoring station. It ran 2010–2012, its data were never made public, and it was decommissioned in 2013. The City Council denied the CBR permit in 2016. A new nonprofit, the Benicia Community Air Monitoring Program (BCAMP), began producing data in early 2022.</td>
+<td>Affirmative vs. transformative hope. Monitoring as an “educational tool” rather than proof.</td>
+</tr>
+<tr>
+<td><strong>New Sarpy, Louisiana</strong> (Ottinger)</td>
+<td>Neighbors of the Orion refinery (Concerned Citizens of New Sarpy, CCNS) sued under the Clean Air Act, staged direct actions, and ran a health study. The symptom survey used questions matched to NHANES, a national dataset, for comparison. Results were presented in Nov 2022: significantly higher rates of frequent coughing, wheezing, headaches, asthma and chronic bronchitis. Cancer and childhood asthma were elevated but not statistically significant (about a 20% chance of occurring by chance). A settlement had already weakened the lawsuit.</td>
+<td>“Proof can kill hope.” Residents heard that they “weren't very sick.” The evidence norm depends on a shared standard.</td>
+</tr>
+<tr>
+<td><strong>Meaning from Monitoring</strong> (Ottinger)</td>
+<td>Started with a design workshop in Richmond in April 2016, with the CREATE Lab (Carnegie Mellon) and Intel Labs. Built Air Watch Bay Area. <strong>Pilot:</strong> 9 volunteers from Richmond, Crockett and Rodeo wore FitBits and pulse oximeters and logged feelings in an app; the analysis found weak correlations, and for most people higher pollution went with lower heart rate. <strong>Phase 2:</strong> 31 residents of Crockett and Rodeo tracked their health in spring 2018. The analysis found no correlations. Ottinger first called the project an “instructive failure.”</td>
+<td>Individual patterns vs. group aggregates. Hope's “dynamic tendencies.” Assumptions behind statistics (below).</td>
+</tr>
+<tr>
+<td><strong>Refinery fenceline benzene data</strong> (Ottinger)</td>
+<td>From 2018, US refineries had to measure benzene at the fenceline, using two-week samples with a reporting lag. Ottinger's team built Refinery Air Watch and worked on the Toxic Soup Index. California refinery monitoring data couldn't be downloaded. A 2023 bill by State Senator Lena Gonzalez, informed by an Earthjustice report, fixed the access problems.</td>
+<td>Transparency that has teeth. Data access as accountability.</td>
+</tr>
+<tr>
+<td><strong>Benicia Industrial Safety Ordinance</strong> (Ottinger)</td>
+<td>The ordinance was defeated under Valero's pressure. The refinery did agree to speed up fenceline monitoring that the Bay Area Air Quality Management District (BAAQMD) required. In spring 2019, settlement money was donated to Air Watch Bay Area.</td>
+<td>Ripple effects. Hope's results aren't always the ones you planned for.</td>
+</tr>
+<tr>
+<td><strong>Feminist Data Manifest-No</strong></td>
+<td>32 numbered refusals and commitments. It closes by saying data is “at once an interpretation and in need of interpretation.”</td>
+<td>A values statement for “data from below.” Use specific numbers when you can (see §2b).</td>
+</tr>
+<tr>
+<td><strong>FRIES consent</strong> (Manifest #15, from Planned Parenthood)</td>
+<td>Consent must be Freely given, Reversible, Informed, Enthusiastic and Specific.</td>
+<td>Consent is more than one click on a terms-of-service page.</td>
+</tr>
+</tbody></table></div>
+
+<h3>2b. Names and numbers to know</h3>
+<ul>
+<li><strong>2008</strong> GNSC settlement · <strong>2010–12</strong> monitors ran · <strong>2013</strong> decommissioned · <strong>2016</strong> council denies CBR permit · <strong>April 2016</strong> Richmond design workshop · <strong>2018</strong> benzene fenceline reporting begins; Phase 2 (31 residents) · <strong>early 2022</strong> BCAMP data · <strong>spring 2019</strong> donation to Air Watch · <strong>2023</strong> Gonzalez bill · <strong>Nov 2022</strong> New Sarpy results · <strong>summer 2002</strong> New Sarpy's health study began · <strong>2014</strong> New York State fracking ban (cited as a precedent for precaution).</li>
+<li><strong>Five</strong> statistically significant findings in New Sarpy: coughing, wheezing, headaches, asthma and chronic bronchitis. <strong>Two</strong> that weren't: cancer and childhood asthma.</li>
+<li><strong>Three</strong> assumptions behind the evidence norm, as Ottinger's collaborator Nafus questions them: (1) pollution is experienced the same way across a community, (2) different bodies respond to the same exposures in similar ways, and (3) illness follows a bell-curve distribution.</li>
+<li><strong>32</strong> refusals in the Manifest; <strong>#15</strong> is FRIES; <strong>#9</strong> is the “no” option; <strong>#11</strong> is the “ruse of consent.”</li>
+</ul>
+
+<h3>2c. Concept cheat sheet</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Term</th><th>Plain meaning</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence norm</strong></td><td>The shared expectation that our obligation to act grows as evidence of harm grows. Ottinger says it often assumes people share one standard of “evidence” and that harm shows up as a count of people with the same illness.</td><td>Ottinger</td></tr>
+<tr><td><strong>Health norm</strong></td><td>“Protect people from things that will make them sick.” Polluting industry often turns this into “make sure not too many people get too sick.”</td><td>Ottinger</td></tr>
+<tr><td><strong>Affirmative hope</strong></td><td>Hope that an existing norm will be upheld (e.g., the health norm, the evidence norm). Responds to uncertainty about enforcement.</td><td>Ottinger</td></tr>
+<tr><td><strong>Transformative hope</strong></td><td>Hope that the norms themselves can change, so that a practice becomes unacceptable whatever its measured impact.</td><td>Ottinger</td></tr>
+<tr><td><strong>Scientific chauvinism</strong></td><td>Treating only “really science” as valid knowledge, which shuts out residents' knowledge of their own bodies and neighborhoods.</td><td>Ottinger</td></tr>
+<tr><td><strong>Reparative science / moral repair</strong></td><td>Research that aims to restore good relations after chronic injustice, not just to prove the injustice.</td><td>Ottinger, drawing on Walker</td></tr>
+<tr><td><strong>Dynamic hope</strong></td><td>Acts of hoping reshape what seems possible and who is allied, so outcomes can come from unexpected places.</td><td>Ottinger, citing Margaret Urban Walker</td></tr>
+<tr><td><strong>Proof vs. hope</strong></td><td>Proof is something you arrive at. Hope is a practice you never finish. Conclusive findings can close off the question of “what next.”</td><td>Ottinger</td></tr>
+<tr><td><strong>Data from below</strong></td><td>Knowledge made from the standpoint of the people most affected. The Manifest's #12 says those “most screwed over by data have the best understanding of data.”</td><td>Course term; Manifest</td></tr>
+<tr><td><strong>Damage-centered vs. desire-centered research</strong></td><td>Damage-centered research collects data to reproduce harm. Desire-centered research centers thriving, joy and self-determination.</td><td>Manifest #22</td></tr>
+<tr><td><strong>Ruse of consent</strong></td><td>The idea that consent papers over the conditions of force and violence that make “consent” possible in the first place.</td><td>Manifest #11</td></tr>
+<tr><td><strong>Phony ethics / false transparency</strong></td><td>Ethics or transparency used as cover, which lets system builders off the hook.</td><td>Manifest #5</td></tr>
+<tr><td><strong>Openness as sharing vs. judicious connection</strong></td><td>Leonelli warns that sharing-only openness can narrow epistemic diversity and worsen epistemic injustice. She proposes framing openness as judicious connection.</td><td>Leonelli (optional)</td></tr>
+</tbody></table></div>
+
+<h3>2d. HCE tools to name in an answer</h3>
+<p>Week 13 mostly uses <strong>power</strong> (who decides what counts), <strong>representation and classification</strong> (what the monitors and surveys could see), <strong>narratives</strong> (the stories of “proof” and “failure”), <strong>identity/positionality</strong> (who the researcher is and where they stand), <strong>vulnerability</strong> (uneven exposure), <strong>co-production</strong> (how norms and tools shape each other), and <strong>agency</strong> (what residents can actually do). Name the tool, then point to the case.</p>
+
+<!-- ===================================================== -->
+<h2 id="read">3. Part 2: Reading walkthroughs</h2>
+
+<h3>3a. Ottinger, “Data Hopes”: the argument in five moves</h3>
+<ol>
+<li><strong>Hope is a precondition for justice.</strong> “Without possibility, there can be no hope, and the loss of hope can doom progress toward justice.” Chronic injustice wears hope down, so restoring it is part of repairing relations.</li>
+<li><strong>Two people talking past each other.</strong> Ottinger asked Marilyn Bardet what the monitoring data would buy. Bardet said it was an educational tool: “People look at it and they know they've got a refinery.” Bardet wasn't denying that data could prove harm. She saw monitoring as opening possibilities that didn't depend on what the data proved.</li>
+<li><strong>Proof can kill hope.</strong> In New Sarpy, the health study was rigorous and found real effects. But its conclusion came with no next step, and from residents' point of view it meant they weren't as sick as they thought. Ottinger: “The symptom survey's results didn't reinvigorate hopes; they further quashed them.” Her lesson: a study has to end with new possible routes to justice, not just new knowledge.</li>
+<li><strong>Statistics carries assumptions.</strong> The evidence norm assumes shared experiences and bell-curve illness. Nafus's analysis of the two phases suggested that bodies, and the neighborhoods' exposures, vary more than the averages allow, so aggregating them could hide patterns. The implication: collectivize the diverse harms without forcing them into one average, and set new standards for what “knowing well” means.</li>
+<li><strong>Hope has dynamic tendencies.</strong> The project looked like a failure, but it brought neighboring communities together, shaped the Benicia fight, produced fenceline monitoring, and led to the 2023 data-access law. “The results of our data analysis did not matter at all. Yet we couldn't have contributed if we hadn't been actively trying to analyze the data.” Her closing advice: “you've got to stick around.”</li>
+</ol>
+
+<h3>3b. The Feminist Data Manifest-No: the 32 refusals by theme</h3>
+<p>It's a list of refusals paired with commitments. Organized by theme:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Theme</th><th>Refusals</th><th>What it asks for</th></tr></thead>
+<tbody>
+<tr><td>Consent</td><td>#9 (no ultimatums, no blocked access), #11 (ruse of consent), #15 (one-time click)</td><td>“No” as a real option; consent that is ongoing and specific (FRIES).</td></tr>
+<tr><td>Ethics and transparency as cover</td><td>#5 (phony ethics, false transparency), #17 (half-measures that defer vulnerable users' needs)</td><td>Accountability that changes outcomes, not PR.</td></tr>
+<tr><td>Permanence and ownership</td><td>#3 (data about people in perpetuity), #6 (extractivism), #19 (extraction logic), #31 (settler ownership)</td><td>Data as something to be cared for, laid to rest, and owned by the people it describes.</td></tr>
+<tr><td>Who decides, and research practice</td><td>#8 (work about minoritized people), #10 (closing the door behind us), #13 (privileged people deciding for others), #21 (changing institutions only by persuading them), #22 (damage-centered research)</td><td>Co-constructed questions, reciprocal research, desire-centered methods.</td></tr>
+<tr><td>Prediction and technosolutionism</td><td>#24 (tech as moral cover for punitive logic), #25 (prediction that presumes it knows better)</td><td>Community-centered decision-making.</td></tr>
+<tr><td>Numbers as truth</td><td>#26 (data matters only when big), #29 (overvaluing the quantitative and “objective”)</td><td>Subjective, embodied, qualitative knowledge.</td></tr>
+<tr><td>Labor and language</td><td>#23 (gig economy), #14 (Silicon Valley's “disruption” rhetoric)</td><td>Solidarity with precarious workers and social-justice histories.</td></tr>
+<tr><td>Access and personhood</td><td>#18 (accessibility deferred), #32 (reducing people to data points)</td><td>Accessible design; personhood as a data value.</td></tr>
+</tbody></table></div>
+<p>The closing line is the one to remember: “Data is a thing, a process, and a relationship we make and put to use. We can make it and use it differently.”</p>
+
+<h3>3c. Alejandra and Leonelli</h3>
+<div class="card note">
+<span class="label">Unverified: read Alejandra yourself</span>
+<p>I could not retrieve the full text of the Medium piece, so I can't summarize its argument. The course calendar credits “Denisse Alejandra.” A search summary describes a December 2018 post that critiques open science as a route to productivity and competition, and that proposes “harm reduction” as a way to design safer practices. The same summary says the piece was presented by Denisse Albornoz of OCSDNet and Hiperderecho. I could not confirm that these are the same person. Treat this summary as unverified, and fill in the actual argument from the text before section.</p>
+</div>
+<p><strong>Leonelli (optional)</strong> is the counterweight. From the Cambridge Elements summary: openness understood as sharing resources can limit epistemic diversity and make epistemic injustice worse. Leonelli proposes “judicious connection,” a process-oriented view of openness. Use her to test whether “open” is always good: whose knowledge does open sharing reach, and whose does it miss?</p>
+
+<h3>3d. Lectures 32–34</h3>
+<p>The lecture slides for 32–34 aren't in my files. The lecture text stops at 25, plus an extra on research ethics. The lecture takeaways here come from the readings and the calendar, so check them against your own notes.</p>
+
+<!-- ===================================================== -->
+<h2 id="connect">4. How it connects to earlier weeks</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Earlier</th><th>Idea</th><th>Week 13 link</th></tr></thead>
+<tbody>
+<tr><td>Week 2: Bowker &amp; Star</td><td>Classifications work invisibly. “Counting” decides what “counts.”</td><td>Refinery data were mostly not public. What got monitored, and what didn't, decided what could be known.</td></tr>
+<tr><td>Week 3: Collins &amp; Pinch (Cumbrian sheep farmers); L7 socially robust knowledge</td><td>Scientists struggled to listen to local expertise. Trust in science depends on taking local knowledge seriously.</td><td>Residents' accounts of odors and symptoms were the knowledge that the surveys couldn't capture.</td></tr>
+<tr><td>Week 4 and L9: Scott; Clayton, eugenics and statistics</td><td>Statistics and the state co-produced each other. Significance tests have a contested history.</td><td>Ottinger's critique of the bell curve and the significance threshold (the “20% chance”).</td></tr>
+<tr><td>Week 6: Porter; L14 quantification</td><td>Numbers earn trust by appearing impersonal and objective.</td><td>Manifest #29. Residents didn't trust the “objective” result that they weren't sick.</td></tr>
+<tr><td>Week 11: Sun, Janesville and Port Washington</td><td>Process failures, NDAs and “blindsided” residents. Thymos: the need to be heard.</td><td>Manifest #9 (“no” as a real option); Ottinger's “being heard” through shared data.</td></tr>
+<tr><td>Week 9 and L22–24: Silicon Valley, “move fast”</td><td>Disruption rhetoric and the platform economy.</td><td>Manifest #14 pushes back on that vocabulary.</td></tr>
+</tbody></table></div>
+
+<!-- ===================================================== -->
+<h2 id="nuance">5. Part 3: Nuances to argue about</h2>
+<p>These are the places where the readings disagree with each other or with themselves. Bring one of them into discussion.</p>
+
+<div class="card">
+<span class="label">1 · Proof vs. hope</span>
+<p>Ottinger says that proof alone isn't enough and can even drain hope. But the course is built on evidence, and the evidence norm is one of the things she wants to keep. <strong>Question:</strong> when does moving from proof to hope become giving up on accountability?</p>
+</div>
+
+<div class="card">
+<span class="label">2 · When is failure a success?</span>
+<p>Meaning from Monitoring was first called an “instructive failure,” then reframed as a set of wins. That reframing is part of the lesson. It's also a risk: if any outcome counts as success, is the claim still testable? <strong>Question:</strong> how would you tell an honest reframing from a rescue story?</p>
+</div>
+
+<div class="card">
+<span class="label">3 · Whose hope sets the agenda?</span>
+<p>Ottinger pitched the monitoring project to residents. Some said no, that it wasn't the fight they wanted. The Manifest says researchers shouldn't “close the door behind” themselves (#10), that privileged people shouldn't decide for others (#13), and that questions should be co-constructed (#21). <strong>Question:</strong> when a researcher starts the project, can it still be “data from below”? What would have to be true?</p>
+</div>
+
+<div class="card">
+<span class="label">4 · Transparency: cover or accountability?</span>
+<p>The Manifest rejects “false proclamations of transparency” (#5). Ottinger fought for public access to refinery data, and a 2023 law followed. Both can be true. <strong>Test:</strong> does the transparency give people a lever they can actually use, or does it just look good? Who can check the claims?</p>
+</div>
+
+<div class="card">
+<span class="label">5 · Refusing vs. opting out</span>
+<p>The Manifest's #9 says “not everyone can safely refuse or opt out without consequence or further harm.” The New Sarpy neighbors couldn't simply leave the refinery's effects behind either. <strong>Question:</strong> is a “no” button a real choice if saying no costs you something? What would a structural “no” look like?</p>
+</div>
+
+<div class="card">
+<span class="label">6 · Repair the statistics, or drop them?</span>
+<p>Week 9 argued that modern statistics was co-produced with eugenics. Ottinger keeps the evidence norm and changes its assumptions. Her view: the norm “is not less valid” even as its shape changes. Manifest #29 goes further and wants methods that go beyond the quantitative/qualitative split. <strong>Question:</strong> can statistics be repaired, or does its history stay in the tool?</p>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="life">6. Part 4: Your own experience (prompts)</h2>
+<p>The goal is to speak from experience, not to read from a script. Pick two prompts. Before section, write three or four sentences on each, in your own words. The page doesn't include personal stories, so you'll keep these private. Two anchors from your public record that you could draw on: the <strong>AID</strong> disaster-response app (Congressional App Challenge, FL-19) and your <strong>FTC robotics</strong> work.</p>
+
+<div class="card key">
+<span class="label">A · Who did you picture as the user?</span>
+<p>Think of a project you built or helped build, such as AID or robotics. Who did you imagine using it? Did you ask any of those people? Map this to Manifest #7 (“intelligible, tangible, and controllable”), #8 and #13.</p>
+</div>
+
+<div class="card key">
+<span class="label">B · Your data vs. the average</span>
+<p>Have you tracked yourself with an app, watch, grades, or a score that didn't match how you felt? What did you do? Ottinger's pilot found that individuals could see patterns in their own data, while the group analysis was weak.</p>
+</div>
+
+<div class="card key">
+<span class="label">C · A decision about you, made without you</span>
+<p>A school, job, app, city or company made a call that affected you. What would have made you trust the decision, even if you disliked the outcome? Connect this to Sun's “thymos” from Week 11 and Manifest #9.</p>
+</div>
+
+<div class="card key">
+<span class="label">D · Hope fatigue</span>
+<p>Have you been in a fight you lost, or one that stalled? What kept you going, or what made you stop? Was your hope affirmative (the existing rules will be enforced) or transformative (the rules should change)?</p>
+</div>
+
+<div class="card key">
+<span class="label">E · Run FRIES on one click</span>
+<p>Name one app, service or school system where you accepted terms without a real choice. Test it against FRIES: Freely given? Reversible? Informed? Enthusiastic? Specific? Which part fails?</p>
+</div>
+
+<div class="card key">
+<span class="label">F · A failure that counted</span>
+<p>Think of a project that didn't work out but still gave you something concrete, such as a team, a skill or a relationship. Is that “dynamic hope” in Ottinger's sense, or a comforting story? What's the difference?</p>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="discuss">7. Discussion questions</h2>
+<p>Have a take on two or three. Tie each one to a specific reading.</p>
+<ol class="q">
+<li><strong>Is “proof” the wrong goal for communities facing pollution?</strong> Ottinger says proof can kill hope. Argue for or against, using New Sarpy.</li>
+<li><strong>What is the health norm, and who gets to enforce it?</strong> The health norm can slide into “not too many get too sick.” Where does that happen in your own examples?</li>
+<li><strong>Is the Manifest's “refuse” a useful stance for researchers?</strong> Compare “refuse” with Ottinger's “commit to hope.” Which asks more of you?</li>
+<li><strong>What should a study do after it finishes?</strong> Ottinger says researchers have to name the next possibilities. Is that the researcher's job, or the community's?</li>
+<li><strong>Is open data always good?</strong> Read Ottinger's data-access fight alongside Leonelli's warning about sharing. Where do they agree, and where do they diverge?</li>
+<li><strong>Can statistics serve “data from below”?</strong> Use Nafus's three assumptions and Manifest #29 to argue it through.</li>
+</ol>
+
+<!-- ===================================================== -->
+<h2 id="selftest">8. Self-test</h2>
+<p>Cover the answers, say yours out loud, then check.</p>
+<ol class="q">
+<li><strong>What created the Benicia monitoring station, and when?</strong><details><summary>Answer</summary>A 2008 settlement negotiated by the Good Neighbor Steering Committee, tied to Valero's upgrade approval.</details></li>
+<li><strong>What did the New Sarpy symptom survey find, and which findings were not significant?</strong><details><summary>Answer</summary>Significantly more frequent coughing, wheezing, headaches, asthma and chronic bronchitis. Cancer and childhood asthma were not significant (about a 20% chance by chance).</details></li>
+<li><strong>Why did the New Sarpy results deepen despair?</strong><details><summary>Answer</summary>Residents read them as “weren't very sick,” cancer wasn't significant, the lawsuit had been weakened, and no next step was offered.</details></li>
+<li><strong>What's the difference between affirmative and transformative hope?</strong><details><summary>Answer</summary>Affirmative hope expects existing norms to be upheld. Transformative hope aims to change the norms so that a practice is unacceptable regardless of measured impact.</details></li>
+<li><strong>What did the 2018 Crockett and Rodeo phase find?</strong><details><summary>Answer</summary>No correlations between health indicators and air quality. The report pointed to possible reasons, such as sensitivity of monitors or localized pollution.</details></li>
+<li><strong>Name the three assumptions Nafus questions in the evidence norm.</strong><details><summary>Answer</summary>Pollution is experienced the same way across a community; bodies respond to exposures in similar ways; illness follows a bell-curve distribution.</details></li>
+<li><strong>What does Walker's “dynamic tendencies” of hope mean in Ottinger's account?</strong><details><summary>Answer</summary>Acts of hoping rework desires, possibilities and alliances, so the project's effects can reach unexpected places, such as Benicia from Richmond data.</details></li>
+<li><strong>Name three letters of FRIES.</strong><details><summary>Answer</summary>Freely given, Reversible, Informed, Enthusiastic, Specific.</details></li>
+<li><strong>What does Manifest #3 refuse?</strong><details><summary>Answer</summary>The use of data about people in perpetuity; it commits to laying data to rest when it's no longer serving the people it describes.</details></li>
+<li><strong>What is “scientific chauvinism,” and why does it matter for the evidence norm?</strong><details><summary>Answer</summary>Treating only “really science” as valid knowledge. It means residents' knowledge gets dismissed, and the evidence norm only works if everyone accepts the same standard of evidence.</details></li>
+</ol>
+
+<footer>
+Compiled Dec 3 2026 from the DATA C104 course calendar (data104.org), the readings on file, and the HCE Course Review Guide (Fall 2026). Not on file and not checked: the full Alejandra text, and the Week 13 lecture slides. Summaries are paraphrased study notes. Read the originals before quoting anything.
+</footer>
+</main>
+</body>
+</html>
