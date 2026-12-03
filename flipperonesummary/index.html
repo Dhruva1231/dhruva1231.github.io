@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Flipper One trailer — summary</title>
+<meta name="description" content="Summary of the Flipper One Kickstarter trailer: hardware, expansion and the use cases it shows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#b4531c; --accent-soft:#f6e6da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141716; --surface:#1d2120; --ink:#e7ebe5; --muted:#9aa39f; --line:#323a37;
+  --accent:#f0915a; --accent-soft:#3a271c; color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(22px,4vw,28px)/1.2 var(--display);margin:48px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font:14px var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+ol.uses li{margin:10px 0}
+.t{font:13px var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">Video summary</div>
+<h1>Flipper One: Open Linux Multi-tool</h1>
+<p class="sub">The official Kickstarter trailer from Flipper R&amp;D. This is the <strong>Flipper One</strong>, the newer and bigger device, not the Flipper Zero.</p>
+<p class="meta">3:53 · <a href="https://youtu.be/MMnnGAMqSUI">youtu.be/MMnnGAMqSUI</a> · summarized Dec 2, 2026</p>
+
+<div class="card key">
+<strong>There's no narration.</strong> The video is all music and visuals. This summary comes from the on-screen labels, what the device's screen shows and the video description.
+</div>
+
+<h2>What it is</h2>
+<p>A handheld, standalone Linux computer that's meant to be a base for building your own projects. The Zero is a pocket gadget for hacking radio and access signals. The One is pitched as a general-purpose machine you can turn into a network multi-tool, a radio lab, a home server or a desktop computer.</p>
+
+<h2>Hardware shown</h2>
+<table>
+<tr><th>Part</th><th>Details</th></tr>
+<tr><td>Main CPU</td><td>Rockchip RK3576, 8 ARM cores at 2.2 GHz. Runs Linux.</td></tr>
+<tr><td>Low-power MCU</td><td>Raspberry Pi RP2350B, 2 ARM cores at 150 MHz, for low-level work.</td></tr>
+<tr><td>M.2 slot</td><td>Key-B, PCIe 2.1 x1, USB 3.1, SATA 3. Shown with a Quectel 5G modem and four antenna connectors.</td></tr>
+<tr><td>Expansion</td><td>The description lists 5G modems, SDR radios, SSD storage and LoRa modules, plus GPIO accessories.</td></tr>
+<tr><td>I/O &amp; controls</td><td>Two Ethernet ports, Wi-Fi, USB-C, HDMI, a mic, a d-pad, a joystick and an orange monochrome screen.</td></tr>
+</table>
+
+<h2>Use cases shown</h2>
+<ol class="uses">
+<li><strong>Network tool.</strong> A “transparent Ethernet bridge” sits between a security camera and a switch while a laptop captures the traffic in Wireshark. The menus show VPN &amp; Proxy, Services, Wi-Fi Tools, Network Scanners and Multimedia, plus a Wi-Fi network inspector. <span class="t">~0:35–1:05</span></li>
+<li><strong>5G mobile hotspot.</strong> A hiker in the mountains reads cell info (5G, band, signal strength) and runs a Speedtest on a phone through the device. A heli-skiing scene follows. <span class="t">~1:15–2:10</span></li>
+<li><strong>Radio lab: SDR receiver.</strong> With an antenna module attached, it tracks planes overhead, shown alongside Flightradar24. <span class="t">~2:10–2:40</span></li>
+<li><strong>Desktop computer.</strong> Plugged into a monitor and keyboard, it runs a full Linux terminal. <span class="t">~2:50</span></li>
+<li><strong>TV media box.</strong> Runs Kodi at 3840×2160 60 Hz with HDMI CEC support, so a normal TV remote controls it. <span class="t">~3:15–3:25</span></li>
+<li><strong>Home IoT server.</strong> A dashboard shows CPU, disks and network, with an external SSD attached. <span class="t">~3:30</span></li>
+<li><strong>Remote shell.</strong> A terminal session into the device (<code>flipperone</code>) shows storage, its IP address and battery. <span class="t">~3:39</span></li>
+</ol>
+<p>It ends on a “Flipper One · Live on Kickstarter” card with the dolphin mascot, then the credits.</p>
+
+<h2>What the video doesn't say</h2>
+<ul>
+<li>Price or Kickstarter tiers</li>
+<li>Ship date</li>
+<li>Battery life</li>
+<li>Whether it keeps the Zero's Sub-GHz, NFC, RFID and infrared features</li>
+</ul>
+<p>For those details, see the <a href="https://flipper.net/pages/flipper-one">product page</a> and the <a href="https://www.kickstarter.com/projects/flipper-devices/flipper-one">Kickstarter campaign</a>.</p>
+</main>
+</body>
+</html>
