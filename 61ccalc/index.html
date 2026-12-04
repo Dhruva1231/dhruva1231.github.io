@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CS 61C Grade Calculator · Fall 2026</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1c1d1f; --muted: #6b6f76; --line: #e2e2de; --accent: #2f5bd3; --accent-ink: #fff;
+  --good: #1f7a46; --good-bg: #e6f4ec; --bad: #b3261e; --bad-bg: #fbeaea; --warn: #8a5a00; --warn-bg: #fdf3df; --soft: #f1f1ee;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121315; --panel: #1b1c1f; --ink: #e8e8e6; --muted: #9a9ea6; --line: #2c2e33; --accent: #7b9cff; --accent-ink: #0d1020;
+  --good: #6fd39a; --good-bg: #16291f; --bad: #ff8a80; --bad-bg: #331b1a; --warn: #ffc56b; --warn-bg: #2e2412; --soft: #232428; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.mono, input[type=number] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; }
+h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -.01em; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.span2 { grid-column: 1 / -1; }
+.row { display: flex; align-items: center; gap: 10px; margin: 7px 0; flex-wrap: wrap; }
+.row label { min-width: 150px; font-size: 14px; }
+input[type=number] { width: 78px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+select { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.hw { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 520px) { .hw { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hw div { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.hw input { width: 100%; }
+.hw input.dropped { opacity: .45; text-decoration: line-through; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: none; }
+tr.cur td { background: var(--soft); }
+.big { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .kpis { grid-template-columns: 1fr; } }
+.kpi .lab { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.good { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.alert { border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 8px 0 0; }
+.alert.bad { background: var(--bad-bg); color: var(--bad); } .alert.warn { background: var(--warn-bg); color: var(--warn); }
+.alert.good { background: var(--good-bg); color: var(--good); }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+svg text { fill: var(--muted); font-size: 11px; }
+.src { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.src li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CS 61C grade calculator</h1>
+  <div class="muted small">Fall 2026 · uses the course's 300-point fixed scale, its final-exam clobber rules and the official letter bins. 61C does not curve and the bins won't move, so with every score filled in, the letter here is the letter you get.</div>
+
+  <div class="grid">
+    <section class="card span2">
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Projected course points</div><div class="big mono" id="k-total">–</div><div class="small muted" id="k-total-sub"></div></div>
+        <div class="kpi"><div class="lab">Banked before the final</div><div class="big mono" id="k-pct">–</div><div class="small muted" id="k-pct-sub"></div></div>
+        <div class="kpi"><div class="lab">Letter at this final score</div><div class="big" id="k-letter">–</div><div class="small muted" id="k-letter-sub"></div></div>
+      </div>
+      <div id="alerts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Final exam <span class="muted small">(120 pts, Mon 12/14, 11:30 AM–2:30 PM)</span></h2>
+      <div class="row"><label for="f">Your final score</label><input type="range" id="f" min="0" max="100" step="0.5"><input type="number" id="fn" min="0" max="100" step="0.5"> %</div>
+      <div class="row"><label for="fq">Quest-topic subset</label><input type="number" id="fq" min="-1" max="100" step="0.5"> % <span class="small muted">(−1 = same as overall final)</span></div>
+      <div class="small muted">Clobber: if your final % beats your Quest % or Midterm %, that exam is replaced by the score with the same %. The Quest can also be replaced by your % on just the final's Quest-topic questions (number rep, C, floating point). The final can only help an earlier exam, never hurt it.</div>
+      <div class="row" style="margin-top:10px"><span class="small">The final effectively counts for <b class="mono" id="fw">–</b> of your 300 points.</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Quest &amp; Midterm <span class="muted small">(superscores: best of original and retake)</span></h2>
+      <div class="row"><label for="q">Quest (20 pts)</label><input type="number" id="q" min="0" max="100" step="0.5"> %<span class="small muted mono" id="qc"></span></div>
+      <div class="row"><label for="m1">Midterm Part 1 (20)</label><input type="number" id="m1" min="0" max="100" step="0.5"> %<span class="small muted mono" id="m1c"></span></div>
+      <div class="row"><label for="m2">Midterm Part 2 (20)</label><input type="number" id="m2" min="0" max="100" step="0.5"> %<span class="small muted mono" id="m2c"></span></div>
+      <div class="row"><label for="sep">Midterm clobber</label>
+        <select id="sep"><option value="0">Whole midterm (40 pts) as one</option><option value="1">Each part separately</option></select></div>
+      <div class="small muted">Enter the higher of the original and the retake (PrairieLearn shows %). The policy says "Midterm" without saying whether Parts 1 and 2 are clobbered together or separately. Once your final % beats both parts, the two options give the same result.</div>
+    </section>
+
+    <section class="card">
+      <h2>Homework <span class="muted small">(30 pts, PrairieLearn, % per HW)</span></h2>
+      <div class="hw" id="hw"></div>
+      <div class="small muted" style="margin-top:6px">10 homeworks, assumed equal weight. The policies page lists no drops.</div>
+    </section>
+
+    <section class="card">
+      <h2>Labs <span class="muted small">(20 pts, Gradescope, % of tests passed)</span></h2>
+      <div class="hw" id="lab"></div>
+      <div class="small muted" style="margin-top:6px">Labs 0–7, assumed equal weight (2.5 pts each). Late work loses 1/3 per day late (partial days round up).</div>
+    </section>
+
+    <section class="card">
+      <h2>Projects <span class="muted small">(P1 10, P2 20, P3 30 pts)</span></h2>
+      <div class="row"><label for="p1">Project 1</label><input type="number" id="p1" min="0" max="100" step="0.5"> / 100</div>
+      <div class="row"><label for="p2a">Project 2A / 2B</label><input type="number" id="p2a" min="0" max="30" step="0.5"> / 30 <input type="number" id="p2b" min="0" max="70" step="0.5"> / 70</div>
+      <div class="row"><label for="p3a">Project 3A / 3B</label><input type="number" id="p3a" min="0" max="20" step="0.5"> / 20 <input type="number" id="p3b" min="0" max="80" step="0.5"> / 80</div>
+      <div class="small muted">Parts A and B combine by their Gradescope points (2A+2B out of 100, 3A+3B out of 100).</div>
+    </section>
+
+    <section class="card">
+      <h2>Discussion &amp; extra credit</h2>
+      <div class="row"><label for="disc">Discussions credited</label><input type="number" id="disc" min="0" max="15" step="1"><span class="small muted" id="discn"></span></div>
+      <div class="row"><label for="ec">Extra credit</label><input type="number" id="ec" min="0" max="5" step="0.1"> course pts</div>
+      <div class="small muted">Discussion credit from Week 4 on: any 10 checked-off discussions give the full 10 points. Weeks with no section count automatically. The mid-semester survey earned the class 0.7 course points of extra credit (Ed). Not verified: whether that goes to everyone or only to students who filled it out.</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Final exam score you need</h2>
+      <table><thead><tr><th>Letter</th><th class="n">Bin (rounded points)</th><th class="n">Final needed</th><th class="n">Final points</th></tr></thead><tbody id="need"></tbody></table>
+      <div class="small muted" style="margin-top:6px">Assumes your Quest-topic subset % equals your overall final % unless you set it above. A+ is decided by the instructors and isn't listed.</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Course points vs. final exam score</h2>
+      <svg id="chart" viewBox="0 0 960 280" width="100%" role="img" aria-label="Projected course points versus final exam percent"></svg>
+    </section>
+
+    <section class="card span2">
+      <h2>Breakdown</h2>
+      <table><thead><tr><th>Category</th><th class="n">Max</th><th class="n">Your %</th><th class="n">Points</th><th>Notes</th></tr></thead><tbody id="bd"></tbody></table>
+    </section>
+
+    <section class="card span2 src">
+      <b>Sources</b>
+      <ul>
+        <li>Points, bins, rounding, clobber and late rules come from <a href="https://cs61c.org/fa26/policies">cs61c.org/fa26/policies</a>: Discussion 10, Labs 20, Homework 30, Project 1 10, Project 2 20, Project 3 30, Quest 20, Midterm 40, Final 120 (total 300). A 280+, A− 270, B+ 260, B 250, B− 240, C+ 230, C 220, C− 210, D+ 200, D 190, D− 180. Points are rounded to the nearest integer first (0.5 rounds up). The course says it won't shift the bins, curve or round further.</li>
+        <li>Exam format and final logistics come from <a href="https://cs61c.org/fa26/exam/">cs61c.org/fa26/exam</a>: Quest, Midterm Part 1 and Part 2 are 20 points each, CBTF, each with a superscored retake. The final is on paper, Mon 12/14 11:30 AM–2:30 PM PT, and covers Lectures 1–37, Labs 0–7, Discussions 1–13, HW 1–10 and Projects 1–3.</li>
+        <li>The extra credit (0.7 course points from the mid-semester survey, 73.7% response rate) is from a staff Ed announcement.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+const HW = ["1","2","3","4","5","6","7","8","9","10"];
+const LAB = ["0","1","2","3","4","5","6","7"];
+const BINS = [["A", 280], ["A−", 270], ["B+", 260], ["B", 250], ["B−", 240], ["C+", 230], ["C", 220], ["C−", 210], ["D+", 200], ["D", 190], ["D−", 180]];
+const DEF = {hw: HW.map(() => 100), lab: LAB.map(() => 100), p1: 100, p2a: 30, p2b: 70, p3a: 20, p3b: 80, disc: 10, ec: 0.7,
+  q: 75, m1: 75, m2: 75, sep: 0, f: 75, fq: -1};
+const ARR = {hw: HW.length, lab: LAB.length};
+let S = load();
+
+function load() {
+  const s = JSON.parse(JSON.stringify(DEF));
+  const h = new URLSearchParams(location.hash.slice(1));
+  for (const [k, v] of h) {
+    if (k in ARR) { const a = v.split(",").map(Number); if (a.length === ARR[k] && a.every(x => !isNaN(x))) s[k] = a; }
+    else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
+  }
+  return s;
+}
+function save() {
+  const p = new URLSearchParams();
+  for (const k of Object.keys(DEF)) p.set(k, k in ARR ? S[k].join(",") : S[k]);
+  history.replaceState(null, "", "#" + p.toString());
+}
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
+const cl = (x, lo, hi) => Math.max(lo, Math.min(hi, +x || 0));
+const avg = a => a.reduce((s, x) => s + cl(x, 0, 100), 0) / a.length / 100;
+const roundPts = x => Math.floor(x + 0.5);   // policy: 0.5 rounds up, 0.49 rounds down
+
+function banked() {
+  const hw = 30 * avg(S.hw), lab = 20 * avg(S.lab);
+  const p1 = 10 * cl(S.p1, 0, 100) / 100;
+  const p2 = 20 * (cl(S.p2a, 0, 30) + cl(S.p2b, 0, 70)) / 100;
+  const p3 = 30 * (cl(S.p3a, 0, 20) + cl(S.p3b, 0, 80)) / 100;
+  const disc = Math.min(10, cl(S.disc, 0, 99));
+  return {hw, lab, p1, p2, p3, disc, ec: cl(S.ec, 0, 50)};
+}
+
+function compute(fpct, fqpct) {
+  const f = cl(fpct, 0, 100) / 100;
+  const fq = (fqpct === undefined || fqpct < 0) ? f : cl(fqpct, 0, 100) / 100;
+  const q0 = cl(S.q, 0, 100) / 100, m10 = cl(S.m1, 0, 100) / 100, m20 = cl(S.m2, 0, 100) / 100;
+  const qe = Math.max(q0, f, fq);
+  let m1e, m2e;
+  if (S.sep) { m1e = Math.max(m10, f); m2e = Math.max(m20, f); }
+  else { const m = (m10 + m20) / 2; if (f > m) { m1e = f; m2e = f; } else { m1e = m10; m2e = m20; } }
+  const b = banked();
+  const parts = {...b, quest: 20 * qe, mt1: 20 * m1e, mt2: 20 * m2e, fin: 120 * f};
+  const total = Object.values(parts).reduce((a, x) => a + x, 0);
+  const pre = b.hw + b.lab + b.p1 + b.p2 + b.p3 + b.disc + b.ec;
+  return {f, fq, qe, m1e, m2e, q0, m10, m20, qClob: qe > q0, mClob: m1e > m10 || m2e > m20, parts, total, rounded: roundPts(total), pre};
+}
+
+function letterFor(pts) { const r = roundPts(pts); for (const [g, c] of BINS) if (r >= c) return g; return "F"; }
+
+function needFinal(cut) {
+  const fq = S.fq;
+  if (roundPts(compute(100, fq).total) < cut) return null;
+  if (roundPts(compute(0, fq).total) >= cut) return 0;
+  let lo = 0, hi = 100;
+  for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (roundPts(compute(mid, fq).total) >= cut) hi = mid; else lo = mid; }
+  return hi;
+}
+
+function buildGrid(id, labels, key, prefix) {
+  $(id).innerHTML = labels.map((h, i) => `<div><span>${prefix} ${h}</span><input type="number" min="0" max="100" step="1" data-i="${i}"></div>`).join("");
+  $(id).querySelectorAll("input").forEach(el => el.addEventListener("input", () => { S[key][+el.dataset.i] = cl(el.value, 0, 100); render(); }));
+}
+function bind(id, key) { $(id).addEventListener("input", () => { S[key] = +$(id).value; render(); }); }
+
+function chart() {
+  const W = 960, H = 280, L = 46, R = 16, T = 14, B = 34, iw = W - L - R, ih = H - T - B;
+  const lo = 150, hi = 300;
+  const X = x => L + iw * x / 100, Y = p => T + ih * (1 - (Math.max(lo, Math.min(hi, p)) - lo) / (hi - lo));
+  let g = "";
+  for (let p = lo; p <= hi; p += 30) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${p}</text>`;
+  for (let x = 0; x <= 100; x += 10) g += `<text x="${X(x)}" y="${H - 12}" text-anchor="middle">${x}%</text>`;
+  for (const [lbl, p] of [["A", 280], ["B", 250], ["C", 220], ["D−", 180]]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p - 0.5)}" y2="${Y(p - 0.5)}" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/><text x="${W - R - 4}" y="${Y(p - 0.5) - 4}" text-anchor="end">${lbl} (${p})</text>`;
+  let d = "";
+  for (let x = 0; x <= 100; x += 1) d += (x ? "L" : "M") + X(x).toFixed(1) + " " + Y(compute(x, S.fq).total).toFixed(1);
+  g += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  const c = compute(S.f, S.fq);
+  g += `<circle cx="${X(S.f)}" cy="${Y(c.total)}" r="5.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`;
+  g += `<text x="${L + iw / 2}" y="${H}" text-anchor="middle">Final exam score</text>`;
+  $("chart").innerHTML = g;
+}
+
+function render() {
+  const c = compute(S.f, S.fq), b = c.parts;
+  // inputs
+  $("f").value = S.f; if (document.activeElement !== $("fn")) $("fn").value = S.f;
+  for (const k of ["fq", "q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  $("sep").value = S.sep ? 1 : 0;
+  for (const [id, key] of [["hw", "hw"], ["lab", "lab"]]) $(id).querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S[key][i]; el.classList.toggle("dropped", +S[key][i] === 0); });
+  $("discn").textContent = S.disc >= 10 ? "→ full 10 pts" : `→ ${Math.max(0, S.disc)} pts (${10 - Math.max(0, S.disc)} short)`;
+  $("qc").textContent = `→ ${fmt(b.quest, 2)} / 20` + (c.qClob ? " clobbered" : "");
+  $("m1c").textContent = `→ ${fmt(b.mt1, 2)} / 20` + (c.m1e > c.m10 ? " clobbered" : "");
+  $("m2c").textContent = `→ ${fmt(b.mt2, 2)} / 20` + (c.m2e > c.m20 ? " clobbered" : "");
+  // effective final weight: slope of total wrt final points at current score
+  const slope = (compute(Math.min(100, S.f + 0.5), S.fq).total - compute(Math.max(0, S.f - 0.5), S.fq).total) / ((Math.min(100, S.f + 0.5) - Math.max(0, S.f - 0.5)) / 100);
+  $("fw").textContent = fmt(slope, 0) + " pts";
+  // KPIs
+  const L = letterFor(c.total);
+  $("k-total").textContent = fmt(c.total) + " / 300";
+  $("k-total-sub").textContent = `rounds to ${c.rounded} for binning`;
+  $("k-pct").textContent = fmt(c.pre) + " pts";
+  $("k-pct-sub").textContent = `of 120 non-exam points (+ extra credit) · exams before clobber: ${fmt(20 * (c.q0 + c.m10 + c.m20))} / 60`;
+  $("k-letter").textContent = L;
+  const i = BINS.findIndex(([g]) => g === L), nxt = i === 0 ? null : i < 0 ? BINS[BINS.length - 1] : BINS[i - 1];
+  $("k-letter-sub").textContent = nxt ? `${nxt[1] - c.rounded} more rounded pts for ${nxt[0]}` : "top bin (A+ is up to the instructors)";
+  // alerts
+  const al = [];
+  const missLab = S.lab.map((v, k) => [v, LAB[k]]).filter(([v]) => +v < 100);
+  if (missLab.length) al.push(["bad", `Lab ${missLab.map(x => x[1]).join(", ")} ${missLab.length > 1 ? "are" : "is"} below 100%, which costs ${fmt(20 - b.lab, 2)} pts. Gradescope still accepts late lab submissions, but each day late costs 1/3. Only a Flextensions extension saves the points.`]);
+  const zeroHw = S.hw.map((v, k) => [v, HW[k]]).filter(([v]) => +v < 100);
+  if (zeroHw.length) al.push(["warn", `Homework below 100%: HW ${zeroHw.map(x => `${x[1]} (${x[0]}%)`).join(", ")}. That's ${fmt(30 - b.hw, 2)} pts lost.`]);
+  if (S.disc < 10) al.push(["warn", `Discussion is at ${Math.max(0, S.disc)}/10 checkoffs. Each missing one costs a full point.`]);
+  if (c.mClob || c.qClob) al.push(["good", `At a ${fmt(S.f)}% final, the clobber replaces your ${[c.qClob ? "Quest" : "", c.mClob ? "Midterm" : ""].filter(Boolean).join(" and ")}, so the final is worth about ${fmt(slope, 0)} of your 300 points.`]);
+  $("alerts").innerHTML = al.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join("");
+  // need table
+  $("need").innerHTML = BINS.map(([g, cut]) => {
+    const x = needFinal(cut);
+    const cell = x === null ? `<span class="pill bad">not reachable</span>` : x === 0 ? `<span class="pill good">already there</span>` : `<span class="mono">${fmt(x)}%</span>`;
+    const pts = x === null || x === 0 ? "" : fmt(1.2 * x) + " / 120";
+    return `<tr class="${g === L ? "cur" : ""}"><td><b>${g}</b></td><td class="n mono">${cut}+</td><td class="n">${cell}</td><td class="n mono">${pts}</td></tr>`;
+  }).join("");
+  // breakdown
+  const rows = [
+    ["Discussion", 10, 10 * b.disc, b.disc, `${Math.max(0, S.disc)} credited (10 needed)`],
+    ["Labs", 20, 5 * b.lab, b.lab, `${S.lab.filter(v => +v >= 100).length}/8 at full credit`],
+    ["Homework", 30, 100 * b.hw / 30, b.hw, "10 HWs, equal weight"],
+    ["Project 1", 10, 10 * b.p1, b.p1, `${fmt(S.p1)} / 100`],
+    ["Project 2", 20, 5 * b.p2, b.p2, `2A ${fmt(S.p2a)}/30 + 2B ${fmt(S.p2b)}/70`],
+    ["Project 3", 30, 100 * b.p3 / 30, b.p3, `3A ${fmt(S.p3a)}/20 + 3B ${fmt(S.p3b)}/80`],
+    ["Quest", 20, 5 * b.quest, b.quest, c.qClob ? `clobbered from ${fmt(S.q)}%` : "superscore"],
+    ["Midterm Part 1", 20, 5 * b.mt1, b.mt1, c.m1e > c.m10 ? `clobbered from ${fmt(S.m1)}%` : "superscore"],
+    ["Midterm Part 2", 20, 5 * b.mt2, b.mt2, c.m2e > c.m20 ? `clobbered from ${fmt(S.m2)}%` : "superscore"],
+    ["Final", 120, 100 * c.f, b.fin, "projection"],
+    ["Extra credit", 0, null, b.ec, "mid-semester survey"],
+  ];
+  $("bd").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1] || "–"}</td><td class="n">${r[2] === null ? "" : fmt(r[2]) + "%"}</td><td class="n">${fmt(r[3], 2)}</td><td class="muted">${r[4]}</td></tr>`).join("")
+    + `<tr class="total"><td>Total</td><td class="n">300</td><td class="n">${fmt(c.total / 3)}%</td><td class="n">${fmt(c.total, 2)}</td><td>${L} (rounds to ${c.rounded})</td></tr>`;
+  chart();
+  save();
+}
+
+buildGrid("hw", HW, "hw", "HW");
+buildGrid("lab", LAB, "lab", "Lab");
+$("f").addEventListener("input", () => { S.f = +$("f").value; render(); });
+$("fn").addEventListener("input", () => { S.f = cl($("fn").value, 0, 100); render(); });
+for (const k of ["fq", "q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec", "sep"]) bind(k, k);
+window.addEventListener("hashchange", () => { S = load(); render(); });
+render();
+</script>
+</body>
+</html>

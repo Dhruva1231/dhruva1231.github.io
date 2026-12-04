@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DATA C104 Grade Calculator · Fall 2026</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1c1d1f; --muted: #6b6f76; --line: #e2e2de; --accent: #2f5bd3; --accent-ink: #fff;
+  --good: #1f7a46; --good-bg: #e6f4ec; --bad: #b3261e; --bad-bg: #fbeaea; --warn: #8a5a00; --warn-bg: #fdf3df; --soft: #f1f1ee;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121315; --panel: #1b1c1f; --ink: #e8e8e6; --muted: #9a9ea6; --line: #2c2e33; --accent: #7b9cff; --accent-ink: #0d1020;
+  --good: #6fd39a; --good-bg: #16291f; --bad: #ff8a80; --bad-bg: #331b1a; --warn: #ffc56b; --warn-bg: #2e2412; --soft: #232428; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.mono, input[type=number] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; }
+h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -.01em; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.span2 { grid-column: 1 / -1; }
+.row { display: flex; align-items: center; gap: 10px; margin: 7px 0; flex-wrap: wrap; }
+.row label { min-width: 150px; font-size: 14px; }
+input[type=number] { width: 78px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+select { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.hw { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 520px) { .hw { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hw div { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.hw input { width: 100%; }
+.hw input.dropped { opacity: .45; text-decoration: line-through; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: none; }
+.big { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .kpis { grid-template-columns: 1fr; } }
+.kpi .lab { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.good { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.alert { border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 8px 0 0; }
+.alert.bad { background: var(--bad-bg); color: var(--bad); } .alert.warn { background: var(--warn-bg); color: var(--warn); }
+.alert.good { background: var(--good-bg); color: var(--good); }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+svg text { fill: var(--muted); font-size: 11px; }
+.src { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.src li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DATA C104 grade calculator</h1>
+  <div class="muted small">Fall 2026 · DATA C104 / HISTORY C184D · uses the syllabus weights, the 3 warm-up drops and the fixed letter-grade cutoffs. C104 doesn't curve, but every category is calibrated and section instructors review borderline grades, so treat this as an estimate.</div>
+
+  <div class="grid">
+    <section class="card span2">
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Current standing (graded work only)</div><div class="big mono" id="k-cur">–</div><div class="small muted" id="k-cur-sub"></div></div>
+        <div class="kpi"><div class="lab">Projected course total</div><div class="big mono" id="k-total">–</div><div class="small muted" id="k-total-sub"></div></div>
+        <div class="kpi"><div class="lab">Projected letter</div><div class="big" id="k-letter">–</div><div class="small muted" id="k-letter-sub"></div></div>
+      </div>
+      <div id="alerts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Final exam <span class="muted small">(30%, Tue 12/15, 7 PM, 3 hours)</span></h2>
+      <div class="row"><label for="fin">Your final exam score</label><input type="range" id="fin" min="0" max="100" step="0.5"><input type="number" id="finn" min="0" max="100" step="0.5"> %</div>
+      <div class="small muted">Several short answers plus an analytical essay, closed-note, comprehensive with an emphasis on post-midterm material. If you were accepted for the research project, its grade takes this slot instead.</div>
+    </section>
+
+    <section class="card">
+      <h2>Midterms</h2>
+      <div class="row"><label for="m1">Midterm 1 (out of 20)</label><input type="number" id="m1" min="0" max="20" step="0.25"><span class="small muted mono" id="m1p"></span></div>
+      <div class="row"><label for="m2">Midterm 2 (out of 40)</label><input type="number" id="m2" min="0" max="40" step="0.25"><span class="small muted mono" id="m2p"></span></div>
+      <div class="small muted">Midterm 1 is 10% (two short answers, 10 pts each). Midterm 2 is 20% (two short answers at 10 pts and an essay at 20).</div>
+    </section>
+
+    <section class="card">
+      <h2>Warm-ups <span class="muted small">(15%, lowest 3 dropped, out of 10 each)</span></h2>
+      <div class="hw" id="wu"></div>
+      <div class="small muted" style="margin-top:6px">Leave a box empty if it isn't graded yet (bCourses ignores ungraded ones). A missed warm-up is a 0 and can't be made up; the 3 drops cover absences. Warm Up #1 was graded on completion, so bCourses shows 10 even when Gradescope shows less.</div>
+      <div class="row"><span class="small">Warm-up average after drops: <b class="mono" id="wuavg">–</b></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Section attendance &amp; participation <span class="muted small">(25%)</span></h2>
+      <div class="row"><label for="part">Final participation grade</label><input type="number" id="part" min="0" max="100" step="1"> %</div>
+      <div class="row"><label for="abs">Sections missed</label><input type="number" id="abs" min="0" max="15" step="1"><span class="small muted" id="absnote"></span></div>
+      <div class="small muted">Not posted until the end of the term. Your mid-semester participation grade on bCourses is the best starting guess. Arriving late costs 20% for that week. 2 absences are free; the 3rd needs a re-engagement (your GSI's office hours by Friday of the following week); a 4th can't be made up; 5 or more can be grounds for failing.</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Final exam score you need</h2>
+      <table><thead><tr><th>Target</th><th class="n">Course % needed</th><th class="n">Final needed</th><th class="n">if participation −5</th><th class="n">if participation +5</th></tr></thead><tbody id="need"></tbody></table>
+      <div class="small muted" style="margin-top:6px">A+ is at instructor discretion. "Not reachable" means even 100% on the final falls short with the other inputs as they are.</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Course total vs. final exam score</h2>
+      <svg id="chart" viewBox="0 0 960 260" width="100%" role="img" aria-label="Projected course percent versus final exam percent"></svg>
+    </section>
+
+    <section class="card span2">
+      <h2>Breakdown</h2>
+      <table><thead><tr><th>Category</th><th class="n">Weight</th><th class="n">Your %</th><th class="n">Points</th><th>Notes</th></tr></thead><tbody id="bd"></tbody></table>
+    </section>
+
+    <section class="card span2 src">
+      <b>Sources</b>
+      <ul>
+        <li>Weights from the bCourses syllabus ("Final Grade Percentages") and matching bCourses assignment-group weights: Section attendance &amp; participation 25%, warm-ups 15%, Midterm 1 10%, Midterm 2 20%, final exam 30%.</li>
+        <li>Warm-ups: "You can skip up to three warm-ups or drop your three lowest warmup scores. The first warm-up is graded on completion" (syllabus); bCourses applies drop_lowest = 3 to the warm-up group.</li>
+        <li>Letter cutoffs (syllabus): A ≥93, A− ≥90, B+ ≥87, B ≥83, B− ≥80, C+ ≥77, C ≥73, C− ≥70, D+ ≥67, D ≥63, D− ≥60, F &lt;60; A+ at instructor discretion. "Students just below a certain grade threshold (for example, 92.8) may have their final grade adjusted at the section instructor's discretion."</li>
+        <li>Current standing uses bCourses' method: graded categories only, reweighted to 100%. The final exam and the end-of-term participation grade are not in that number yet.</li>
+        <li>Final exam date and format, the research-project alternative and the absence policy are from the syllabus.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+const NWU = 13;
+const W = {part: 25, wu: 15, m1: 10, m2: 20, fin: 30};
+const CUT = [["A", 93], ["A−", 90], ["B+", 87], ["B", 83], ["B−", 80], ["C+", 77], ["C", 73], ["C−", 70], ["D+", 67], ["D", 63], ["D−", 60]];
+const DEF = {wu: Array(NWU).fill(9), m1: 15, m2: 30, part: 90, abs: 0, fin: 80};
+let S = load();
+
+function load() {
+  const s = JSON.parse(JSON.stringify(DEF));
+  const h = new URLSearchParams(location.hash.slice(1));
+  for (const [k, v] of h) {
+    if (k === "wu") { const a = v.split(",").map(x => x.trim() === "" ? null : +x); if (a.length === NWU && a.every(x => x === null || !isNaN(x))) s.wu = a; }
+    else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
+  }
+  return s;
+}
+function save() {
+  const p = new URLSearchParams();
+  for (const k of Object.keys(DEF)) p.set(k, k === "wu" ? S.wu.map(x => x === null ? "" : x).join(",") : S[k]);
+  history.replaceState(null, "", "#" + p.toString());
+}
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+function wuPart() {
+  const g = S.wu.map((v, i) => [v, i]).filter(x => x[0] !== null).map(([v, i]) => [clamp(v, 0, 10), i]).sort((a, b) => a[0] - b[0]);
+  const n = Math.min(3, Math.max(0, g.length - 1));
+  const dropped = new Set(g.slice(0, n).map(x => x[1]));
+  const kept = g.slice(n);
+  const pct = kept.length ? 100 * kept.reduce((a, x) => a + x[0], 0) / (10 * kept.length) : null;
+  return {pct, dropped, n, graded: g.length};
+}
+
+function compute(fin, partOverride) {
+  const wu = wuPart();
+  const part = clamp(partOverride === undefined ? S.part : partOverride, 0, 100);
+  const pct = {part, wu: wu.pct === null ? 0 : wu.pct, m1: 100 * clamp(S.m1, 0, 20) / 20, m2: 100 * clamp(S.m2, 0, 40) / 40, fin: clamp(fin, 0, 100)};
+  const pts = {}; let total = 0;
+  for (const k in W) { pts[k] = W[k] * pct[k] / 100; total += pts[k]; }
+  return {wu, pct, pts, total};
+}
+function current() {
+  // bCourses method: graded groups only (warm-ups, midterms, mid-semester participation entered as the participation input)
+  const c = compute(0);
+  const ks = ["part", "m1", "m2"].concat(c.wu.graded ? ["wu"] : []);
+  const w = ks.reduce((a, k) => a + W[k], 0), p = ks.reduce((a, k) => a + c.pts[k], 0);
+  return 100 * p / w;
+}
+function letterFor(t) { for (const [g, c] of CUT) if (t >= c - 1e-9) return g; return "F"; }
+function nextCut(t) { let n = null; for (const [g, c] of CUT) if (c > t + 1e-9) n = [g, c]; return n; }
+function needFin(target, partOverride) {
+  const base = compute(0, partOverride).total;
+  const x = (target - base) / (W.fin / 100);
+  return x > 100 + 1e-9 ? null : Math.max(0, x);
+}
+
+function buildWU() {
+  $("wu").innerHTML = S.wu.map((_, i) => `<div><span>#${i + 1}</span><input type="number" min="0" max="10" step="1" data-i="${i}"></div>`).join("");
+  $("wu").querySelectorAll("input").forEach(el => el.addEventListener("input", () => { S.wu[+el.dataset.i] = el.value === "" ? null : +el.value; render(); }));
+}
+function bind(id, key) { $(id).addEventListener("input", () => { S[key] = +$(id).value; render(); }); }
+
+function chart() {
+  const Wd = 960, H = 260, L = 46, R = 16, T = 14, B = 34, iw = Wd - L - R, ih = H - T - B, y0 = 50, y1 = 100;
+  const X = x => L + iw * x / 100, Y = p => T + ih * (1 - (clamp(p, y0, y1) - y0) / (y1 - y0));
+  let g = "";
+  for (let p = y0; p <= y1; p += 10) g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${p}%</text>`;
+  for (let x = 0; x <= 100; x += 10) g += `<text x="${X(x)}" y="${H - 12}" text-anchor="middle">${x}%</text>`;
+  for (const [lbl, c] of CUT.slice(0, 5)) g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/><text x="${Wd - R - 4}" y="${Y(c) - 4}" text-anchor="end">${lbl} ≥ ${c}</text>`;
+  const a = compute(0).total, b = compute(100).total;
+  g += `<path d="M${X(0)} ${Y(a)}L${X(100)} ${Y(b)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  const c = compute(S.fin);
+  g += `<circle cx="${X(S.fin)}" cy="${Y(c.total)}" r="5.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`;
+  g += `<text x="${L + iw / 2}" y="${H}" text-anchor="middle">Final exam score</text>`;
+  $("chart").innerHTML = g;
+}
+
+function render() {
+  const c = compute(S.fin), cur = current();
+  $("fin").value = S.fin; if (document.activeElement !== $("finn")) $("finn").value = S.fin;
+  for (const k of ["m1", "m2", "part", "abs"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  $("wu").querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S.wu[i] === null ? "" : S.wu[i]; el.classList.toggle("dropped", c.wu.dropped.has(i)); });
+  $("m1p").textContent = fmt(c.pct.m1) + "%"; $("m2p").textContent = fmt(c.pct.m2) + "%";
+  $("wuavg").textContent = c.wu.pct === null ? "no warm-ups entered" : `${fmt(c.wu.pct)}% (${c.wu.graded} graded, ${c.wu.n} dropped)`;
+  $("absnote").textContent = S.abs <= 2 ? `${2 - S.abs} free absence${S.abs === 1 ? "" : "s"} left` : S.abs === 3 ? "3rd needs a re-engagement" : S.abs === 4 ? "4th can't be made up" : "5+: grounds for failing";
+  // KPIs
+  $("k-cur").textContent = fmt(cur, 2) + "%";
+  $("k-cur-sub").textContent = `${letterFor(cur)} on bCourses' scale, before the final`;
+  $("k-total").textContent = fmt(c.total, 2) + "%";
+  $("k-total-sub").textContent = `with ${fmt(S.fin)}% on the final and ${fmt(S.part, 0)}% participation`;
+  const L = letterFor(c.total), nx = nextCut(c.total);
+  $("k-letter").textContent = L;
+  $("k-letter-sub").textContent = nx ? `${fmt(nx[1] - c.total, 2)} pts below ${nx[0]}` : "top bin";
+  // alerts
+  const al = [];
+  if (nx && nx[1] - c.total <= 0.5) al.push(["warn", `You're ${fmt(nx[1] - c.total, 2)} pts under the ${nx[0]} cutoff. The syllabus lets section instructors bump students just below a threshold (its example is 92.8), but it's discretionary and regrade requests on it aren't accepted.`]);
+  if (S.abs === 3) al.push(["warn", "Your 3rd absence only stays penalty-free if you do a re-engagement: your own GSI's office hours, prepared to discuss the missed readings, by Friday of the following week."]);
+  if (S.abs === 4) al.push(["bad", "A 4th absence can't be made up. Talk to your section instructor."]);
+  if (S.abs >= 5) al.push(["bad", "Missing five or more sections can be grounds for automatically failing the course."]);
+  const ungraded = S.wu.map((v, i) => v === null ? i + 1 : 0).filter(Boolean);
+  if (ungraded.length && ungraded.length < NWU) al.push(["warn", `Warm-up${ungraded.length > 1 ? "s" : ""} #${ungraded.join(", #")} not entered yet. Each 9 or 10 you add replaces a dropped low score or raises your average.`]);
+  $("alerts").innerHTML = al.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join("");
+  // need table
+  const cell = x => x === null ? `<span class="pill bad">not reachable</span>` : x === 0 ? `<span class="pill good">already there</span>` : `<span class="mono">${fmt(x)}%</span>`;
+  $("need").innerHTML = CUT.slice(0, 7).map(([g, t]) =>
+    `<tr><td><b>${g}</b></td><td class="n">≥ ${t}</td><td class="n">${cell(needFin(t))}</td><td class="n muted">${cell(needFin(t, S.part - 5))}</td><td class="n muted">${cell(needFin(t, S.part + 5))}</td></tr>`).join("");
+  // breakdown
+  const rows = [
+    ["Section attendance & participation", W.part, c.pct.part, c.pts.part, "end-of-term grade (input)"],
+    ["Warm-ups", W.wu, c.wu.pct === null ? 0 : c.wu.pct, c.pts.wu, `${c.wu.graded} graded, lowest ${c.wu.n} dropped`],
+    ["Midterm 1", W.m1, c.pct.m1, c.pts.m1, `${fmt(clamp(S.m1, 0, 20), 2)} / 20`],
+    ["Midterm 2", W.m2, c.pct.m2, c.pts.m2, `${fmt(clamp(S.m2, 0, 40), 2)} / 40`],
+    ["Final exam", W.fin, c.pct.fin, c.pts.fin, "projection"],
+  ];
+  $("bd").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${fmt(r[2])}%</td><td class="n">${fmt(r[3], 2)}</td><td class="muted">${r[4]}</td></tr>`).join("")
+    + `<tr class="total"><td>Total</td><td class="n">100%</td><td></td><td class="n">${fmt(c.total, 2)}</td><td>${L}</td></tr>`;
+  chart();
+  save();
+}
+
+buildWU();
+$("fin").addEventListener("input", () => { S.fin = +$("fin").value; render(); });
+$("finn").addEventListener("input", () => { S.fin = clamp(+$("finn").value || 0, 0, 100); render(); });
+for (const k of ["m1", "m2", "part", "abs"]) bind(k, k);
+window.addEventListener("hashchange", () => { S = load(); render(); });
+render();
+</script>
+</body>
+</html>
