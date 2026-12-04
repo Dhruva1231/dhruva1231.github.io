@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EE 66 Grade Calculator · Fall 2026</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1c1d1f; --muted: #6b6f76; --line: #e2e2de; --accent: #2f5bd3; --accent-ink: #fff;
+  --good: #1f7a46; --good-bg: #e6f4ec; --bad: #b3261e; --bad-bg: #fbeaea; --warn: #8a5a00; --warn-bg: #fdf3df; --soft: #f1f1ee;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121315; --panel: #1b1c1f; --ink: #e8e8e6; --muted: #9a9ea6; --line: #2c2e33; --accent: #7b9cff; --accent-ink: #0d1020;
+  --good: #6fd39a; --good-bg: #16291f; --bad: #ff8a80; --bad-bg: #331b1a; --warn: #ffc56b; --warn-bg: #2e2412; --soft: #232428; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.mono, input[type=number] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 80px; }
+h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -.01em; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.span2 { grid-column: 1 / -1; }
+.row { display: flex; align-items: center; gap: 10px; margin: 7px 0; flex-wrap: wrap; }
+.row label { min-width: 150px; font-size: 14px; }
+input[type=number] { width: 78px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+select { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 14px; }
+input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.hw { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 520px) { .hw { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hw div { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.hw input { width: 100%; }
+.hw input.dropped { opacity: .45; text-decoration: line-through; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: none; }
+.big { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .kpis { grid-template-columns: 1fr; } }
+.kpi .lab { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.good { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.alert { border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 8px 0 0; }
+.alert.bad { background: var(--bad-bg); color: var(--bad); } .alert.warn { background: var(--warn-bg); color: var(--warn); }
+.alert.good { background: var(--good-bg); color: var(--good); }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+svg text { fill: var(--muted); font-size: 11px; }
+.src { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.src li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>EE 66 grade calculator</h1>
+  <div class="muted small">Fall 2026 · uses the course's weights and clobber formula, this term's Exam 1 and Exam 2 stats, and the Fall 2025 grade distribution. EE 66 is curved, so this estimates where you'd land, not a guaranteed grade.</div>
+
+  <div class="grid">
+    <section class="card span2">
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Your weighted total</div><div class="big mono" id="k-total">–</div><div class="small muted" id="k-total-sub"></div></div>
+        <div class="kpi"><div class="lab">Estimated class standing</div><div class="big mono" id="k-pct">–</div><div class="small muted" id="k-pct-sub"></div></div>
+        <div class="kpi"><div class="lab">Likely letter range</div><div class="big" id="k-letter">–</div><div class="small muted" id="k-letter-sub"></div></div>
+      </div>
+      <div id="alerts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Exam 3 <span class="muted small">(25%, Fri 12/18, 3–6 PM)</span></h2>
+      <div class="row"><label for="e3">Your Exam 3 score</label><input type="range" id="e3" min="0" max="100" step="0.5"><input type="number" id="e3n" min="0" max="100" step="0.5"> %</div>
+      <div class="row"><label for="m3">Class mean (guess)</label><input type="number" id="m3" step="0.5"> %<label for="s3" style="min-width:auto">SD</label><input type="number" id="s3" step="0.5"> %</div>
+      <div class="small muted">Exam 3 stats won't be out until after the exam. The default is the average of Exam 1 (68.4% / 16.4%) and Exam 2 (54.4% / 17.6%). Your clobber depends on your z-score, so a harder Exam 3 doesn't hurt you if everyone else scores lower too.</div>
+      <div class="row" style="margin-top:10px"><span class="small">Your Exam 3 z-score: <b class="mono" id="z3">–</b></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Exams 1 &amp; 2</h2>
+      <div class="row"><label for="e1">Exam 1 (out of 200)</label><input type="number" id="e1" min="0" max="200" step="0.5"><span class="small muted mono" id="e1z"></span></div>
+      <div class="row"><label for="e2took">Exam 2</label>
+        <select id="e2took"><option value="0">Did not take</option><option value="1">Took it</option></select>
+        <input type="number" id="e2" min="0" max="200" step="0.5" title="Exam 2 out of 200"></div>
+      <div class="row"><label for="cl">Exam 2 Redo qualifies?</label>
+        <select id="cl"><option value="1">Yes, clobber applies</option><option value="0">No clobber</option></select></div>
+      <div class="small muted">Clobber rule: E2 = max(E2, z₃·σ₂ + μ₂), only if the Exam 2 Redo earns "Qualifies for exam clobber." Exam 1 can only be clobbered by an <i>original</i> Exam 2, so if you skipped Exam 2, Exam 1 stays as is.</div>
+      <div class="row"><span class="small">Exam 2 as counted: <b class="mono" id="e2c">–</b></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Homework <span class="muted small">(10% after drops, 2 pts each)</span></h2>
+      <div class="hw" id="hw"></div>
+      <div class="row"><label for="disc">Discussions attended</label><input type="number" id="disc" min="0" max="30" step="1"><span class="small muted" id="drops"></span></div>
+      <div class="small muted">1 free drop, 2 at 5 discussions, 3 at 15. Exam weeks 3 and 9 had no homework.</div>
+    </section>
+
+    <section class="card">
+      <h2>Labs &amp; mini-vitamins</h2>
+      <div class="row"><label for="labs">Labs checked off</label>
+        <select id="labs"><option value="6">6 / 6 (full 20%)</option><option value="5">5 / 6 (−10% of lab = 18%)</option><option value="4">4 / 6 (−40% of lab = 12%)</option><option value="3">3 or fewer (automatic F)</option></select></div>
+      <div class="row"><label for="mv">Mini-vitamins (top 12)</label><input type="number" id="mv" min="0" max="100" step="1"> %</div>
+      <details style="margin-top:8px"><summary>Class model assumptions</summary>
+        <div class="row"><label for="cn">Typical non-exam score</label><input type="number" id="cn" min="0" max="35" step="0.5"> / 35 pts</div>
+        <div class="row"><label for="cns">Spread (SD)</label><input type="number" id="cns" min="0" max="15" step="0.5"> pts</div>
+        <div class="row"><label for="rho">Exam-to-exam correlation</label><input type="number" id="rho" min="0" max="1" step="0.05"></div>
+        <div class="small muted">Class totals are modeled as normal, with the three exams correlated at this ρ. Students who skipped an exam or got clobbered shift the real distribution a little.</div>
+      </details>
+    </section>
+
+    <section class="card span2">
+      <h2>Exam 3 score you need</h2>
+      <table><thead><tr><th>Target</th><th>Where it comes from</th><th class="n">Class standing needed</th><th class="n">Exam 3 needed</th><th class="n">Exam 3 z</th></tr></thead><tbody id="need"></tbody></table>
+    </section>
+
+    <section class="card span2">
+      <h2>Class standing vs. Exam 3 score</h2>
+      <svg id="chart" viewBox="0 0 960 260" width="100%" role="img" aria-label="Estimated class percentile versus Exam 3 percent"></svg>
+    </section>
+
+    <section class="card span2">
+      <h2>Breakdown</h2>
+      <table><thead><tr><th>Category</th><th class="n">Weight</th><th class="n">Your %</th><th class="n">Points</th><th>Notes</th></tr></thead><tbody id="bd"></tbody></table>
+    </section>
+
+    <section class="card span2 src">
+      <b>Sources</b>
+      <ul>
+        <li>Weights, drops, lab penalties and the clobber formula come from <a href="https://eecs66.org/policies.html">eecs66.org/policies</a>: HW 10%, mini-vitamins 5%, lab 20%, Exam 1 20%, Exam 2 20%, Exam 3 25%.</li>
+        <li>Exam 1 stats are from Ed (9/28): mean 136.78, median 141, SD 32.74 /200. Exam 2 stats are from Ed (11/8): mean 108.93, median 108.25, SD 35.33 /200.</li>
+        <li>Fall 2025 distribution is read off the course's chart: A ≈ 130, B ≈ 103, C ≈ 7, D ≈ 6, F ≈ 2 (≈248 students). That's about 52% A-range and 94% B-range or above. The staff also say the top 1/3 can count on A− or above and the top 3/4 on B− or above.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+const HW = ["0","1","2","4","5","6","7","8","10","11","12","13"];
+const E1 = {mu: 136.78, sd: 32.74}, E2 = {mu: 108.93, sd: 35.33};
+const FA25 = [["A", 130], ["B", 103], ["C", 7], ["D", 6], ["F", 2]];
+const DEF = {hw: HW.map(() => 2), disc: 0, mv: 100, labs: 6, e1: 137, e2took: 1, e2: 109, cl: 1, e3: 65, m3: 61.4, s3: 17, cn: 33, cns: 3, rho: 0.6};
+let S = load();
+
+function load() {
+  const s = JSON.parse(JSON.stringify(DEF));
+  const h = new URLSearchParams(location.hash.slice(1));
+  for (const [k, v] of h) {
+    if (k === "hw") { const a = v.split(",").map(Number); if (a.length === HW.length && a.every(x => !isNaN(x))) s.hw = a; }
+    else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
+  }
+  return s;
+}
+function save() {
+  const p = new URLSearchParams();
+  for (const k of Object.keys(DEF)) p.set(k, k === "hw" ? S.hw.join(",") : S[k]);
+  history.replaceState(null, "", "#" + p.toString());
+}
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
+function erf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+
+function drops(d) { return d >= 15 ? 3 : d >= 5 ? 2 : 1; }
+function hwPart() {
+  const n = drops(S.disc), idx = S.hw.map((v, i) => [Math.max(0, Math.min(2, v)), i]).sort((a, b) => a[0] - b[0]);
+  const dropped = new Set(idx.slice(0, n).map(x => x[1]));
+  const kept = idx.slice(n), pct = kept.reduce((a, x) => a + x[0], 0) / (2 * kept.length);
+  return {pct, dropped, n};
+}
+function labPts(l) { return l >= 6 ? 20 : l === 5 ? 18 : l === 4 ? 12 : 0; }
+
+function compute(e3pct) {
+  const z3 = (e3pct - S.m3) / Math.max(0.5, S.s3);
+  const e1 = Math.max(0, Math.min(200, S.e1));
+  let e2raw = S.e2took ? Math.max(0, Math.min(200, S.e2)) : 0;
+  let e2 = e2raw, clobbered = false;
+  if (S.cl) { const c = Math.max(0, Math.min(200, z3 * E2.sd + E2.mu)); if (c > e2raw) { e2 = c; clobbered = true; } }
+  const hw = hwPart();
+  const parts = {
+    hw: 10 * hw.pct, mv: 5 * Math.max(0, Math.min(100, S.mv)) / 100, lab: labPts(S.labs),
+    e1: 20 * e1 / 200, e2: 20 * e2 / 200, e3: 25 * Math.max(0, Math.min(100, e3pct)) / 100
+  };
+  const total = Object.values(parts).reduce((a, b) => a + b, 0);
+  // class composite (normal approximation)
+  const w = [0.20, 0.20, 0.25], m = [E1.mu / 200, E2.mu / 200, S.m3 / 100], s = [E1.sd / 200, E2.sd / 200, S.s3 / 100];
+  let mean = S.cn, v = S.cns ** 2;
+  for (let i = 0; i < 3; i++) { mean += 100 * w[i] * m[i]; for (let j = 0; j < 3; j++) v += (i === j ? 1 : S.rho) * 1e4 * w[i] * w[j] * s[i] * s[j]; }
+  const sd = Math.sqrt(v), zc = (total - mean) / sd, below = Phi(zc), top = 1 - below;
+  return {z3, e1, e2raw, e2, clobbered, hw, parts, total, mean, sd, zc, below, top};
+}
+
+const N = FA25.reduce((a, x) => a + x[1], 0);
+const CUM = (() => { let c = 0; return FA25.map(([g, k]) => { c += k; return [g, c / N]; }); })();
+function letterFor(top) { for (const [g, c] of CUM) if (top <= c + 1e-9) return g; return "F"; }
+function floorFor(top) { return top <= 1 / 3 ? "A− or above" : top <= 0.75 ? "B− or above" : "no guarantee stated"; }
+
+function needE3(topTarget) {
+  let lo = 0, hi = 100;
+  if (compute(hi).top > topTarget) return null;
+  if (compute(lo).top <= topTarget) return 0;
+  for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (compute(mid).top <= topTarget) hi = mid; else lo = mid; }
+  return hi;
+}
+
+function buildHW() {
+  $("hw").innerHTML = HW.map((h, i) => `<div><span>HW ${h}</span><input type="number" min="0" max="2" step="0.5" data-i="${i}"></div>`).join("");
+  $("hw").querySelectorAll("input").forEach(el => el.addEventListener("input", () => { S.hw[+el.dataset.i] = +el.value || 0; render(); }));
+}
+function bind(id, key, num = true) { $(id).addEventListener("input", () => { S[key] = num ? +$(id).value : $(id).value; render(); }); }
+
+function chart() {
+  const W = 960, H = 260, L = 46, R = 16, T = 14, B = 34, iw = W - L - R, ih = H - T - B;
+  const X = x => L + iw * x / 100, Y = p => T + ih * (1 - p);
+  let g = "";
+  for (const p of [0, .25, .5, .75, 1]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${p * 100}th</text>`;
+  for (let x = 0; x <= 100; x += 10) g += `<text x="${X(x)}" y="${H - 12}" text-anchor="middle">${x}%</text>`;
+  const bands = [[1 - CUM[0][1], "Fa25 A-range cutoff"], [2 / 3, "top 1/3 → A−"], [0.25, "top 3/4 → B−"]];
+  for (const [p, lbl] of bands) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/><text x="${W - R - 4}" y="${Y(p) - 4}" text-anchor="end">${lbl}</text>`;
+  let d = "";
+  for (let x = 0; x <= 100; x += 1) d += (x ? "L" : "M") + X(x).toFixed(1) + " " + Y(compute(x).below).toFixed(1);
+  g += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  const c = compute(S.e3);
+  g += `<circle cx="${X(S.e3)}" cy="${Y(c.below)}" r="5.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`;
+  g += `<line x1="${X(S.m3)}" x2="${X(S.m3)}" y1="${T}" y2="${T + ih}" stroke="var(--muted)" opacity=".35"/><text x="${X(S.m3) + 4}" y="${T + 12}">Exam 3 mean</text>`;
+  g += `<text x="${L + iw / 2}" y="${H}" text-anchor="middle">Exam 3 score</text>`;
+  $("chart").innerHTML = g;
+}
+
+function render() {
+  const c = compute(S.e3);
+  // inputs
+  $("e3").value = S.e3; if (document.activeElement !== $("e3n")) $("e3n").value = S.e3;
+  for (const k of ["m3", "s3", "e1", "e2", "disc", "mv", "cn", "cns", "rho"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  $("e2took").value = S.e2took; $("cl").value = S.cl; $("labs").value = Math.max(3, Math.min(6, S.labs));
+  $("e2").disabled = !S.e2took; $("e2").style.opacity = S.e2took ? 1 : .4;
+  $("hw").querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S.hw[i]; el.classList.toggle("dropped", c.hw.dropped.has(i)); });
+  $("drops").textContent = `→ ${c.hw.n} drop${c.hw.n > 1 ? "s" : ""}` + (S.disc < 5 ? ` (${5 - S.disc} more for a 2nd)` : S.disc < 15 ? ` (${15 - S.disc} more for a 3rd)` : "");
+  $("z3").textContent = (c.z3 >= 0 ? "+" : "") + fmt(c.z3, 2) + "σ";
+  $("e1z").textContent = `z = ${fmt((c.e1 - E1.mu) / E1.sd, 2)}`;
+  $("e2c").textContent = `${fmt(c.e2)} / 200 (${fmt(c.e2 / 2)}%)` + (c.clobbered ? " · clobbered from Exam 3" : S.cl ? "" : (S.e2took ? "" : " · zero, no clobber"));
+  // KPIs
+  const fail = S.labs <= 3;
+  $("k-total").textContent = fail ? "F" : fmt(c.total) + "%";
+  $("k-total-sub").textContent = `class model: mean ${fmt(c.mean)}%, SD ${fmt(c.sd)}`;
+  $("k-pct").textContent = fail ? "–" : "top " + fmt(100 * c.top, 0) + "%";
+  $("k-pct-sub").textContent = fail ? "" : `about the ${fmt(100 * c.below, 0)}th percentile (z = ${fmt(c.zc, 2)})`;
+  $("k-letter").textContent = fail ? "F" : letterFor(c.top) + " range";
+  $("k-letter-sub").textContent = fail ? "3+ missing labs is an automatic F" : `Fa25 historical · staff floor: ${floorFor(c.top)}`;
+  // alerts
+  const al = [];
+  if (S.labs < 6 && S.labs > 3) al.push(["bad", `Missing ${6 - S.labs} lab checkoff${S.labs === 5 ? "" : "s"} costs you ${20 - labPts(S.labs)} points of your total. With all 6 you'd be at ${fmt(c.total + 20 - labPts(S.labs))}%. One more missed lab is an automatic F.`]);
+  if (S.labs <= 3) al.push(["bad", "More than two incomplete labs is an automatic F in EE 66, no matter what else you score."]);
+  if (!S.e2took && !S.cl) al.push(["bad", "Exam 2 counts as 0 without the clobber, which is 20% of the grade gone."]);
+  if (!S.e2took && S.cl) al.push(["warn", "Your Exam 2 is filled in entirely from your Exam 3 z-score, so Exam 3 counts for about 45% of your grade."]);
+  if (S.disc === 4) al.push(["warn", "One more discussion check-in gets you a second homework drop."]);
+  $("alerts").innerHTML = al.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join("");
+  // need table
+  const targets = [
+    ["B range", "Fa25: about 94% got B or better", CUM[1][1]],
+    ["B− or above", "staff: top 3/4", 0.75],
+    ["A range", "Fa25: about 52% got an A-range grade", CUM[0][1]],
+    ["A− or above", "staff: top 1/3", 1 / 3],
+    ["Top 15%", "a solid A", 0.15],
+  ];
+  $("need").innerHTML = targets.map(([t, why, top]) => {
+    const x = fail ? null : needE3(top);
+    const cell = x === null ? `<span class="pill bad">not reachable</span>` : x === 0 ? `<span class="pill good">already there</span>` : `<span class="mono">${fmt(x)}%</span>`;
+    const z = x === null || x === 0 ? "" : (((x - S.m3) / S.s3) >= 0 ? "+" : "") + fmt((x - S.m3) / S.s3, 2) + "σ";
+    return `<tr><td><b>${t}</b></td><td class="muted">${why}</td><td class="n">top ${fmt(top * 100, 0)}%</td><td class="n">${cell}</td><td class="n mono">${z}</td></tr>`;
+  }).join("");
+  // breakdown
+  const rows = [
+    ["Homework", 10, 100 * c.hw.pct, c.parts.hw, `${c.hw.n} lowest dropped`],
+    ["Mini-vitamins", 5, S.mv, c.parts.mv, "top 12"],
+    ["Lab", 20, 100 * labPts(S.labs) / 20, c.parts.lab, `${Math.min(6, S.labs)}/6 checked off`],
+    ["Exam 1", 20, c.e1 / 2, c.parts.e1, `${fmt(c.e1)} / 200`],
+    ["Exam 2", 20, c.e2 / 2, c.parts.e2, c.clobbered ? "clobbered by Exam 3" : S.e2took ? `${fmt(c.e2raw)} / 200` : "not taken"],
+    ["Exam 3", 25, S.e3, c.parts.e3, "projection"],
+  ];
+  $("bd").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${fmt(r[2])}%</td><td class="n">${fmt(r[3], 2)}</td><td class="muted">${r[4]}</td></tr>`).join("")
+    + `<tr class="total"><td>Total</td><td class="n">100%</td><td></td><td class="n">${fail ? "F" : fmt(c.total, 2)}</td><td></td></tr>`;
+  chart();
+  save();
+}
+
+buildHW();
+$("e3").addEventListener("input", () => { S.e3 = +$("e3").value; render(); });
+$("e3n").addEventListener("input", () => { S.e3 = Math.max(0, Math.min(100, +$("e3n").value || 0)); render(); });
+for (const k of ["m3", "s3", "e1", "e2", "disc", "mv", "cn", "cns", "rho"]) bind(k, k);
+for (const k of ["e2took", "cl", "labs"]) bind(k, k);
+window.addEventListener("hashchange", () => { S = load(); render(); });
+render();
+</script>
+</body>
+</html>
