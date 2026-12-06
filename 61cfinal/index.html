@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CS 61C Final: Diagnostic + Study Plan · Fall 2026</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#6b6f76;--line:#e2e2de;--accent:#2f5bd3;--accent-ink:#fff;
+--good:#1f7a46;--good-bg:#e6f4ec;--bad:#b3261e;--bad-bg:#fbeaea;--warn:#8a5a00;--warn-bg:#fdf3df;--soft:#f1f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1c1f;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#7b9cff;--accent-ink:#0d1020;
+--good:#6fd39a;--good-bg:#16291f;--bad:#ff8a80;--bad-bg:#331b1a;--warn:#ffc56b;--warn-bg:#2e2412;--soft:#232428}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;margin:6px 0}
+code{background:var(--soft);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+main{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .lab{font-size:12px;color:var(--muted)}.kpi .val{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.kpi .sub{font-size:12px;color:var(--muted)}
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qn{font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+textarea{width:100%;min-height:62px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+button{font:inherit;font-size:13.5px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ans{display:none;margin-top:10px;background:var(--soft);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.ans p{margin:6px 0}
+.mark button.on.g{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.mark button.on.p{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.mark button.on.m{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.today td{background:var(--soft)}
+tr.exam td{font-weight:600}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{border-radius:8px;padding:9px 12px;font-size:14px;margin:8px 0 0}
+.alert.warn{background:var(--warn-bg);color:var(--warn)}.alert.good{background:var(--good-bg);color:var(--good)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.src{font-size:12.5px;color:var(--muted)}.src li{margin:2px 0}
+nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-right:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}.chk input{margin-top:4px}
+.done{text-decoration:line-through;color:var(--muted)}
+</style></head><body><main>
+<h1>CS 61C final: diagnostic and study plan</h1>
+<div class="muted">Great Ideas in Computer Architecture · Fall 2026 · final Mon Dec 14</div>
+<nav class="other">Other courses: <a href="../c104final/">DATA C104</a> <a href="../186final/">CS 186</a></nav>
+
+<div class="card"><div class="kpis">
+<div class="kpi"><div class="lab">Final starts in</div><div class="val" id="countdown">–</div><div class="sub">Mon 12/14, 11:30 AM – 2:30 PM</div></div>
+<div class="kpi"><div class="lab">Rooms</div><div class="val">Barker 101</div><div class="sub">Wheeler 150 / Gateway 1210; seat email by Fri 12/11</div></div><div class="kpi"><div class="lab">Weight</div><div class="val">120 / 300</div><div class="sub">final % can replace Quest and Midterm %</div></div><div class="kpi"><div class="lab">Allowed</div><div class="val">1 sheet</div><div class="sub">double-sided, handwritten; reference card given</div></div>
+</div>
+<div class="alert warn">The final is your biggest lever. Your retake scores are Quest 65%, Midterm 1 36% and Midterm 2 13%. Any final % above those replaces them, so every final point counts more than once. Scope: lectures 1–37, labs through 7, discussions through 13, HW through 10, Projects 1–3. Cheat sheet: Ed (12/3) allows one double-sided <b>handwritten</b> sheet (no iPad printouts), which overrides the course site's older "no cheatsheets" line. Also due: Project 4 (12/14), Project 1 makeup (12/18).</div>
+</div>
+
+<div class="card">
+<h2>1 · Diagnostic quiz</h2>
+<div class="small muted">Answer from memory first: no notes, no lookups. Write "idk" freely; it tells you where to spend time. Then reveal each answer and grade yourself honestly. Everything saves in this browser.</div>
+<div class="q" data-id="1" data-topic="Number representation" data-day="Sun 12/6">
+<div class="qhead"><span class="qn">Q1.</span><span class="tag">Number representation</span></div>
+<div>Write −18 as an 8-bit two's-complement number, in hex.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>0xEE</b>.</p><p>+18 = 0001 0010. Flip the bits → 1110 1101, add 1 → 1110 1110 = 0xEE. Check: −128 + 64 + 32 + 8 + 4 + 2 = −18.</p></div></div><div class="q" data-id="2" data-topic="C + memory regions" data-day="Sun 12/6">
+<div class="qhead"><span class="qn">Q2.</span><span class="tag">C + memory regions</span></div>
+<div>Given <code>int a[] = {1,2,3}; int *p = a; p++; *p += 5;</code>, what is <code>a</code> now? And which memory region holds a string literal like <code>"hi"</code>?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>a = {1, 7, 3}</b>. <code>p++</code> moves forward one <code>int</code> (4 bytes), so <code>p</code> points at <code>a[1]</code>, and <code>*p += 5</code> turns 2 into 7.</p><p>String literals live in <b>static data</b> (a read-only section of it), not the stack or the heap. That's why writing to <code>char *s = "hi"; s[0] = 'H';</code> is undefined, while <code>char s[] = "hi";</code> copies the string onto the stack and can be changed.</p></div></div><div class="q" data-id="3" data-topic="Floating point" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q3.</span><span class="tag">Floating point</span></div>
+<div>What decimal value does the IEEE-754 single-precision float <code>0x40A00000</code> represent?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>5.0</b>.</p><p>0x40A00000 = 0 | 1000 0001 | 010 0000…. Sign 0 (positive). Exponent 129 − 127 bias = 2. Mantissa 1.01₂ = 1.25. So 1.25 × 2² = 5.0.</p></div></div><div class="q" data-id="4" data-topic="RISC-V coding" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q4.</span><span class="tag">RISC-V coding</span></div>
+<div>Write RISC-V that loads <code>arr[i]</code> into <code>t1</code>, where <code>arr</code> (an <code>int*</code>) is in <code>a0</code> and <code>i</code> is in <code>a1</code>.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><pre><code>slli t0, a1, 2     # byte offset = i * 4 (ints are 4 bytes)
+add  t0, a0, t0    # &amp;arr[i]
+lw   t1, 0(t0)     # t1 = arr[i]</code></pre><p>The classic mistake is forgetting to scale by 4. RISC-V addresses are in bytes, and C's pointer arithmetic does the scaling for you, but assembly doesn't.</p></div></div><div class="q" data-id="5" data-topic="Calling convention" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q5.</span><span class="tag">Calling convention</span></div>
+<div>What does <code>addi sp, sp, -8</code> followed by <code>sw ra, 4(sp)</code> at the start of a function do, and why is it needed?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>This is the <b>prologue</b>. It grows the stack by 8 bytes, which allocates a frame, and saves the return address into that frame.</p><p>It's needed because this function will call another function. <code>jal</code> overwrites <code>ra</code>, so without the saved copy, the function couldn't return to its own caller. The epilogue reverses it: <code>lw ra, 4(sp)</code>, <code>addi sp, sp, 8</code>, <code>ret</code>. The same goes for any <code>s</code> registers the function uses: callee-saved registers must look unchanged to the caller.</p></div></div><div class="q" data-id="6" data-topic="CALL" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q6.</span><span class="tag">CALL</span></div>
+<div>Which step of CALL (compiler, assembler, linker, loader) resolves a label defined in a <i>different</i> <code>.o</code> file?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>The <b>linker</b>.</p><p>The assembler can only resolve labels inside its own file. For anything external it leaves an entry in the <b>relocation table</b> and lists the file's own exported labels in its <b>symbol table</b>. The linker combines the <code>.o</code> files, decides final addresses, and patches every relocation entry. Then the loader copies the executable into memory and starts it.</p></div></div><div class="q" data-id="7" data-topic="SDS timing" data-day="Tue 12/8">
+<div class="qhead"><span class="qn">Q7.</span><span class="tag">SDS timing</span></div>
+<div>Clock-to-q is 30 ps, setup time is 20 ps, and the longest combinational path between registers is 100 ps. What's the minimum clock period? What does hold time constrain?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>150 ps</b> (≈ 6.67 GHz). The minimum period is clk-to-q + the longest combinational path + setup = 30 + 100 + 20.</p><p>Hold time constrains the <b>shortest</b> path, not the clock period. The input must stay stable for the hold time after the clock edge, so you need clk-to-q + the shortest combinational delay ≥ hold time. Otherwise the new value races through and corrupts the register being written.</p></div></div><div class="q" data-id="8" data-topic="Pipelining" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q8.</span><span class="tag">Pipelining</span></div>
+<div>In a 5-stage pipeline with forwarding, <code>lw t0, 0(a0)</code> is immediately followed by <code>add t1, t0, t0</code>. Which hazard is this, and how many stall cycles does it need?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>A <b>load-use data hazard</b>, with <b>1 stall</b> (bubble), even with forwarding.</p><p>The loaded value isn't available until the end of <code>lw</code>'s MEM stage, but <code>add</code> needs it at the start of its EX stage, which is the same cycle. Stalling one cycle lets the value forward from MEM/WB into EX. A compiler can avoid the stall by moving an independent instruction into that slot.</p></div></div><div class="q" data-id="9" data-topic="Caches" data-day="Wed 12/9 – Thu 12/10">
+<div class="qhead"><span class="qn">Q9.</span><span class="tag">Caches</span></div>
+<div>A cache uses 32-bit addresses, is 4 KiB and direct-mapped, and has 16 B blocks. How many tag, index and offset bits?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Tag 20 · Index 8 · Offset 4.</b></p><p>Offset = log₂(16 B) = 4. Number of lines = 4096 / 16 = 256, so index = log₂(256) = 8. Tag = 32 − 8 − 4 = 20. For an N-way set-associative cache, divide the line count by N to get the number of sets before taking the log.</p></div></div><div class="q" data-id="10" data-topic="Parallelism + VM" data-day="Thu 12/10 – Fri 12/11">
+<div class="qhead"><span class="qn">Q10.</span><span class="tag">Parallelism + VM</span></div>
+<div>(a) 80% of a program parallelizes perfectly across 8 cores. What's the speedup? (b) With 32-bit virtual addresses and 4 KiB pages, how many VPN bits are there, and what does the TLB cache?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>(a) Amdahl's law: 1 / (0.2 + 0.8/8) = 1 / 0.3 ≈ <b>3.33×</b>. The serial 20% caps the speedup at 5× no matter how many cores.</p><p>(b) Page offset = log₂(4096) = 12 bits, so the <b>VPN is 20 bits</b>. The TLB is a small cache of <b>page-table entries</b>: it maps recent VPNs to PPNs (plus valid, dirty and permission bits), so most translations skip the page-table walk in memory.</p></div></div>
+</div>
+
+<div class="card">
+<h2>2 · Results</h2>
+<div class="kpis">
+<div class="kpi"><div class="lab">Score</div><div class="val" id="score">–</div><div class="sub" id="graded"></div></div>
+<div class="kpi"><div class="lab">Diagnostic %</div><div class="val" id="est">–</div><div class="sub">your self-estimate: 4/10</div></div>
+</div>
+<table style="margin-top:10px"><thead><tr><th>Topic</th><th>Status</th><th>Where it is in the plan</th></tr></thead><tbody id="topics"></tbody></table>
+<div class="row"><button class="primary" id="copy">Copy results for Claude</button>
+<label class="small muted"><input type="checkbox" id="confirmreset"> really reset</label><button id="reset">Reset</button>
+<span class="small muted" id="copied"></span></div>
+<div class="small muted" style="margin-top:6px">Paste the copied results back into the Claude chat. It will rebalance the hours and topic order below.</div>
+</div>
+
+<div class="card">
+<h2>3 · Study plan (draft, to be rebalanced after the diagnostic)</h2>
+<div class="small muted">Days are shared with C104 and CS 186. Shown here: only the 61C blocks. Aim for about 5 hours of 61C on each day until the final.</div>
+<table style="margin-top:8px"><thead><tr><th>Day</th><th>CS 61C blocks</th></tr></thead><tbody><tr data-date="2026-12-06"><td style="white-space:nowrap">Sun 12/6</td><td>Diagnostic → number representation (unsigned, two's complement, bias), C pointers/arrays/strings, memory regions (stack, heap, static, code)</td></tr><tr data-date="2026-12-07"><td style="white-space:nowrap">Mon 12/7</td><td>C memory management (malloc/free, structs) → floating point (IEEE 754, denorms) → RISC-V basics, calling convention, CALL</td></tr><tr data-date="2026-12-08"><td style="white-space:nowrap">Tue 12/8</td><td>SDS: Boolean algebra, combinational logic, timing (clk-to-q, setup, hold, critical path), FSMs → single-cycle datapath + control</td></tr><tr data-date="2026-12-09"><td style="white-space:nowrap">Wed 12/9</td><td>Pipelining: stages, structural/data/control hazards, forwarding, stalls → caches part 1: T/I/O breakdown, direct-mapped, hit/miss tracing</td></tr><tr data-date="2026-12-10"><td style="white-space:nowrap">Thu 12/10</td><td>Caches part 2: associativity, LRU, write policies, AMAT, multilevel → parallelism: Amdahl, SIMD intrinsics, OpenMP, races, critical/reduction</td></tr><tr data-date="2026-12-11"><td style="white-space:nowrap">Fri 12/11</td><td>Virtual memory: page tables, TLB, page faults, VA→PA translation → write the cheat sheet (by hand)</td></tr><tr data-date="2026-12-12"><td style="white-space:nowrap">Sat 12/12</td><td>Timed past final (3 h, reference card only) → redo every miss and add it to the cheat sheet · RRR review sessions (check Ed)</td></tr><tr data-date="2026-12-13"><td style="white-space:nowrap">Sun 12/13</td><td>Second past final, focusing on weak sections → finish the cheat sheet, sleep early</td></tr><tr data-date="2026-12-14" class="exam"><td style="white-space:nowrap">Mon 12/14</td><td>Light warm-up only (one RISC-V + one cache problem) → <b>FINAL 11:30 AM</b></td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>4 · Topic checklist</h2>
+<div class="small muted">Tick a topic once you can do an exam problem on it without notes.</div>
+<div class="chk"><input type="checkbox" id="c0" data-id="c0"><label for="c0">Two's complement, sign extension, bias notation, hex/binary</label></div><div class="chk"><input type="checkbox" id="c1" data-id="c1"><label for="c1">C: pointers, pointer arithmetic, arrays vs pointers, strings</label></div><div class="chk"><input type="checkbox" id="c2" data-id="c2"><label for="c2">C memory: stack/heap/static/code, malloc/realloc/free bugs</label></div><div class="chk"><input type="checkbox" id="c3" data-id="c3"><label for="c3">IEEE 754 float: encode/decode, denorms, special values</label></div><div class="chk"><input type="checkbox" id="c4" data-id="c4"><label for="c4">RISC-V: arithmetic, loads/stores, branches, jal/jalr</label></div><div class="chk"><input type="checkbox" id="c5" data-id="c5"><label for="c5">Calling convention: prologue/epilogue, saved vs temporary registers</label></div><div class="chk"><input type="checkbox" id="c6" data-id="c6"><label for="c6">Instruction encoding (R/I/S/B/U/J formats) and translation</label></div><div class="chk"><input type="checkbox" id="c7" data-id="c7"><label for="c7">CALL: compiler, assembler, linker (relocation, symbol table), loader</label></div><div class="chk"><input type="checkbox" id="c8" data-id="c8"><label for="c8">Boolean algebra simplification, gates, muxes</label></div><div class="chk"><input type="checkbox" id="c9" data-id="c9"><label for="c9">SDS timing: max clock frequency, hold-time violations</label></div><div class="chk"><input type="checkbox" id="c10" data-id="c10"><label for="c10">FSMs: state diagrams ↔ truth tables</label></div><div class="chk"><input type="checkbox" id="c11" data-id="c11"><label for="c11">Single-cycle datapath: control signals per instruction</label></div><div class="chk"><input type="checkbox" id="c12" data-id="c12"><label for="c12">Pipelining: hazards, forwarding paths, stall counts</label></div><div class="chk"><input type="checkbox" id="c13" data-id="c13"><label for="c13">Caches: T/I/O, direct-mapped/set-associative/fully associative, LRU</label></div><div class="chk"><input type="checkbox" id="c14" data-id="c14"><label for="c14">Cache performance: hit rate traces, AMAT, write-back vs write-through</label></div><div class="chk"><input type="checkbox" id="c15" data-id="c15"><label for="c15">Parallelism: Amdahl, SIMD, OpenMP pragmas, data races</label></div><div class="chk"><input type="checkbox" id="c16" data-id="c16"><label for="c16">Virtual memory: page tables, TLB, multi-level, page faults</label></div>
+</div>
+
+<div class="card"><h2>Sources</h2><ul class="src"><li>Final scope, logistics: <a href="https://cs61c.org/fa26/exam/">cs61c.org/fa26/exam</a></li><li>Cheat-sheet rule: Ed "[Final] Cheat Sheet Announcement" (12/3); final logistics Ed #598, past finals Ed #599</li><li>Room list: the registrar final-exam schedule you pasted</li><li>Scores and clobber rules: PrairieLearn retake scores; <a href="../61ccalc/">61ccalc</a> (cs61c.org/fa26/policies)</li></ul>
+<div class="src">Built 2026-12-06. Answers are written by Claude from the course material; if one disagrees with lecture or the staff solutions, trust the course.</div></div>
+</main>
+<script>const COURSE = {"slug": "61cfinal", "name": "CS 61C", "examISO": "2026-12-14T11:30:00-08:00"};
+
+const KEY = 'diag-' + COURSE.slug;
+const st = JSON.parse(localStorage.getItem(KEY) || '{"a":{},"m":{},"c":{}}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const $ = s => document.querySelector(s);
+
+// countdown
+function countdown(){
+  const ms = new Date(COURSE.examISO) - new Date();
+  const el = $('#countdown');
+  if (ms <= 0) { el.textContent = 'done'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+  el.textContent = d + 'd ' + h + 'h';
+}
+countdown(); setInterval(countdown, 60000);
+
+// questions
+document.querySelectorAll('.q').forEach(q => {
+  const id = q.dataset.id, ta = q.querySelector('textarea'), ans = q.querySelector('.ans');
+  ta.value = st.a[id] || '';
+  ta.addEventListener('input', () => { st.a[id] = ta.value; save(); });
+  q.querySelector('.reveal').addEventListener('click', e => {
+    ans.classList.toggle('show');
+    e.target.textContent = ans.classList.contains('show') ? 'Hide answer' : 'Show answer';
+  });
+  q.querySelectorAll('.mark button').forEach(b => {
+    b.addEventListener('click', () => { st.m[id] = (st.m[id] === b.dataset.v) ? undefined : b.dataset.v; save(); paint(); });
+  });
+});
+
+function paint(){
+  let pts = 0, n = 0, total = document.querySelectorAll('.q').length;
+  const topics = {};
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    q.querySelectorAll('.mark button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    const t = q.dataset.topic;
+    topics[t] = topics[t] || {pts:0,n:0,day:q.dataset.day};
+    if (v) { const p = v==='g'?1:v==='p'?0.5:0; pts += p; n++; topics[t].pts += p; topics[t].n++; }
+  });
+  $('#score').textContent = n ? (pts + ' / ' + n) : '–';
+  $('#graded').textContent = n + ' of ' + total + ' self-graded';
+  const pct = n ? pts/n : null;
+  $('#est').textContent = pct===null ? '–' : (Math.round(pct*100) + '%');
+  const tb = $('#topics'); tb.innerHTML = '';
+  Object.entries(topics).forEach(([t,o]) => {
+    const tr = document.createElement('tr');
+    let status = '<span class="muted small">not graded</span>';
+    if (o.n) { const r = o.pts/o.n; status = r>=0.99?'<span class="pill good">solid</span>':r>=0.5?'<span class="pill warn">shaky</span>':'<span class="pill bad">gap</span>'; }
+    tr.innerHTML = '<td>'+t+'</td><td>'+status+'</td><td class="small muted">'+o.day+'</td>';
+    tb.appendChild(tr);
+  });
+}
+paint();
+
+// plan: highlight today, checklist
+const todayISO = new Date().toLocaleDateString('en-CA', {timeZone:'America/Los_Angeles'});
+document.querySelectorAll('tr[data-date]').forEach(tr => { if (tr.dataset.date === todayISO) tr.classList.add('today'); });
+document.querySelectorAll('.chk input').forEach(cb => {
+  const id = cb.dataset.id; cb.checked = !!st.c[id];
+  const lab = cb.nextElementSibling; lab.classList.toggle('done', cb.checked);
+  cb.addEventListener('change', () => { st.c[id] = cb.checked; save(); lab.classList.toggle('done', cb.checked); });
+});
+
+// copy results
+$('#copy').addEventListener('click', () => {
+  const lines = [COURSE.name + ' diagnostic results'];
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    const mark = v==='g'?'GOT IT':v==='p'?'PARTIAL':v==='m'?'MISSED':'not graded';
+    lines.push('Q'+id+' ['+q.dataset.topic+'] '+mark+' | my answer: '+((st.a[id]||'').replace(/\s+/g,' ').trim()||'(blank)'));
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(() => { $('#copied').textContent = 'Copied. Paste it to Claude.'; });
+});
+$('#reset').addEventListener('click', () => {
+  if (!document.getElementById('confirmreset').checked) { $('#copied').textContent = 'Tick the box first.'; return; }
+  localStorage.removeItem(KEY); location.reload();
+});
+</script></body></html>

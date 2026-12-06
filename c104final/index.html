@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DATA C104 Final: Diagnostic + Study Plan · Fall 2026</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#6b6f76;--line:#e2e2de;--accent:#2f5bd3;--accent-ink:#fff;
+--good:#1f7a46;--good-bg:#e6f4ec;--bad:#b3261e;--bad-bg:#fbeaea;--warn:#8a5a00;--warn-bg:#fdf3df;--soft:#f1f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1c1f;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#7b9cff;--accent-ink:#0d1020;
+--good:#6fd39a;--good-bg:#16291f;--bad:#ff8a80;--bad-bg:#331b1a;--warn:#ffc56b;--warn-bg:#2e2412;--soft:#232428}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;margin:6px 0}
+code{background:var(--soft);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+main{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .lab{font-size:12px;color:var(--muted)}.kpi .val{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.kpi .sub{font-size:12px;color:var(--muted)}
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qn{font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+textarea{width:100%;min-height:62px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+button{font:inherit;font-size:13.5px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ans{display:none;margin-top:10px;background:var(--soft);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.ans p{margin:6px 0}
+.mark button.on.g{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.mark button.on.p{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.mark button.on.m{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.today td{background:var(--soft)}
+tr.exam td{font-weight:600}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{border-radius:8px;padding:9px 12px;font-size:14px;margin:8px 0 0}
+.alert.warn{background:var(--warn-bg);color:var(--warn)}.alert.good{background:var(--good-bg);color:var(--good)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.src{font-size:12.5px;color:var(--muted)}.src li{margin:2px 0}
+nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-right:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}.chk input{margin-top:4px}
+.done{text-decoration:line-through;color:var(--muted)}
+</style></head><body><main>
+<h1>DATA C104 final: diagnostic and study plan</h1>
+<div class="muted">Human Contexts and Ethics of Data · Fall 2026 · final Tue Dec 15</div>
+<nav class="other">Other courses: <a href="../61cfinal/">CS 61C</a> <a href="../186final/">CS 186</a></nav>
+
+<div class="card"><div class="kpis">
+<div class="kpi"><div class="lab">Final starts in</div><div class="val" id="countdown">–</div><div class="sub">Tue 12/15, 7:00 – 10:00 PM</div></div>
+<div class="kpi"><div class="lab">Rooms</div><div class="val">UAB 129</div><div class="sub">or RSF Fieldhouse (assignment on bCourses/Ed)</div></div><div class="kpi"><div class="lab">Weight</div><div class="val">30%</div><div class="sub">short answers + analytical essay</div></div><div class="kpi"><div class="lab">Current</div><div class="val">87.7% B+</div><div class="sub">MT1 16.75/20 · MT2 35/40</div></div>
+</div>
+<div class="alert good">Closed-note and comprehensive, with more weight on material after Midterm 2: L27 Environment through the end of the term. The course review guide only covers weeks 1–7, so the later weeks come from your section pages: <a href="../104section/">Week 11</a>, <a href="../week12section/">Week 12</a>, <a href="../data104week15/">Week 13</a>. The essay rewards defining a term, applying HCE tools by name, and telling one case exactly.</div>
+</div>
+
+<div class="card">
+<h2>1 · Diagnostic quiz</h2>
+<div class="small muted">Answer from memory first: no notes, no lookups. Write "idk" freely; it tells you where to spend time. Then reveal each answer and grade yourself honestly. Everything saves in this browser.</div>
+<div class="q" data-id="1" data-topic="Foundations (Winner)" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q1.</span><span class="tag">Foundations (Winner)</span></div>
+<div>What are Winner's two ways that artifacts can have politics? Give an example of each.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>(1) <b>A design that settles an issue in a community</b>: a specific arrangement is chosen, intentionally or not, that distributes power. Example: Robert Moses's low overpasses on Long Island parkways, which kept buses (and so poorer, often Black, riders) away from Jones Beach. Another is the McCormick reaper works, whose molding machines were brought in to break the skilled workers' union.</p><p>(2) <b>Inherently political technologies</b>, which require or strongly fit particular political arrangements. Example: the atomic bomb demands a centralized, hierarchical chain of command. Solar energy is said to suit decentralized, democratic arrangements better.</p></div></div><div class="q" data-id="2" data-topic="Privacy" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q2.</span><span class="tag">Privacy</span></div>
+<div>Define <b>contextual integrity</b> and apply it to the Crisis Text Line case.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Contextual integrity</b> (Nissenbaum): privacy means information flowing according to the norms of the context where it was shared. Who may receive it and for what purpose is set by that context. A violation is a flow that breaks those norms, even if the data is "anonymized" or legally consented to.</p><p><b>Crisis Text Line (2022)</b>: people texted a nonprofit in crisis, expecting counseling and care. CTL shared anonymized conversation data with its for-profit spin-off, Loris.ai, to train customer-service software. The terms of service technically allowed it, but moving data from a mental-health crisis into commercial product training breaks the norms of that context. That shows why FIPs-style consent and de-identification aren't enough (L12). Tools: vulnerability, power.</p></div></div><div class="q" data-id="3" data-topic="Making decisions" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q3.</span><span class="tag">Making decisions</span></div>
+<div>What are <b>choice architecture</b> and <b>libertarian paternalism</b>? Give one example from the datafied world.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Choice architecture</b>: how options are presented (defaults, order, framing, friction), which shapes what people choose. A <b>nudge</b> changes behavior predictably without forbidding options or changing incentives much (Thaler & Sunstein).</p><p><b>Libertarian paternalism</b>: designers steer people toward choices the designers judge better, while formally keeping freedom ("you can opt out").</p><p>Example: <b>Facebook's 2010 "I Voted" experiment</b>, where a social message raised turnout by an estimated ~340,000 votes. Platforms can nudge at the scale of a population, and the power over the design sits with whoever builds the interface (L15: power, agency, co-production). Default privacy settings and autoplay are other examples.</p></div></div><div class="q" data-id="4" data-topic="Moral philosophy (L28–29)" data-day="Sat 12/12">
+<div class="qhead"><span class="qn">Q4.</span><span class="tag">Moral philosophy (L28–29)</span></div>
+<div>What do consequentialism and deontology each say about the Moral Machine? What's one critique of framing AI ethics as trolley problems?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Consequentialism / utilitarianism</b>: judge by outcomes, so minimize total harm (swerve to save the larger number). <b>Deontology</b>: judge by duties and rules, for example never actively redirect harm onto someone, and never use a person merely as a means. It can favor not swerving even when that costs more lives.</p><p>Critiques (L28–29, Srinivasan): the Moral Machine treats ethics as <b>aggregating preferences</b>, as if a popular answer were a moral one, and it encodes troubling rankings by age, status and fitness. It takes utilitarianism's "point of view of the universe", the same impartiality ideal as mechanical objectivity, and that flattens everything into one number while ignoring <b>power</b>, integrity and who gets a say. It also distracts from the real design questions: who builds and profits from AVs, liability, infrastructure, and everyday harms.</p></div></div><div class="q" data-id="5" data-topic="AI ethics, codes, data from below (L30–34)" data-day="Sat 12/12 – Sun 12/13">
+<div class="qhead"><span class="qn">Q5.</span><span class="tag">AI ethics, codes, data from below (L30–34)</span></div>
+<div>Why does Munn call AI ethics principles "useless"? What do "data from below" (Ottinger, the Feminist Data Manifest-No) propose instead?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Munn, "The Uselessness of AI Ethics"</b>: principles are <b>meaningless</b> (vague and contested), <b>isolated</b> (separate from engineering practice and business incentives) and <b>toothless</b> (no enforcement). That leaves a principles-to-practice gap. In the McNamara et al. study, telling developers to consider the ACM code made no difference. L31 adds that codes put responsibility on individuals and invite ethics-washing. L30 adds that value alignment smuggles in preference utilitarianism.</p><p><b>Data from below</b>: data made by and with the affected community rather than about it from above. Example: the New Sarpy residents' air monitoring in Ottinger. Its value can be keeping hope and new routes to justice open, not only legal proof. The <b>Manifest-No</b> refuses harmful data regimes and commits to alternatives such as consent, accountability and collective benefit. The move is from individual codes to collective, power-aware practice.</p></div></div><div class="q" data-id="6" data-topic="Essay skill" data-day="Mon 12/14 – Tue 12/15">
+<div class="qhead"><span class="qn">Q6.</span><span class="tag">Essay skill</span></div>
+<div>Essay sketch (3–4 sentences): a university adopts AI exam proctoring. Analyze it using <b>two HCE tools</b>.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>A strong answer names the tools, defines them, and ties each to a specific mechanism. For example:</p><p><b>Power and positionality</b>: the university and vendor define "suspicious behavior". Students can't contest the model, and its failures land unevenly: darker-skinned students are misdetected by face tracking, and students with disabilities, small apartments or caregiving duties get flagged for "abnormal" movement or noise. <b>Classification / performativity</b>: an integrity "risk score" sorts students and changes how they act (staring at the screen, not reading aloud), so it produces the "normal test-taker" it claims to measure. <b>Surveillance / data minimization</b>: room scans and biometrics flow to a third party, outside the norms of education (contextual integrity).</p><p>End with a counterpoint (scale, the cheating concerns are real) and an alternative (open-book exams, human review, an opt-out).</p></div></div>
+</div>
+
+<div class="card">
+<h2>2 · Results</h2>
+<div class="kpis">
+<div class="kpi"><div class="lab">Score</div><div class="val" id="score">–</div><div class="sub" id="graded"></div></div>
+<div class="kpi"><div class="lab">Diagnostic %</div><div class="val" id="est">–</div><div class="sub">your self-estimate: 7/10</div></div>
+</div>
+<table style="margin-top:10px"><thead><tr><th>Topic</th><th>Status</th><th>Where it is in the plan</th></tr></thead><tbody id="topics"></tbody></table>
+<div class="row"><button class="primary" id="copy">Copy results for Claude</button>
+<label class="small muted"><input type="checkbox" id="confirmreset"> really reset</label><button id="reset">Reset</button>
+<span class="small muted" id="copied"></span></div>
+<div class="small muted" style="margin-top:6px">Paste the copied results back into the Claude chat. It will rebalance the hours and topic order below.</div>
+</div>
+
+<div class="card">
+<h2>3 · Study plan (draft, to be rebalanced after the diagnostic)</h2>
+<div class="small muted">C104 is your strongest course, so most of its time comes after the 61C final. Short daily reviews before then keep the terms fresh.</div>
+<table style="margin-top:8px"><thead><tr><th>Day</th><th>DATA C104 blocks</th></tr></thead><tbody><tr data-date="2026-12-06"><td style="white-space:nowrap">Sun 12/6</td><td>Diagnostic only</td></tr><tr data-date="2026-12-09"><td style="white-space:nowrap">Wed 12/9</td><td>20 min: HCE tool definitions from memory (power, sociotechnical systems, positionality, narratives, representation, classification, performativity, co-production, vulnerability, agency)</td></tr><tr data-date="2026-12-12"><td style="white-space:nowrap">Sat 12/12</td><td>Post-midterm part 1: L27 Environment (Sun) · L28–29 Moral philosophy (Srinivasan, Moral Machine) · L30 AI ethics, value alignment · L31 professional codes (Winner, Munn)</td></tr><tr data-date="2026-12-13"><td style="white-space:nowrap">Sun 12/13</td><td>Post-midterm part 2: L32 Research ethics (Tuskegee, Belmont, Radin/PIDD) · L33 Working in the open (Alejandra) · L34 Data from below (Ottinger, Manifest-No) · any Week 15 lectures</td></tr><tr data-date="2026-12-14"><td style="white-space:nowrap">Mon 12/14</td><td>After the 61C final: pick 5 likely essay prompts and outline each (thesis, 2 tools, 2 cases, a counterpoint)</td></tr><tr data-date="2026-12-15" class="exam"><td style="white-space:nowrap">Tue 12/15</td><td>Write 1 timed essay (45 min) and 4 timed short answers · skim the weeks 1–9 case list · <b>FINAL 7:00 PM</b></td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>4 · Topic checklist</h2>
+<div class="small muted">Tick a topic once you can do an exam problem on it without notes.</div>
+<div class="chk"><input type="checkbox" id="c0" data-id="c0"><label for="c0">HCE tools: define each in one sentence + one case</label></div><div class="chk"><input type="checkbox" id="c1" data-id="c1"><label for="c1">Weeks 1–4: Winner, Bowker & Star, Hacking, Kuhn, Collins & Pinch, Scott, Clayton</label></div><div class="chk"><input type="checkbox" id="c2" data-id="c2"><label for="c2">Weeks 5–9: privacy (FIPs, contextual integrity), surveillance, quantification, choice architecture, ADM, futures, labor, Silicon Valley</label></div><div class="chk"><input type="checkbox" id="c3" data-id="c3"><label for="c3">L27 Environment: the "clean" Valley myth, data centers (Sun)</label></div><div class="chk"><input type="checkbox" id="c4" data-id="c4"><label for="c4">L28–29 Moral philosophy: utilitarianism and its critics, Moral Machine, Srinivasan</label></div><div class="chk"><input type="checkbox" id="c5" data-id="c5"><label for="c5">L30 AI ethics: value alignment as preference utilitarianism</label></div><div class="chk"><input type="checkbox" id="c6" data-id="c6"><label for="c6">L31 Codes: limits of codes, Winner's "values", Munn</label></div><div class="chk"><input type="checkbox" id="c7" data-id="c7"><label for="c7">L32 Research ethics: Tuskegee, Belmont, IRBs, Radin/PIDD</label></div><div class="chk"><input type="checkbox" id="c8" data-id="c8"><label for="c8">L33 Working in the open: open science isn't neutral (Alejandra)</label></div><div class="chk"><input type="checkbox" id="c9" data-id="c9"><label for="c9">L34 Data from below: Ottinger "Data Hopes", Feminist Data Manifest-No</label></div><div class="chk"><input type="checkbox" id="c10" data-id="c10"><label for="c10">Week 15 lectures (check the bCourses schedule)</label></div><div class="chk"><input type="checkbox" id="c11" data-id="c11"><label for="c11">Essay template practiced under time</label></div>
+</div>
+
+<div class="card"><h2>Sources</h2><ul class="src"><li>Final format and weights: bCourses syllabus, via <a href="../c104calc/">c104calc</a></li><li>Grades: bCourses (12/3)</li><li>Room list: the registrar final-exam schedule you pasted</li><li>Content: Data C104 Course Review Guide (Fall 2026); lecture slides; your Week 11–13 section pages</li></ul>
+<div class="src">Built 2026-12-06. Answers are written by Claude from the course material; if one disagrees with lecture or the staff solutions, trust the course.</div></div>
+</main>
+<script>const COURSE = {"slug": "c104final", "name": "DATA C104", "examISO": "2026-12-15T19:00:00-08:00"};
+
+const KEY = 'diag-' + COURSE.slug;
+const st = JSON.parse(localStorage.getItem(KEY) || '{"a":{},"m":{},"c":{}}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const $ = s => document.querySelector(s);
+
+// countdown
+function countdown(){
+  const ms = new Date(COURSE.examISO) - new Date();
+  const el = $('#countdown');
+  if (ms <= 0) { el.textContent = 'done'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+  el.textContent = d + 'd ' + h + 'h';
+}
+countdown(); setInterval(countdown, 60000);
+
+// questions
+document.querySelectorAll('.q').forEach(q => {
+  const id = q.dataset.id, ta = q.querySelector('textarea'), ans = q.querySelector('.ans');
+  ta.value = st.a[id] || '';
+  ta.addEventListener('input', () => { st.a[id] = ta.value; save(); });
+  q.querySelector('.reveal').addEventListener('click', e => {
+    ans.classList.toggle('show');
+    e.target.textContent = ans.classList.contains('show') ? 'Hide answer' : 'Show answer';
+  });
+  q.querySelectorAll('.mark button').forEach(b => {
+    b.addEventListener('click', () => { st.m[id] = (st.m[id] === b.dataset.v) ? undefined : b.dataset.v; save(); paint(); });
+  });
+});
+
+function paint(){
+  let pts = 0, n = 0, total = document.querySelectorAll('.q').length;
+  const topics = {};
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    q.querySelectorAll('.mark button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    const t = q.dataset.topic;
+    topics[t] = topics[t] || {pts:0,n:0,day:q.dataset.day};
+    if (v) { const p = v==='g'?1:v==='p'?0.5:0; pts += p; n++; topics[t].pts += p; topics[t].n++; }
+  });
+  $('#score').textContent = n ? (pts + ' / ' + n) : '–';
+  $('#graded').textContent = n + ' of ' + total + ' self-graded';
+  const pct = n ? pts/n : null;
+  $('#est').textContent = pct===null ? '–' : (Math.round(pct*100) + '%');
+  const tb = $('#topics'); tb.innerHTML = '';
+  Object.entries(topics).forEach(([t,o]) => {
+    const tr = document.createElement('tr');
+    let status = '<span class="muted small">not graded</span>';
+    if (o.n) { const r = o.pts/o.n; status = r>=0.99?'<span class="pill good">solid</span>':r>=0.5?'<span class="pill warn">shaky</span>':'<span class="pill bad">gap</span>'; }
+    tr.innerHTML = '<td>'+t+'</td><td>'+status+'</td><td class="small muted">'+o.day+'</td>';
+    tb.appendChild(tr);
+  });
+}
+paint();
+
+// plan: highlight today, checklist
+const todayISO = new Date().toLocaleDateString('en-CA', {timeZone:'America/Los_Angeles'});
+document.querySelectorAll('tr[data-date]').forEach(tr => { if (tr.dataset.date === todayISO) tr.classList.add('today'); });
+document.querySelectorAll('.chk input').forEach(cb => {
+  const id = cb.dataset.id; cb.checked = !!st.c[id];
+  const lab = cb.nextElementSibling; lab.classList.toggle('done', cb.checked);
+  cb.addEventListener('change', () => { st.c[id] = cb.checked; save(); lab.classList.toggle('done', cb.checked); });
+});
+
+// copy results
+$('#copy').addEventListener('click', () => {
+  const lines = [COURSE.name + ' diagnostic results'];
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    const mark = v==='g'?'GOT IT':v==='p'?'PARTIAL':v==='m'?'MISSED':'not graded';
+    lines.push('Q'+id+' ['+q.dataset.topic+'] '+mark+' | my answer: '+((st.a[id]||'').replace(/\s+/g,' ').trim()||'(blank)'));
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(() => { $('#copied').textContent = 'Copied. Paste it to Claude.'; });
+});
+$('#reset').addEventListener('click', () => {
+  if (!document.getElementById('confirmreset').checked) { $('#copied').textContent = 'Tick the box first.'; return; }
+  localStorage.removeItem(KEY); location.reload();
+});
+</script></body></html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CS 186 Final: Diagnostic + Study Plan · Fall 2026</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#6b6f76;--line:#e2e2de;--accent:#2f5bd3;--accent-ink:#fff;
+--good:#1f7a46;--good-bg:#e6f4ec;--bad:#b3261e;--bad-bg:#fbeaea;--warn:#8a5a00;--warn-bg:#fdf3df;--soft:#f1f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1c1f;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#7b9cff;--accent-ink:#0d1020;
+--good:#6fd39a;--good-bg:#16291f;--bad:#ff8a80;--bad-bg:#331b1a;--warn:#ffc56b;--warn-bg:#2e2412;--soft:#232428}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;margin:6px 0}
+code{background:var(--soft);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+main{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .lab{font-size:12px;color:var(--muted)}.kpi .val{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.kpi .sub{font-size:12px;color:var(--muted)}
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qn{font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+textarea{width:100%;min-height:62px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+button{font:inherit;font-size:13.5px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ans{display:none;margin-top:10px;background:var(--soft);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.ans p{margin:6px 0}
+.mark button.on.g{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.mark button.on.p{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.mark button.on.m{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.today td{background:var(--soft)}
+tr.exam td{font-weight:600}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{border-radius:8px;padding:9px 12px;font-size:14px;margin:8px 0 0}
+.alert.warn{background:var(--warn-bg);color:var(--warn)}.alert.good{background:var(--good-bg);color:var(--good)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.src{font-size:12.5px;color:var(--muted)}.src li{margin:2px 0}
+nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-right:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}.chk input{margin-top:4px}
+.done{text-decoration:line-through;color:var(--muted)}
+</style></head><body><main>
+<h1>CS 186 final: diagnostic and study plan</h1>
+<div class="muted">Introduction to Database Systems · Fall 2026 · final Thu Dec 17</div>
+<nav class="other">Other courses: <a href="../61cfinal/">CS 61C</a> <a href="../c104final/">DATA C104</a></nav>
+
+<div class="card"><div class="kpis">
+<div class="kpi"><div class="lab">Final starts in</div><div class="val" id="countdown">–</div><div class="sub">Thu 12/17, 7:00 – 10:00 PM</div></div>
+<div class="kpi"><div class="lab">Rooms</div><div class="val">Gateway 1210</div><div class="sub">VLSB 2060 / VLSB 2040 (assignment on Ed)</div></div><div class="kpi"><div class="lab">Weight</div><div class="val">25%</div><div class="sub">raw %, no clobber</div></div><div class="kpi"><div class="lab">Allowed</div><div class="val">TBA</div><div class="sub">MT2 allowed 2 handwritten sheets</div></div>
+</div>
+<div class="alert warn">Final scope and cheat-sheet rules aren't posted yet. Assume everything: lectures 1–24, SQL through NoSQL/Spark. <b>Vitamin 13 is due Mon 12/7 at 11:59 PM</b> and isn't submitted. Extra credit: the end-of-semester survey and the course-evaluation screenshot are worth 0.5 final-exam points each, both due Sun 12/13. RRR review sessions: see the <a href="https://cs186berkeley.net/calendar">course calendar</a>.</div>
+</div>
+
+<div class="card">
+<h2>1 · Diagnostic quiz</h2>
+<div class="small muted">Answer from memory first: no notes, no lookups. Write "idk" freely; it tells you where to spend time. Then reveal each answer and grade yourself honestly. Everything saves in this browser.</div>
+<div class="q" data-id="1" data-topic="SQL" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q1.</span><span class="tag">SQL</span></div>
+<div>Tables: <code>Students(sid, name)</code>, <code>Enrolled(sid, cid)</code>. Write SQL that returns the names of students enrolled in more than 3 courses.</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><pre><code>SELECT s.name
+FROM Students s JOIN Enrolled e ON s.sid = e.sid
+GROUP BY s.sid, s.name
+HAVING COUNT(*) &gt; 3;</code></pre><p>Group by <code>sid</code> (not just name: two students can share a name). Use <code>HAVING</code> rather than <code>WHERE</code>, because the condition is on an aggregate, and <code>WHERE</code> runs before grouping.</p></div></div><div class="q" data-id="2" data-topic="Files + cost model" data-day="Mon 12/7">
+<div class="qhead"><span class="qn">Q2.</span><span class="tag">Files + cost model</span></div>
+<div>About how many I/Os does an equality search take in a <b>sorted file</b> of B pages? In a <b>heap file</b>?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>Sorted file: about <b>log₂(B)</b> I/Os (binary search over pages), plus any extra pages that also hold matches.</p><p>Heap file: <b>B</b> I/Os in the worst case (a full scan). If the key is unique, it's <b>B/2</b> on average, because you can stop at the first match. These are the 186 cost-model numbers you'll compare against B+ tree lookups.</p></div></div><div class="q" data-id="3" data-topic="B+ trees" data-day="Tue 12/8">
+<div class="qhead"><span class="qn">Q3.</span><span class="tag">B+ trees</span></div>
+<div>In a B+ tree, when a <b>leaf</b> splits, is the middle key copied up or pushed up? What about when an <b>inner node</b> splits?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>Leaf split: <b>copy up</b>. The key stays in the new right leaf, because every key must appear in a leaf, and a copy goes into the parent as a separator.</p><p>Inner-node split: <b>push up</b>. The middle key moves to the parent and is removed from both halves. With order d, a node holds d to 2d entries, so an overflow at 2d+1 splits into d and d+1.</p></div></div><div class="q" data-id="4" data-topic="External sorting" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q4.</span><span class="tag">External sorting</span></div>
+<div>External sort of N = 100 pages with B = 5 buffers. How many passes, and how many total I/Os?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>4 passes, 800 I/Os.</b></p><p>Pass 0 uses all B buffers to make ⌈100/5⌉ = 20 sorted runs of 5 pages. Each merge pass merges B−1 = 4 runs at a time: 20 → 5 → 2 → 1, which is 3 merge passes. Total = 1 + ⌈log₄ 20⌉ = 4. Every pass reads and writes every page: 2 × 100 × 4 = 800.</p></div></div><div class="q" data-id="5" data-topic="Joins" data-day="Wed 12/9">
+<div class="qhead"><span class="qn">Q5.</span><span class="tag">Joins</span></div>
+<div>Block nested loop join with [R] = 100 pages, [S] = 50 pages, B = 12. What's the cost with R as the outer table? Which table should be the outer?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>BNLJ cost = [outer] + ⌈[outer] / (B−2)⌉ × [inner]. B−2 buffers hold outer chunks: one buffer is for the inner page and one for output.</p><p>R outer: 100 + ⌈100/10⌉ × 50 = 100 + 500 = <b>600</b>. S outer: 50 + ⌈50/10⌉ × 100 = 50 + 500 = <b>550</b>. So make the <b>smaller table (S) the outer</b>. (Ignore the cost of writing the output unless the question asks for it.)</p></div></div><div class="q" data-id="6" data-topic="Query optimization" data-day="Thu 12/10">
+<div class="qhead"><span class="qn">Q6.</span><span class="tag">Query optimization</span></div>
+<div>Why does the System R (Selinger) optimizer consider only <b>left-deep</b> join plans?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>Two reasons. (1) <b>Pipelining</b>: in a left-deep tree the inner (right) input of every join is a base table, so intermediate results stream from one join into the next without being materialized, and the inner side can use an index (INLJ). (2) It <b>shrinks the search space</b> from all tree shapes to orderings, which dynamic programming can enumerate pass by pass. It also keeps the best plan per <i>interesting order</i>, a sorted output that helps a later join, ORDER BY or GROUP BY.</p></div></div><div class="q" data-id="7" data-topic="Serializability" data-day="Fri 12/11">
+<div class="qhead"><span class="qn">Q7.</span><span class="tag">Serializability</span></div>
+<div>Schedule: T1 R(A), T2 W(A), T1 W(A). Is it conflict serializable? Why or why not?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>No.</b> Draw the dependency graph. T1's R(A) comes before T2's W(A), a read-write conflict, giving the edge <b>T1 → T2</b>. T2's W(A) comes before T1's W(A), a write-write conflict, giving the edge <b>T2 → T1</b>. The graph has a cycle, so the schedule isn't equivalent to any serial order. (It's the "lost update" pattern.)</p></div></div><div class="q" data-id="8" data-topic="Locking" data-day="Fri 12/11">
+<div class="qhead"><span class="qn">Q8.</span><span class="tag">Locking</span></div>
+<div>What does <b>strict</b> 2PL prevent that regular 2PL doesn't?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p><b>Cascading aborts.</b> Regular 2PL (a growing phase, then a shrinking phase) already guarantees conflict serializability. But a transaction can release an X lock before it commits, so another transaction might read that uncommitted value, and if the first one aborts, the reader must abort too. Strict 2PL holds all locks until commit or abort, so nobody reads uncommitted data.</p></div></div><div class="q" data-id="9" data-topic="Recovery (ARIES)" data-day="Wed 12/16">
+<div class="qhead"><span class="qn">Q9.</span><span class="tag">Recovery (ARIES)</span></div>
+<div>Name ARIES's three recovery phases. What does write-ahead logging require? Why does STEAL / NO-FORCE need both undo and redo?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>The phases are <b>Analysis</b> (rebuild the transaction table and dirty page table from the last checkpoint), <b>Redo</b> (repeat history from the smallest recLSN), and <b>Undo</b> (roll back the losers, writing CLRs).</p><p><b>WAL</b>: a page's log record must be on disk before the page itself is written (pageLSN ≤ flushedLSN), and all of a transaction's log records must be flushed before it commits.</p><p><b>STEAL</b> means an uncommitted transaction's dirty pages may reach disk, so you need <b>undo</b>. <b>NO-FORCE</b> means a committed transaction's pages may not be on disk yet, so you need <b>redo</b>.</p></div></div><div class="q" data-id="10" data-topic="Distributed + NoSQL" data-day="Wed 12/16">
+<div class="qhead"><span class="qn">Q10.</span><span class="tag">Distributed + NoSQL</span></div>
+<div>(a) What happens in each of 2PC's two phases? (b) In one line, what problem does Paxos solve? (c) What does MapReduce do, and why is Spark usually faster?</div>
+<textarea placeholder="Your answer from memory (or idk)"></textarea>
+<div class="row"><button class="reveal">Show answer</button>
+<span class="mark"><button data-v="g" class="g">Got it</button> <button data-v="p" class="p">Partial</button> <button data-v="m" class="m">Missed / idk</button></span></div>
+<div class="ans"><p>(a) <b>Prepare</b>: the coordinator sends PREPARE, and each participant flushes a prepare (or abort) record and votes yes or no. <b>Commit/abort</b>: the coordinator commits only if every vote is yes. It flushes the decision, sends it out, participants flush it and ACK, and the coordinator writes END. Know which records are flushed and what happens if a node crashes at each point.</p><p>(b) <b>Consensus</b>: getting a set of nodes to agree on one value even if some fail or messages are delayed, as long as a majority (quorum) is up.</p><p>(c) MapReduce: <b>map</b> emits key-value pairs, the <b>shuffle</b> groups them by key, and <b>reduce</b> aggregates each group. Intermediate results are written to disk between stages. Spark keeps data <b>in memory</b> as RDDs, recovers lost partitions from their lineage, and plans a lazy DAG of operations, so iterative and multi-stage jobs avoid repeated disk round-trips.</p></div></div>
+</div>
+
+<div class="card">
+<h2>2 · Results</h2>
+<div class="kpis">
+<div class="kpi"><div class="lab">Score</div><div class="val" id="score">–</div><div class="sub" id="graded"></div></div>
+<div class="kpi"><div class="lab">Diagnostic %</div><div class="val" id="est">–</div><div class="sub">your self-estimate: 1/10</div></div>
+</div>
+<table style="margin-top:10px"><thead><tr><th>Topic</th><th>Status</th><th>Where it is in the plan</th></tr></thead><tbody id="topics"></tbody></table>
+<div class="row"><button class="primary" id="copy">Copy results for Claude</button>
+<label class="small muted"><input type="checkbox" id="confirmreset"> really reset</label><button id="reset">Reset</button>
+<span class="small muted" id="copied"></span></div>
+<div class="small muted" style="margin-top:6px">Paste the copied results back into the Claude chat. It will rebalance the hours and topic order below.</div>
+</div>
+
+<div class="card">
+<h2>3 · Study plan (draft, to be rebalanced after the diagnostic)</h2>
+<div class="small muted">186 is your weakest course but its final is last. The plan builds a 1–2 hour daily base while 61C is the main focus, then gives 186 full days on 12/16–17.</div>
+<table style="margin-top:8px"><thead><tr><th>Day</th><th>CS 186 blocks</th></tr></thead><tbody><tr data-date="2026-12-06"><td style="white-space:nowrap">Sun 12/6</td><td>Diagnostic only</td></tr><tr data-date="2026-12-07"><td style="white-space:nowrap">Mon 12/7</td><td>SQL (joins, GROUP BY/HAVING, subqueries) · disks, files, pages, records · <b>Vitamin 13 by 11:59 PM</b></td></tr><tr data-date="2026-12-08"><td style="white-space:nowrap">Tue 12/8</td><td>B+ trees (insert, split rules, bulk load) · index alternatives and cost model (heap vs sorted vs clustered) · buffer management (LRU, MRU, clock)</td></tr><tr data-date="2026-12-09"><td style="white-space:nowrap">Wed 12/9</td><td>External sorting and hashing (passes, I/O) · joins: SNLJ, PNLJ, BNLJ, INLJ, SMJ, GHJ costs</td></tr><tr data-date="2026-12-10"><td style="white-space:nowrap">Thu 12/10</td><td>Relational algebra and iterators · query optimization: selectivity estimates, System R / Selinger DP, interesting orders</td></tr><tr data-date="2026-12-11"><td style="white-space:nowrap">Fri 12/11</td><td>Transactions and concurrency: ACID, conflict serializability and dependency graphs, 2PL vs strict 2PL, deadlock (waits-for, wound-wait/wait-die), lock granularity</td></tr><tr data-date="2026-12-12"><td style="white-space:nowrap">Sat 12/12</td><td>(61C day) 30-minute flashcard pass over Mon–Fri formulas</td></tr><tr data-date="2026-12-13"><td style="white-space:nowrap">Sun 12/13</td><td>(61C day) Submit survey + course-eval extra credit</td></tr><tr data-date="2026-12-14"><td style="white-space:nowrap">Mon 12/14</td><td>(61C final, C104 prep)</td></tr><tr data-date="2026-12-15"><td style="white-space:nowrap">Tue 12/15</td><td>(C104 final)</td></tr><tr data-date="2026-12-16"><td style="white-space:nowrap">Wed 12/16</td><td>Recovery (WAL, STEAL/NO-FORCE, ARIES analysis/redo/undo) · parallel query processing · 2PC · Paxos · NoSQL, MapReduce, Spark → timed past final in the evening</td></tr><tr data-date="2026-12-17" class="exam"><td style="white-space:nowrap">Thu 12/17</td><td>Redo the past final's misses · write the cheat sheet(s) · <b>FINAL 7:00 PM</b></td></tr><tr data-date="2026-12-18"><td style="white-space:nowrap">Fri 12/18</td><td>(EE 66 Exam 3, 3–6 PM)</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>4 · Topic checklist</h2>
+<div class="small muted">Tick a topic once you can do an exam problem on it without notes.</div>
+<div class="chk"><input type="checkbox" id="c0" data-id="c0"><label for="c0">SQL: joins, aggregation, GROUP BY/HAVING, subqueries, views</label></div><div class="chk"><input type="checkbox" id="c1" data-id="c1"><label for="c1">Disks, pages, record formats, heap vs sorted files</label></div><div class="chk"><input type="checkbox" id="c2" data-id="c2"><label for="c2">Cost model: I/O counts for scan, equality, range, insert, delete</label></div><div class="chk"><input type="checkbox" id="c3" data-id="c3"><label for="c3">B+ trees: search, insert, copy-up vs push-up, bulk loading</label></div><div class="chk"><input type="checkbox" id="c4" data-id="c4"><label for="c4">Index alternatives (1/2/3), clustered vs unclustered</label></div><div class="chk"><input type="checkbox" id="c5" data-id="c5"><label for="c5">Spatial and vector indices (k-d trees, R-trees, ANN)</label></div><div class="chk"><input type="checkbox" id="c6" data-id="c6"><label for="c6">Buffer management: LRU, MRU, clock, sequential flooding</label></div><div class="chk"><input type="checkbox" id="c7" data-id="c7"><label for="c7">External sorting and hashing: passes and I/O</label></div><div class="chk"><input type="checkbox" id="c8" data-id="c8"><label for="c8">Joins: SNLJ/PNLJ/BNLJ/INLJ/SMJ/GHJ cost formulas</label></div><div class="chk"><input type="checkbox" id="c9" data-id="c9"><label for="c9">Relational algebra and the iterator model</label></div><div class="chk"><input type="checkbox" id="c10" data-id="c10"><label for="c10">Query optimization: selectivity, Selinger DP, left-deep plans</label></div><div class="chk"><input type="checkbox" id="c11" data-id="c11"><label for="c11">Transactions: conflict serializability, dependency graphs</label></div><div class="chk"><input type="checkbox" id="c12" data-id="c12"><label for="c12">Locking: 2PL, strict 2PL, multigranularity, deadlocks</label></div><div class="chk"><input type="checkbox" id="c13" data-id="c13"><label for="c13">Recovery: WAL, ARIES (analysis, redo, undo), CLRs, checkpoints</label></div><div class="chk"><input type="checkbox" id="c14" data-id="c14"><label for="c14">Parallel query processing: partitioning, parallel joins</label></div><div class="chk"><input type="checkbox" id="c15" data-id="c15"><label for="c15">Distributed transactions: 2PC (with failures)</label></div><div class="chk"><input type="checkbox" id="c16" data-id="c16"><label for="c16">Consensus: Paxos</label></div><div class="chk"><input type="checkbox" id="c17" data-id="c17"><label for="c17">NoSQL: document model, MongoDB, MapReduce, Spark</label></div>
+</div>
+
+<div class="card"><h2>Sources</h2><ul class="src"><li>Schedule and syllabus: <a href="https://cs186berkeley.net/">cs186berkeley.net</a></li><li>Final date and the alternate-exam form: Ed Week 13–15 announcements</li><li>Room list: the registrar final-exam schedule you pasted</li><li>Weights and midterm curve: <a href="../186calc/">186calc</a>; Vitamin 13 and extra-credit status from Gradescope (12/6)</li></ul>
+<div class="src">Built 2026-12-06. Answers are written by Claude from the course material; if one disagrees with lecture or the staff solutions, trust the course.</div></div>
+</main>
+<script>const COURSE = {"slug": "186final", "name": "CS 186", "examISO": "2026-12-17T19:00:00-08:00"};
+
+const KEY = 'diag-' + COURSE.slug;
+const st = JSON.parse(localStorage.getItem(KEY) || '{"a":{},"m":{},"c":{}}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const $ = s => document.querySelector(s);
+
+// countdown
+function countdown(){
+  const ms = new Date(COURSE.examISO) - new Date();
+  const el = $('#countdown');
+  if (ms <= 0) { el.textContent = 'done'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+  el.textContent = d + 'd ' + h + 'h';
+}
+countdown(); setInterval(countdown, 60000);
+
+// questions
+document.querySelectorAll('.q').forEach(q => {
+  const id = q.dataset.id, ta = q.querySelector('textarea'), ans = q.querySelector('.ans');
+  ta.value = st.a[id] || '';
+  ta.addEventListener('input', () => { st.a[id] = ta.value; save(); });
+  q.querySelector('.reveal').addEventListener('click', e => {
+    ans.classList.toggle('show');
+    e.target.textContent = ans.classList.contains('show') ? 'Hide answer' : 'Show answer';
+  });
+  q.querySelectorAll('.mark button').forEach(b => {
+    b.addEventListener('click', () => { st.m[id] = (st.m[id] === b.dataset.v) ? undefined : b.dataset.v; save(); paint(); });
+  });
+});
+
+function paint(){
+  let pts = 0, n = 0, total = document.querySelectorAll('.q').length;
+  const topics = {};
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    q.querySelectorAll('.mark button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    const t = q.dataset.topic;
+    topics[t] = topics[t] || {pts:0,n:0,day:q.dataset.day};
+    if (v) { const p = v==='g'?1:v==='p'?0.5:0; pts += p; n++; topics[t].pts += p; topics[t].n++; }
+  });
+  $('#score').textContent = n ? (pts + ' / ' + n) : '–';
+  $('#graded').textContent = n + ' of ' + total + ' self-graded';
+  const pct = n ? pts/n : null;
+  $('#est').textContent = pct===null ? '–' : (Math.round(pct*100) + '%');
+  const tb = $('#topics'); tb.innerHTML = '';
+  Object.entries(topics).forEach(([t,o]) => {
+    const tr = document.createElement('tr');
+    let status = '<span class="muted small">not graded</span>';
+    if (o.n) { const r = o.pts/o.n; status = r>=0.99?'<span class="pill good">solid</span>':r>=0.5?'<span class="pill warn">shaky</span>':'<span class="pill bad">gap</span>'; }
+    tr.innerHTML = '<td>'+t+'</td><td>'+status+'</td><td class="small muted">'+o.day+'</td>';
+    tb.appendChild(tr);
+  });
+}
+paint();
+
+// plan: highlight today, checklist
+const todayISO = new Date().toLocaleDateString('en-CA', {timeZone:'America/Los_Angeles'});
+document.querySelectorAll('tr[data-date]').forEach(tr => { if (tr.dataset.date === todayISO) tr.classList.add('today'); });
+document.querySelectorAll('.chk input').forEach(cb => {
+  const id = cb.dataset.id; cb.checked = !!st.c[id];
+  const lab = cb.nextElementSibling; lab.classList.toggle('done', cb.checked);
+  cb.addEventListener('change', () => { st.c[id] = cb.checked; save(); lab.classList.toggle('done', cb.checked); });
+});
+
+// copy results
+$('#copy').addEventListener('click', () => {
+  const lines = [COURSE.name + ' diagnostic results'];
+  document.querySelectorAll('.q').forEach(q => {
+    const id = q.dataset.id, v = st.m[id];
+    const mark = v==='g'?'GOT IT':v==='p'?'PARTIAL':v==='m'?'MISSED':'not graded';
+    lines.push('Q'+id+' ['+q.dataset.topic+'] '+mark+' | my answer: '+((st.a[id]||'').replace(/\s+/g,' ').trim()||'(blank)'));
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(() => { $('#copied').textContent = 'Copied. Paste it to Claude.'; });
+});
+$('#reset').addEventListener('click', () => {
+  if (!document.getElementById('confirmreset').checked) { $('#copied').textContent = 'Tick the box first.'; return; }
+  localStorage.removeItem(KEY); location.reload();
+});
+</script></body></html>
