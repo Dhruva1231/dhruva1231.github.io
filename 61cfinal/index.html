@@ -64,6 +64,109 @@ nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-r
 </div>
 <div class="alert warn">The final is your biggest lever. Your retake scores are Quest 65%, Midterm 1 36% and Midterm 2 13%. Any final % above those replaces them, so every final point counts more than once. Scope: lectures 1–37, labs through 7, discussions through 13, HW through 10, Projects 1–3. Cheat sheet: Ed (12/3) allows one double-sided <b>handwritten</b> sheet (no iPad printouts), which overrides the course site's older "no cheatsheets" line. Also due: Project 4 (12/14), Project 1 makeup (12/18).</div>
 </div>
+<div class="card" id="debrief">
+<h2>Your diagnostic, graded (Sun 12/6)</h2>
+<div class="alert good">About 6 out of 10, and you graded yourself too harshly. Everything before Midterm 1 is solid. Everything after Midterm 2 is blank, so that's where this week goes.</div>
+<table style="margin-top:10px"><thead><tr><th>Q</th><th>You marked</th><th>Actually</th><th>Why</th></tr></thead><tbody>
+<tr><td>1 · two's complement</td><td>Got it</td><td><span class="pill good">right</span></td><td></td></tr>
+<tr><td>2 · C pointers, memory regions</td><td>Partial</td><td><span class="pill good">right</span></td><td>{1,7,3} and static data are both exactly right</td></tr>
+<tr><td>3 · floating point</td><td>Got it</td><td><span class="pill good">right</span></td><td></td></tr>
+<tr><td>4 · RISC-V <code>arr[i]</code></td><td>Partial</td><td><span class="pill good">right</span></td><td>Identical to the answer key</td></tr>
+<tr><td>5 · prologue</td><td>Partial</td><td><span class="pill warn">half</span></td><td>You described what it does but not why → <a href="#why-ra">lesson A</a></td></tr>
+<tr><td>6 · CALL</td><td>Partial</td><td><span class="pill good">right</span></td><td>The linker is the answer</td></tr>
+<tr><td>7 · timing</td><td>Partial</td><td><span class="pill warn">¾</span></td><td>150 ps is right; the hold-time part was vague → <a href="#hold">lesson B</a></td></tr>
+<tr><td>8 · pipelining</td><td>Missed</td><td><span class="pill bad">gap</span></td><td><a href="#pipe">lesson C</a> · full study on Tue 12/8</td></tr>
+<tr><td>9 · caches</td><td>Missed</td><td><span class="pill bad">gap</span></td><td><a href="#cache">lesson D</a> · full study on Wed–Thu</td></tr>
+<tr><td>10 · parallelism + VM</td><td>Missed</td><td><span class="pill bad">gap</span></td><td><a href="#par">lesson E</a> · full study on Thu–Fri</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2 id="why-ra">Lesson A · Why a function saves <code>ra</code></h2>
+<p><code>ra</code> holds a single address: <b>where to go back to</b> when the current function finishes. <code>jal</code> writes that register every time it's called.</p>
+<p>Say <code>main</code> calls <code>foo</code>, and <code>foo</code> calls <code>bar</code>:</p>
+<ol>
+<li><code>main</code> runs <code>jal foo</code>, which sets <code>ra</code> to the address in main right after the call.</li>
+<li>Inside <code>foo</code>, <code>jal bar</code> <b>overwrites</b> <code>ra</code> with the address in foo right after that call.</li>
+<li><code>bar</code> returns to <code>foo</code>, which is fine.</li>
+<li><code>foo</code> runs <code>ret</code> (that's <code>jr ra</code>), but <code>ra</code> still points inside foo. It never gets back to main, so it loops or crashes.</li>
+</ol>
+<p>The fix is to save <code>ra</code> before calling anything and restore it before returning:</p>
+<pre><code>foo:  addi sp, sp, -8     # make room on the stack (the stack grows DOWN, so subtract)
+      sw   ra, 4(sp)      # stash main's return address in that room
+      ...
+      jal  bar            # this clobbers ra, but we have a copy
+      ...
+      lw   ra, 4(sp)      # get main's return address back
+      addi sp, sp, 8      # give the room back
+      ret</code></pre>
+<p><b>The general rule:</b></p>
+<ul>
+<li><b>Callee-saved</b> (<code>s0–s11</code>, <code>sp</code>): if your function changes them, you save and restore them, so the caller never sees a change.</li>
+<li><b>Caller-saved</b> (<code>t0–t6</code>, <code>a0–a7</code>, <code>ra</code>): any function you call may overwrite them, so if you need their values after a call, you save them first.</li>
+</ul>
+<p>A <b>leaf</b> function, one that calls nothing, doesn't need to save <code>ra</code>. That's why some functions on exams have no prologue at all.</p>
+</div>
+
+<div class="card">
+<h2 id="hold">Lesson B · Setup time vs. hold time</h2>
+<p>Picture a register on each side of a block of logic:</p>
+<pre><code>[Reg A] --clk-to-q--> [combinational logic] --> [Reg B]</code></pre>
+<p><b>Setup time asks whether the signal is too slow.</b> Reg B's input has to be stable a little <i>before</i> the next clock edge. The <b>slowest</b> (critical) path decides this, and gives the minimum clock period:</p>
+<pre><code>period ≥ clk-to-q + longest path + setup  =  30 + 100 + 20  =  150 ps</code></pre>
+<p><b>Hold time asks whether the signal is too fast.</b> Reg B's input also has to stay stable a little <i>after</i> the clock edge. But on that same edge, Reg A starts sending its new value. If the <b>shortest</b> path is so quick that the new value reaches Reg B before the hold window ends, Reg B captures garbage.</p>
+<pre><code>clk-to-q + shortest path ≥ hold time</code></pre>
+<div class="alert warn"><b>Exam trap:</b> slowing the clock <b>can't</b> fix a hold violation, because both events happen on the same edge. The fix is to add delay to the short path.</div>
+</div>
+
+<div class="card">
+<h2 id="pipe">Lesson C · Pipelining, from zero</h2>
+<p><b>The idea.</b> An instruction goes through 5 steps: <b>IF</b> (fetch it from memory), <b>ID</b> (decode it and read registers), <b>EX</b> (ALU math), <b>MEM</b> (load or store), <b>WB</b> (write the result to a register). Without pipelining, one instruction does all 5 before the next starts. With pipelining it works like a laundry line: while instruction 1 is in ID, instruction 2 is already in IF. Each stage holds a different instruction, so you finish about one instruction per cycle. The clock period is set by the <b>slowest single stage</b>, not the whole path.</p>
+<pre><code>cycle:        1    2    3    4    5    6
+add x1..      IF   ID   EX   MEM  WB
+sub x2..           IF   ID   EX   MEM  WB
+or  x3..                IF   ID   EX   MEM ...</code></pre>
+<p><b>Hazards</b> are the cases where overlapping breaks something.</p>
+<ul>
+<li><b>Structural:</b> two instructions need the same hardware in the same cycle. RISC-V avoids this with separate instruction and data memories and a register file that writes in the first half of a cycle and reads in the second.</li>
+<li><b>Data:</b> an instruction needs a result that hasn't been written back yet. In <code>add t0,...</code> followed by <code>sub t1, t0, ...</code>, sub reads t0 in ID, but add doesn't write it until WB, 3 cycles later.<br>
+<b>Fix: forwarding.</b> add's result exists at the end of its EX stage, so a wire sends it straight to sub's EX input. That means <b>0 stalls</b> for ALU→ALU.</li>
+<li><b>Load-use</b> (Q8): <code>lw t0, 0(a0)</code> then <code>add t1, t0, t0</code>. The loaded value only exists at the end of lw's <b>MEM</b> stage, but add needs it at the start of its EX stage, which is the same cycle. You can't send a value backward in time, so the pipeline inserts <b>1 bubble</b> (stall) and then forwards from MEM/WB. Answer: <b>load-use data hazard, 1 stall</b>.</li>
+<li><b>Control:</b> after a branch, the CPU doesn't know which instruction comes next until the branch resolves (in EX). It guesses "not taken" and keeps fetching. If it guessed wrong, it <b>flushes</b> the 2 wrongly fetched instructions, a 2-cycle penalty.</li>
+</ul>
+<p><b>How exam questions look:</b> "how many stalls with/without forwarding", "which forwarding path is used", "reorder the code to remove the stall" (move an independent instruction between the lw and its use).</p>
+</div>
+
+<div class="card">
+<h2 id="cache">Lesson D · Caches, from zero</h2>
+<p><b>Why caches exist.</b> Main memory takes about 100 cycles to reach; a cache is a small, fast copy (about 1–4 cycles) of recently used data. Programs reuse the same data soon (<b>temporal locality</b>) and touch nearby addresses (<b>spatial locality</b>), so the cache moves data in <b>blocks</b> (for example 16 bytes), not single bytes.</p>
+<p><b>Splitting an address: Tag | Index | Offset.</b></p>
+<ul>
+<li><b>Offset</b> = which byte inside the block. Bits = log₂(block size). 16 B block → <b>4</b> bits.</li>
+<li><b>Index</b> = which cache slot (line) the block must go in. Bits = log₂(number of lines). 4 KiB ÷ 16 B = 256 lines → <b>8</b> bits.</li>
+<li><b>Tag</b> = everything left over: 32 − 8 − 4 = <b>20</b> bits. It's stored with the line, so you can check <i>which</i> of the many addresses that map to that slot is actually there.</li>
+</ul>
+<p><b>A lookup, step by step:</b> use the index to go to the line → if it's valid <i>and</i> its stored tag equals the address's tag, that's a <b>hit</b>: use the offset to pick the byte. Otherwise it's a <b>miss</b>: fetch the block from memory, replace the line, and update the tag.</p>
+<p><b>Associativity.</b> In a direct-mapped cache, each block has exactly one possible line, so two hot addresses with the same index keep evicting each other (<b>conflict misses</b>). An <b>N-way set-associative</b> cache groups lines into sets of N, and a block can go in any line of its set. Then index bits = log₂(number of <i>sets</i>) = log₂(lines ÷ N), and LRU picks which line to evict. A <b>fully associative</b> cache has 0 index bits.</p>
+<p><b>The three miss types (the 3 Cs):</b> <b>compulsory</b> (the first-ever touch), <b>capacity</b> (the data doesn't fit even with perfect placement), and <b>conflict</b> (it would fit, but too many blocks map to the same set).</p>
+<p><b>AMAT</b> = hit time + miss rate × miss penalty. Example: 1 + 0.05 × 100 = 6 cycles. Multilevel: the L1 miss penalty = L2 hit time + L2 miss rate × L2 miss penalty.</p>
+<p><b>Writes:</b> <b>write-through</b> updates memory on every write; <b>write-back</b> updates only the cache, sets a <b>dirty</b> bit, and writes to memory when the line is evicted.</p>
+</div>
+
+<div class="card">
+<h2 id="par">Lesson E · Parallelism and virtual memory, from zero</h2>
+<p><b>Amdahl's law.</b> If a fraction F of the work can be sped up by S×, then overall speedup = 1 / ((1 − F) + F/S). Q10a: F = 0.8 and S = 8, so 1 / (0.2 + 0.1) = <b>3.33×</b>. The serial part dominates: even with infinite cores the speedup is capped at 1 / 0.2 = 5×.</p>
+<p><b>SIMD</b> (single instruction, multiple data): one instruction processes a vector, such as 4 ints at once (<code>_mm_add_epi32</code>). Exam pattern: a vectorized main loop plus a <b>tail loop</b> for the leftover elements when n isn't a multiple of 4.</p>
+<p><b>OpenMP / threads</b>: <code>#pragma omp parallel for</code> splits loop iterations across threads. The danger is a <b>data race</b>, where two threads update the same variable, like <code>sum += a[i]</code>, and lose updates. Fixes: <code>#pragma omp critical</code> (correct but serial, so slow), or better, <code>reduction(+:sum)</code>, where each thread keeps a private sum and they're combined at the end. <b>False sharing</b>: threads write different variables that happen to sit in the same cache block, so the block bounces between cores and slows everything down.</p>
+<p><b>Virtual memory.</b> Every program thinks it owns the whole address space. Its <b>virtual</b> addresses get translated to <b>physical</b> addresses one <b>page</b> (for example 4 KiB) at a time.</p>
+<ul>
+<li>Split the virtual address into <b>VPN | page offset</b>. Offset bits = log₂(page size) = 12, so a 32-bit VA has a <b>20-bit VPN</b> (Q10b). The offset passes through unchanged.</li>
+<li>The <b>page table</b> (in memory, one per process) maps VPN → PPN, plus valid, dirty and permission bits. If the page isn't valid, that's a <b>page fault</b>: the OS loads the page from disk, which is very slow.</li>
+<li>Looking up the page table on every access would double memory traffic, so the <b>TLB</b> is a small cache of recent VPN → PPN translations. TLB hit → instant translation. TLB miss → walk the page table, then fill the TLB.</li>
+<li>Multi-level page tables save space by only allocating the parts of the table a process actually uses.</li>
+</ul>
+</div>
+
 
 <div class="card">
 <h2>1 · Diagnostic quiz</h2>
