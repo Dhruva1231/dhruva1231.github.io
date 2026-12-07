@@ -64,6 +64,104 @@ nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-r
 </div>
 <div class="alert good">Closed-note and comprehensive, with more weight on material after Midterm 2: L27 Environment through the end of the term. The course review guide only covers weeks 1–7, so the later weeks come from your section pages: <a href="../104section/">Week 11</a>, <a href="../week12section/">Week 12</a>, <a href="../data104week15/">Week 13</a>. The essay rewards defining a term, applying HCE tools by name, and telling one case exactly.</div>
 </div>
+<div class="card" id="debrief">
+<h2>Your diagnostic, graded (Sun 12/6)</h2>
+<div class="alert warn">About 2 out of 6. The early-course foundations (Winner, privacy) are mostly there. The weak spots are <b>Week 6 (choice architecture)</b> and <b>everything after Midterm 2</b>, which the final emphasizes. The essay skill is untested, so practice one. Your 7/10 self-estimate looks closer to 5 for the final's actual focus.</div>
+<table style="margin-top:10px"><thead><tr><th>Q</th><th>You marked</th><th>Actually</th><th>What was missing</th></tr></thead><tbody>
+<tr><td>1 · Winner</td><td>Got it</td><td><span class="pill good">mostly right</span></td><td>Your "situational vs. inherent" idea is right. Learn Winner's wording and the 2nd example → <a href="#l-winner">A</a></td></tr>
+<tr><td>2 · Contextual integrity</td><td>Partial</td><td><span class="pill warn">half</span></td><td>The 5 parameters were close (missing "subject"). No one-line definition, and the CTL facts were vague → <a href="#l-ci">B</a></td></tr>
+<tr><td>3 · Choice architecture</td><td>Missed</td><td><span class="pill bad">gap</span></td><td>→ <a href="#l-nudge">C</a></td></tr>
+<tr><td>4 · Moral philosophy</td><td>Partial</td><td><span class="pill warn">⅓</span></td><td>Deontology was described as "help as long as…", but it's about <i>duties and rules</i>. Consequentialism was missing, and the critique was too vague → <a href="#l-moral">D</a></td></tr>
+<tr><td>5 · AI ethics, data from below</td><td>Missed</td><td><span class="pill warn">a start</span></td><td>Your instinct about "data from below" was right (and AQI was a smart link), but there was no case or author → <a href="#l-below">E</a></td></tr>
+<tr><td>6 · Essay</td><td>Skipped</td><td><span class="pill bad">untested</span></td><td>The essay is the biggest single part of the final → <a href="#l-essay">F</a></td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2 id="l-winner">Lesson A · Winner, "Do Artifacts Have Politics?" (L1)</h2>
+<p><b>Politics</b>, for Winner, means "arrangements of power and authority in human associations". So your "imbalance of power" is the right instinct.</p>
+<p><b>Way 1: technical arrangements as forms of order</b> (your "situational" one). A <i>specific design choice</i> settles an issue in a community. The technology could have been built otherwise; this version distributes power.</p>
+<ul><li><b>Robert Moses's overpasses</b> on Long Island parkways were built too low for buses, so poorer and often Black New Yorkers who relied on transit couldn't easily reach Jones Beach. (Historians dispute how intentional this was, which you can mention as nuance.)</li>
+<li><b>McCormick reaper works</b> (1880s): pneumatic molding machines were brought in less for efficiency than to replace skilled workers and break their union.</li></ul>
+<p><b>Way 2: inherently political technologies.</b> Some technologies <i>require</i> (strong version) or are <i>strongly compatible with</i> (weak version) particular power structures.</p>
+<ul><li><b>Atomic bomb / nuclear power:</b> they demand centralized, hierarchical, secretive control (plutonium has to be guarded).</li>
+<li><b>Solar energy:</b> often said to fit decentralized, democratic arrangements better.</li></ul>
+<p><b>Why it matters for essays:</b> Winner argues against <b>technological determinism</b> (technology drives society on its own) and against pure <b>social determinism</b> (only the people behind a technology matter). The artifacts themselves carry politics.</p>
+</div>
+
+<div class="card">
+<h2 id="l-ci">Lesson B · Contextual integrity + Crisis Text Line (L12)</h2>
+<p><b>One-line definition (memorize this):</b> privacy is the <i>appropriate flow</i> of information, where "appropriate" means the flow matches the <b>norms of the context</b> in which the information was shared (Nissenbaum).</p>
+<p><b>The 5 parameters of a flow:</b> <b>sender</b>, <b>recipient</b>, <b>subject</b> (who the information is about), <b>information type</b>, and <b>transmission principle</b> (the terms of the flow: in confidence, with consent, sold, required by law). Change any one of them and the same information can go from fine to violating.</p>
+<p><b>Why it goes beyond FIPs/PII</b> (your instinct was right that CI catches more): FIPs ask "was there notice and consent, and is it identifiable?" CI asks "does this flow fit the context?" So a flow can pass FIPs (consent in the terms of service, de-identified data) and still violate CI.</p>
+<p><b>Crisis Text Line (2022), told exactly:</b> CTL is a nonprofit text line for people in crisis (suicidal thoughts, self-harm). It shared "anonymized" data from millions of crisis conversations with <b>Loris.ai</b>, a <b>for-profit spin-off</b> that used it to build <b>customer-service</b> software. The terms of service technically allowed it.</p>
+<p><b>The CI analysis:</b> sender = a person in crisis, recipient = a counselor, then a company. Type = intimate mental-health disclosures. Original transmission principle = in confidence, for the texter's care, changed to commercial product training. The <b>recipient</b> and the <b>transmission principle</b> both changed, and that's the violation. Tools: <b>vulnerability</b> (people in crisis can't meaningfully consent) and <b>power</b>.</p>
+<p><b>Other L12 cases:</b> <b>Havasupai</b> (blood given for diabetes research was reused for schizophrenia, inbreeding and migration studies that contradicted the tribe's origin story) and <b>TSA body scanners</b>.</p>
+</div>
+
+<div class="card">
+<h2 id="l-nudge">Lesson C · Choice architecture and libertarian paternalism (L15)</h2>
+<p><b>Paternalism</b> (your "father" etymology is the right root): deciding what's good for someone and acting on it <i>for</i> them, as a parent would, even without their consent. Example: seatbelt laws.</p>
+<p><b>Choice architecture:</b> every decision is presented <i>somehow</i> (defaults, order, framing, friction), and the presentation shapes what people choose. There's no neutral design. A <b>nudge</b> is a deliberate tweak to that design that changes behavior predictably <i>without</i> banning options or changing incentives much. Example: putting fruit at eye level in a cafeteria. (Thaler &amp; Sunstein.)</p>
+<p><b>Libertarian paternalism</b> combines the two. It's <i>paternalist</i> because the designer steers you toward what <i>they</i> judge better for you, and <i>libertarian</i> because you're technically free to opt out. Example: retirement plans that default to enrollment.</p>
+<p><b>The datafied-world case (Facebook, 2010):</b> Facebook showed 61 million users an "I Voted" button with friends' faces. An estimated ~340,000 extra people voted. One platform's design choice moved an election-scale behavior.</p>
+<p><b>The course's critique</b> (tools: <b>power</b>, <b>agency</b>, <b>co-production</b>): who chooses the "better" option? The designer holds power the user can't see. Data lets nudges be personalized and run at population scale (the <b>view from above</b>). And framing human agency as just "decision-making" grew out of Cold War behaviorism, game theory and rational choice, which is a narrow picture of people.</p>
+</div>
+
+<div class="card">
+<h2 id="l-moral">Lesson D · Moral philosophy and the Moral Machine (L28–29, Srinivasan)</h2>
+<p>The three frameworks each answer "what makes an action right?" differently:</p>
+<table><thead><tr><th>Framework</th><th>Core idea</th><th>Trolley / Moral Machine verdict</th></tr></thead><tbody>
+<tr><td><b>Consequentialism / utilitarianism</b> (Bentham, Mill)</td><td>Judge actions by <b>outcomes</b>: maximize total well-being, impartially. Everyone counts equally (agent-neutral).</td><td>Pull the lever or swerve: 5 lives &gt; 1.</td></tr>
+<tr><td><b>Deontology</b> (Kant)</td><td>Judge actions by <b>duties and rules</b>, whatever the outcome. Some acts are wrong in themselves. Treat people as ends, <b>never merely as means</b>.</td><td>Often <b>don't</b> pull: actively redirecting death onto someone uses them as a means. (Your example was right; your definition wasn't.)</td></tr>
+<tr><td><b>Virtue ethics</b> (Aristotle, Confucius)</td><td>Ask <b>what kind of person</b> to be: act as a virtuous person would (practical wisdom, <i>phronesis</i>).</td><td>Less a rule than a judgment about character and context.</td></tr>
+</tbody></table>
+<p><b>The Moral Machine</b> (MIT): a self-driving car's brakes fail, and you choose who it hits. The groups vary by number, age, sex, fitness, social status, and pets vs. people. It collected millions of choices worldwide.</p>
+<p><b>Critiques to cite</b> (be specific; "lacks nuance" won't score):</p>
+<ol>
+<li><b>Popular ≠ right:</b> it treats ethics as <b>aggregating preferences</b>, voting on who deserves to die, and it encoded rankings by status and fitness.</li>
+<li><b>The "point of view of the universe"</b> (Sidgwick): utilitarianism's perfectly impartial standpoint is the same as the <b>view from above</b> and <b>mechanical objectivity</b> from earlier in the course. It flattens every value into one number (QALYs) and ignores <b>power</b> and who gets a say.</li>
+<li><b>Wrong question:</b> real AV ethics is about who builds and profits, liability, infrastructure and everyday risks, not rare dilemmas.</li>
+</ol>
+<p><b>Srinivasan, "Stop the Robot Apocalypse":</b> a review of Effective Altruism (MacAskill). Its "do the most good" calculus favors what's measurable and ignores <b>political and structural change</b>. That makes utilitarianism appealing in Silicon Valley, with its "maximize expected return" venture-capital logic (L29).</p>
+</div>
+
+<div class="card">
+<h2 id="l-below">Lesson E · AI ethics, codes, and "data from below" (L30–34)</h2>
+<p><b>L30, AI ethics:</b> "value alignment" blends <i>making AI moral</i> with <i>making AI do what we want</i>. It quietly assumes <b>preference utilitarianism</b> (the good = people's revealed preferences = a reward function), which gives a "thin concept of society". The Grok case raises the question of <b>whose values</b> count.</p>
+<p><b>L31, professional codes</b> (the AMA code of 1847; ACM; codes written after Cambridge Analytica): their limits are that principles conflict, thinking isn't doing, the work travels beyond the professional, and "society" is abstract. They also invite <b>ethics-washing</b>, and they put responsibility on <b>individuals</b> rather than institutions. <b>Winner</b>, in "Brandy, Cigars, and Human Values", argues that talking about "values" turns moral questions into private tastes.</p>
+<p><b>Munn, "The Uselessness of AI Ethics":</b> AI ethics principles are</p>
+<ul><li><b>meaningless</b>: vague and contested ("fairness" for whom?)</li>
+<li><b>isolated</b>: cut off from engineering practice and business incentives</li>
+<li><b>toothless</b>: nothing enforces them</li></ul>
+<p>That leaves a <b>principles-to-practice gap</b>. Evidence: in the McNamara et al. study, telling developers to consider the ACM code <b>made no difference</b> to their decisions.</p>
+<p><b>L32, research ethics:</b> Tuskegee led to the Belmont Report and IRBs, built around "consent". <b>Radin</b>: the <b>Pima Indians Diabetes Dataset</b> (Akimel O'odham, Gila River) became a free machine-learning benchmark reused far beyond any consent. Data gets "alienated from persons". The community's <b>refusal</b> to answer Radin is treated as a political position.</p>
+<p><b>L33, working in the open</b> (Alejandra): "open" science and open source aren't neutral. Women make up only about 5–10% of contributors, and openness can serve big companies or expose communities.</p>
+<p><b>L34, data from below</b> (your instinct was right). This is data made <b>by and with the affected community</b> instead of about them from above. You were right to link it to L3's AQI <i>view from above vs. below</i>.</p>
+<ul><li><b>Ottinger, "Data Hopes": New Sarpy, Louisiana.</b> Neighbors of the Orion refinery took "bucket" air samples, sued under the Clean Air Act, and ran a health survey. It found significant coughing, wheezing, headaches and asthma, but the cancer results weren't significant, and a settlement had already "defanged" the lawsuit. Residents heard that they "weren't very sick": <b>"how proof can kill hope"</b>. Ottinger's point is that community data may matter as a source of <b>hope and new routes to justice</b>, not only legal proof. Also: Air Watch Bay Area (Richmond) and Benicia's monitoring program.</li>
+<li><b>Feminist Data Manifest-No:</b> a set of <b>refusals</b> (of harmful data regimes) paired with commitments to alternatives: consent, accountability, and data that serves the communities it's about.</li></ul>
+<p><b>The through-line for an essay:</b> L30–31 treat ethics as something individuals hold (a preference or a duty). L32–34 show ethics as something communities work out together, with attention to power.</p>
+</div>
+
+<div class="card">
+<h2 id="l-essay">Lesson F · How to write the essay (with the proctoring example)</h2>
+<p><b>Template</b> (the same as the warm-up formula, scaled up):</p>
+<ol>
+<li><b>Thesis</b> in the first sentence: answer the question directly.</li>
+<li><b>Tool 1</b>: name it, define it in one line, apply it to a <i>specific mechanism</i> in the case.</li>
+<li><b>Tool 2</b>: the same.</li>
+<li><b>Connect to a course case or reading</b> told exactly (author + fact).</li>
+<li><b>Counterpoint + alternative</b>: the strongest objection, and what a better design or process would be.</li>
+</ol>
+<p><b>Model answer, AI exam proctoring:</b></p>
+<p><i>AI proctoring isn't a neutral integrity tool. It's a sociotechnical system that redistributes power to the university and vendor, and it classifies students in ways that shape their behavior.</i></p>
+<p><b>Power / positionality:</b> the vendor defines "suspicious behavior" in a model students can't see or contest, and the errors land unevenly. Face tracking misreads darker skin, and students with disabilities, small shared apartments or caregiving duties get flagged for "abnormal" movement or noise. Like Moses's overpasses (Winner), the design settles who is burdened.</p>
+<p><b>Classification / performativity:</b> a "risk score" sorts students, and students change how they act (staring at the screen, not muttering) to look "normal". The system produces the normal test-taker it claims to measure (Hacking's "making up people").</p>
+<p><b>Privacy (contextual integrity):</b> room scans and biometrics flow to a third-party company, which breaks the norms of the educational context even with clickwrap consent (like CTL).</p>
+<p><b>Counterpoint:</b> cheating at scale is a real fairness problem. <b>Alternative:</b> assessments that don't need surveillance (open-book or oral exams), human review of every flag, and an opt-out with an in-person option.</p>
+<div class="alert good">Practice: on Mon 12/14 evening, pick 5 prompts and outline each in this shape. On Tue, write one in full in 45 minutes.</div>
+</div>
+
 
 <div class="card">
 <h2>1 · Diagnostic quiz</h2>
@@ -122,8 +220,8 @@ nav.other{font-size:13px;margin-top:6px}nav.other a{color:var(--accent);margin-r
 
 <div class="card">
 <h2>3 · Study plan (draft, to be rebalanced after the diagnostic)</h2>
-<div class="small muted">C104 is your strongest course, so most of its time comes after the 61C final. Short daily reviews before then keep the terms fresh.</div>
-<table style="margin-top:8px"><thead><tr><th>Day</th><th>DATA C104 blocks</th></tr></thead><tbody><tr data-date="2026-12-06"><td style="white-space:nowrap">Sun 12/6</td><td>Diagnostic only</td></tr><tr data-date="2026-12-09"><td style="white-space:nowrap">Wed 12/9</td><td>20 min: HCE tool definitions from memory (power, sociotechnical systems, positionality, narratives, representation, classification, performativity, co-production, vulnerability, agency)</td></tr><tr data-date="2026-12-12"><td style="white-space:nowrap">Sat 12/12</td><td>Post-midterm part 1: L27 Environment (Sun) · L28–29 Moral philosophy (Srinivasan, Moral Machine) · L30 AI ethics, value alignment · L31 professional codes (Winner, Munn)</td></tr><tr data-date="2026-12-13"><td style="white-space:nowrap">Sun 12/13</td><td>Post-midterm part 2: L32 Research ethics (Tuskegee, Belmont, Radin/PIDD) · L33 Working in the open (Alejandra) · L34 Data from below (Ottinger, Manifest-No) · any Week 15 lectures</td></tr><tr data-date="2026-12-14"><td style="white-space:nowrap">Mon 12/14</td><td>After the 61C final: pick 5 likely essay prompts and outline each (thesis, 2 tools, 2 cases, a counterpoint)</td></tr><tr data-date="2026-12-15" class="exam"><td style="white-space:nowrap">Tue 12/15</td><td>Write 1 timed essay (45 min) and 4 timed short answers · skim the weeks 1–9 case list · <b>FINAL 7:00 PM</b></td></tr></tbody></table>
+<div class="small muted">Rebalanced 12/6 after the diagnostic. The foundations are fine; the gaps are choice architecture and the post-MT2 weeks, which the final emphasizes. Short daily blocks before the 61C final, then the full push on 12/14–15.</div>
+<table style="margin-top:8px"><thead><tr><th>Day</th><th>DATA C104 blocks</th></tr></thead><tbody><tr data-date="2026-12-06"><td style="white-space:nowrap">Sun 12/6</td><td>Diagnostic only</td></tr><tr data-date="2026-12-08"><td style="white-space:nowrap">Tue 12/8</td><td>30 min: Lessons C (choice architecture) and D (moral philosophy) on this page, then say each framework aloud from memory</td></tr><tr data-date="2026-12-09"><td style="white-space:nowrap">Wed 12/9</td><td>20 min: HCE tool definitions from memory (power, sociotechnical systems, positionality, narratives, representation, classification, performativity, co-production, vulnerability, agency)</td></tr><tr data-date="2026-12-10"><td style="white-space:nowrap">Thu 12/10</td><td>30 min: Lesson E (Munn, Radin, Ottinger, Manifest-No): write each case in 2 sentences from memory</td></tr><tr data-date="2026-12-12"><td style="white-space:nowrap">Sat 12/12</td><td>Post-midterm part 1: L27 Environment (Sun) · L28–29 Moral philosophy (Srinivasan, Moral Machine) · L30 AI ethics, value alignment · L31 professional codes (Winner, Munn)</td></tr><tr data-date="2026-12-13"><td style="white-space:nowrap">Sun 12/13</td><td>Post-midterm part 2: L32 Research ethics (Tuskegee, Belmont, Radin/PIDD) · L33 Working in the open (Alejandra) · L34 Data from below (Ottinger, Manifest-No) · any Week 15 lectures</td></tr><tr data-date="2026-12-14"><td style="white-space:nowrap">Mon 12/14</td><td>After the 61C final: pick 5 likely essay prompts and outline each (thesis, 2 tools, 2 cases, a counterpoint)</td></tr><tr data-date="2026-12-15" class="exam"><td style="white-space:nowrap">Tue 12/15</td><td>Write 1 timed essay (45 min) and 4 timed short answers · skim the weeks 1–9 case list · <b>FINAL 7:00 PM</b></td></tr></tbody></table>
 </div>
 
 <div class="card">
