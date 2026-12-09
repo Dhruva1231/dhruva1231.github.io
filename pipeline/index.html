@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pipeline diagram builder</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#6b6f76;--line:#e2e2de;--accent:#2f5bd3;--accent-ink:#fff;--soft:#f1f1ee;
+--IF:#dbe6ff;--ID:#d9f1e2;--EX:#fdeac4;--MEM:#eadcfb;--WB:#cfeef2;--stall:#fbdcda}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1c1f;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#7b9cff;--accent-ink:#0d1020;--soft:#232428;
+--IF:#24345f;--ID:#1d4530;--EX:#503d15;--MEM:#42295f;--WB:#174750;--stall:#5a2725}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+button{cursor:pointer}button:hover{border-color:var(--muted)}
+button.st{font-weight:700;min-width:62px;min-height:44px;color:var(--ink)}
+button.st u{text-underline-offset:3px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:4px 0 10px}
+table{border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--muted);padding:7px 4px;border-bottom:1px solid var(--line)}
+td{padding:3px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--panel);z-index:2;border-right:1px solid var(--line);text-align:left;padding-left:8px}
+td input{width:170px;font:13.5px ui-monospace,Menlo,monospace;padding:7px 8px}
+td:first-child div{display:flex;gap:2px}
+.x{border:0;background:none;color:var(--muted);padding:4px 7px}
+.c{width:56px;height:40px;padding:0;font-weight:600;font-size:13.5px;background:var(--soft);border-color:transparent;color:var(--ink);display:block}
+.c.on{outline:2px solid var(--accent);outline-offset:0}
+.IF{background:var(--IF)}.ID{background:var(--ID)}.EX{background:var(--EX)}.MEM{background:var(--MEM)}.WB{background:var(--WB)}.stall{background:var(--stall)}
+#stalls{width:70px}
+#out{display:none;width:100%;min-height:170px;margin-top:10px;font:13px ui-monospace,Menlo,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+</style></head><body><main>
+<h1>Pipeline diagram builder</h1>
+<div class="bar row" id="pal"></div>
+<div class="wrap"><table id="t"></table></div>
+<div class="row" style="margin-bottom:16px"><button id="add">Add instruction</button><button id="undo">Undo</button><button id="clear">Clear all</button></div>
+<div class="row">
+<label>Forwarding <select id="fw"><option>off</option><option>on</option></select></label>
+<label>My stall count <input id="stalls" inputmode="numeric"></label>
+<button class="primary" id="copy">Copy for Claude</button><span class="muted" id="msg" role="status"></span></div>
+<textarea id="out" readonly aria-label="Result to copy"></textarea>
+<p class="muted">Click a cell, then a stage. The cursor moves right and new cycles appear as you go. Keys: I, D, E, M, W, S for stall, space to skip a cycle, backspace to erase, arrows to move. Paste several lines of code into an instruction box to fill multiple rows. Your work saves in this browser.</p>
+</main><script>
+const KEY='pipeline-v1',ST=['IF','ID','EX','MEM','WB','stall'],HOT={i:'IF',d:'ID',e:'EX',m:'MEM',w:'WB',s:'stall'};
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const first=()=>({rows:[{i:'lw t0, 0(a0)',c:['IF','ID','EX','MEM','WB']},{i:'add t1, t2, t3',c:['','IF','ID','EX','MEM','WB']},{i:'sub t4, t0, t1',c:['','','IF']}],fw:'off',stalls:'',r:2,k:3});
+let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!s||!Array.isArray(s.rows)||!s.rows.length)s=first();
+let hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(s));if(hist.length>100)hist.shift()};
+const trim=c=>{while(c.length&&!c[c.length-1])c.pop()};
+const used=()=>Math.max(0,...s.rows.map(r=>r.c.length));
+const start=n=>{const p=s.rows[n-1];if(!p)return 0;const f=p.c.findIndex(Boolean);return f<0?0:f+1};
+function draw(){
+ const n=Math.max(5,used()+1,s.k+1),t=$('t');t.replaceChildren();
+ const h=el('tr');h.append(el('th','','Instruction'));for(let k=0;k<n;k++)h.append(el('th','',k+1));t.append(h);
+ s.rows.forEach((r,ri)=>{const tr=el('tr'),td=el('td'),d=el('div'),inp=el('input');
+  inp.value=r.i;inp.placeholder='add t0, t1, t2';inp.spellcheck=false;inp.autocapitalize='off';inp.setAttribute('aria-label','Instruction '+(ri+1));
+  inp.oninput=()=>{r.i=inp.value;save()};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inp.blur();pick(ri,r.c.length||start(ri))}};
+  inp.onpaste=e=>{const L=e.clipboardData.getData('text').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(L.length<2)return;e.preventDefault();snap();
+   L.forEach((x,j)=>{if(s.rows[ri+j])s.rows[ri+j].i=x;else s.rows.push({i:x,c:[]})});draw()};
+  const x=el('button','x','×');x.setAttribute('aria-label','Remove instruction '+(ri+1));
+  x.onclick=()=>{snap();s.rows.splice(ri,1);if(!s.rows.length)s.rows.push({i:'',c:[]});s.r=Math.min(s.r,s.rows.length-1);draw()};
+  d.append(inp,x);td.append(d);tr.append(td);
+  for(let k=0;k<n;k++){const v=r.c[k]||'',c=el('button','c '+v+(ri===s.r&&k===s.k?' on':''),v);c.setAttribute('aria-label',`Row ${ri+1}, cycle ${k+1}${v?', '+v:''}`);c.onclick=()=>pick(ri,k);const q=el('td');q.append(c);tr.append(q)}
+  t.append(tr)});
+ $('fw').value=s.fw;$('stalls').value=s.stalls;$('undo').disabled=!hist.length;save();
+ const on=t.querySelector('.on'),w=t.parentNode;if(on){const a=on.getBoundingClientRect(),b=w.getBoundingClientRect(),l=t.rows[0].cells[0].offsetWidth;if(a.right>b.right)w.scrollLeft+=a.right-b.right+12;else if(a.left<b.left+l)w.scrollLeft-=b.left+l-a.left+12}
+}
+function pick(r,k){s.r=r;s.k=k;draw()}
+function put(v){snap();const c=s.rows[s.r].c;while(c.length<s.k)c.push('');c[s.k]=v;trim(c);
+ if(v==='WB'&&s.rows[s.r+1]&&!s.rows[s.r+1].c.length){s.r++;s.k=start(s.r)}else s.k++;draw()}
+function erase(){snap();const c=s.rows[s.r].c;if(!c[s.k]&&s.k>0)s.k--;if(s.k<c.length)c[s.k]='';trim(c);draw()}
+ST.forEach(v=>{const b=el('button','st '+v);b.append(el('u','',v[0]==='s'?'s':v==='IF'||v==='ID'?'':v[0]));
+ if(v==='IF')b.replaceChildren(el('u','','I'),'F');else if(v==='ID')b.replaceChildren('I',el('u','','D'));else b.append(v.slice(1));
+ b.onclick=()=>{put(v);b.blur()};$('pal').append(b)});
+[['Skip',()=>put('')],['Erase',erase]].forEach(([x,f])=>{const b=el('button','st',x);b.onclick=()=>{f();b.blur()};$('pal').append(b)});
+$('add').onclick=()=>{snap();s.rows.push({i:'',c:[]});s.r=s.rows.length-1;s.k=start(s.r);draw();$('t').querySelectorAll('input')[s.r].focus()};
+$('undo').onclick=()=>{if(hist.length){s=JSON.parse(hist.pop());draw()}};
+$('clear').onclick=()=>{snap();s={rows:[{i:'',c:[]}],fw:s.fw,stalls:'',r:0,k:0};draw();$('t').querySelector('input').focus()};
+$('fw').onchange=e=>{s.fw=e.target.value;save()};$('stalls').oninput=e=>{s.stalls=e.target.value;save()};
+function text(){const n=used(),rows=s.rows.filter(r=>r.i.trim()||r.c.length),line=a=>'| '+a.join(' | ')+' |';
+ return ['Grade my pipeline diagram. Tell me which cells are wrong and why.','',`Forwarding: ${s.fw}`,`My stall count: ${s.stalls.trim()||'not given'}`,'',
+ line(['Instruction',...Array.from({length:n},(_,k)=>'Cycle '+(k+1))]),line(Array(n+1).fill('---')),
+ ...rows.map(r=>line([r.i.trim()||'(blank)',...Array.from({length:n},(_,k)=>r.c[k]||' ')]))].join('\n')}
+$('copy').onclick=async()=>{const x=text();try{await navigator.clipboard.writeText(x);$('msg').textContent='Copied. Paste it into your Claude chat.';$('out').style.display='none'}
+ catch(e){const o=$('out');o.style.display='block';o.value=x;o.focus();o.select();$('msg').textContent='Press Cmd+C to copy the text below.'}};
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase();let hit=true;
+ if(HOT[k])put(HOT[k]);else if(k===' '&&!(e.target.tagName==='BUTTON'&&!e.target.classList.contains('c')))put('');else if(k==='backspace'||k==='delete')erase();
+ else if(k==='arrowright')pick(s.r,s.k+1);else if(k==='arrowleft')pick(s.r,Math.max(0,s.k-1));
+ else if(k==='arrowdown')pick(Math.min(s.rows.length-1,s.r+1),s.k);else if(k==='arrowup')pick(Math.max(0,s.r-1),s.k);else hit=false;
+ if(hit)e.preventDefault()});
+draw();
+</script></body></html>
