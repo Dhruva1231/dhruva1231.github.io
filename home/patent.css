@@ -149,3 +149,16 @@ kbd { font:inherit; font-size:14px; min-width:28px; height:28px; line-height:26p
 /* figs. 3C and 3D */
 .lags { cursor:default; } .strip .name { fill:var(--ink); font-weight:600; font-size:20px; } .ask { margin-bottom:8px; }
 @media (max-width:860px) { .strip .name { font-size:30px; } }
+
+/* token counter: cover (21), figs. 9 and 10 */
+[data-tokens][hidden] { display:none; }
+.appl { font-variant-numeric:tabular-nums; }
+.claim.fees h3 { padding-left:48px; text-indent:0; }
+.odo { display:flex; align-items:flex-end; border:1px solid var(--ink); outline:1px solid var(--ink); outline-offset:5px; margin:6px; container-type:inline-size; font-variant-numeric:lining-nums tabular-nums; }
+.odo .wheel { flex:1 1 0; min-width:0; height:1.5em; overflow:hidden; font-size:calc(100cqw / var(--n) * 1.15); line-height:1.5; text-align:center; }
+.odo .wheel + .wheel { border-left:1px solid var(--line); }
+.odo .wheel.mark { border-left:1px solid var(--ink); }
+.odo .reel { display:block; transition:transform 1.4s var(--ease); } .odo .reel b { display:block; height:1.5em; font-weight:500; }
+.odo-read { margin-top:16px; }
+.strip.days { cursor:default; } .strip.days rect { fill:var(--ink); } .strip.days .hit { fill:transparent; } .strip.days g:hover rect:not(.hit) { fill:var(--blue); }
+@media (max-width:860px) { .claim.fees h3 { padding-left:36px; text-indent:0; } }
