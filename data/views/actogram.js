@@ -1,0 +1,67 @@
+import { el, canvas, css, font, ramp, tip, head, table, num, hour, dow, S, M, set } from '../app.js';
+
+const d3 = window.d3, TOP = 92, BARS = 52;
+let box, cv, sel, msg, refresh, shift = 0, geo = null, drag = null;
+
+const at = (d, h) => d * 24 + h + shift;
+function draw() {
+  const W = box.clientWidth; if (!W) return;
+  const [a, b] = S.range || [0, M.days], n = b - a, hours = M.hours(S.what, S.who), G = W < 560 ? 52 : 76;
+  const rh = Math.max(n > 200 ? 2.6 : 3, Math.min(28, 960 / n)), cw = (W - G) / 24, H = Math.ceil(TOP + n * rh + 4), x = canvas(cv, W, H), color = ramp(), soft = css('--soft'), line = css('--line');
+  geo = { a, n, G, rh, cw, W };
+  const none = !M.total(S.what, S.who, S.range), s = S.what?.type === 'source' ? M.byId.get(S.what.id) : null;
+  msg.hidden = !none;
+  if (none) msg.replaceChildren(s && !s.timed ? `${s.title} has no timestamps. ` : 'Nothing happens in this selection. ', el('button', { textContent: 'Clear the selection', onclick: () => set({ what: null, who: null, range: null }) }));
+  const every = hours.filter(v => v > 0).sort(), top = d3.quantileSorted(every, .985) || 1;
+  x.clearRect(0, 0, W, H);
+  // total for each hour of the day
+  const byHour = d3.range(24).map(h => d3.sum(d3.range(a, b), d => hours[at(d, h)] || 0)), y = d3.scaleLinear([0, d3.max(byHour) || 1], [0, BARS]);
+  x.fillStyle = css('--r1'); byHour.forEach((v, h) => x.fillRect(G + h * cw + 1, BARS + 6 - y(v), Math.max(1, cw - 2), y(v)));
+  x.fillStyle = soft; x.font = font(14); x.textBaseline = 'middle'; x.textAlign = 'left';
+  const step = W < 560 ? 6 : 3; for (let h = 0; h < 24; h += step) x.fillText(hour((h + shift) % 24), G + h * cw + 2, TOP - 20);
+  x.fillStyle = css('--hair'); x.fillRect(G, TOP, W - G, n * rh);
+  const gapX = cw > 14 ? 1 : 0, gapY = rh > 6 ? 1 : 0;
+  for (let d = 0; d < n; d++) for (let h = 0; h < 24; h++) {
+    const v = hours[at(a + d, h)]; if (!v) continue;
+    x.fillStyle = color(Math.sqrt(v / top)); x.fillRect(G + h * cw, TOP + d * rh, cw - gapX, Math.max(.6, rh - gapY));
+  }
+  // dates down the side
+  x.fillStyle = soft;
+  if (rh >= 16) for (let d = 0; d < n; d++) x.fillText(d3.timeFormat(G < 60 ? '%a %-d' : '%a %b %-d')(M.date(a + d)), 0, TOP + (d + .5) * rh);
+  else { let lastY = -99; for (let d = 0; d < n; d++) { const t = M.date(a + d), first = t.getDate() === 1, weekly = n < 100 && t.getDay() === 1; if (!first && !weekly && d) continue; const p = TOP + d * rh; if (first) { x.fillStyle = line; x.fillRect(G, p, W - G, 1); x.fillStyle = soft; } if (p - lastY < 18) continue; lastY = p; x.fillText(d3.timeFormat(first && n > 99 ? '%b' : '%b %-d')(t), 0, p + 8); } }
+}
+const rowAt = ev => Math.floor((ev.clientY - cv.getBoundingClientRect().top - TOP) / geo.rh);
+function pointer() {
+  const mark = () => { const [p, q] = d3.extent([drag.from, drag.to]); sel.hidden = false; Object.assign(sel.style, { left: geo.G + 'px', right: 0, top: TOP + p * geo.rh + 'px', height: (q - p + 1) * geo.rh + 'px' }); };
+  const clamp = r => Math.max(0, Math.min(geo.n - 1, r));
+  cv.addEventListener('pointerdown', ev => { const r = rowAt(ev); if (r < 0 || r >= geo.n) return; drag = { from: r, to: r, mouse: ev.pointerType === 'mouse', x: ev.clientX, y: ev.clientY }; if (drag.mouse) { cv.setPointerCapture(ev.pointerId); mark(); } });
+  cv.addEventListener('pointermove', ev => {
+    if (drag?.mouse) { drag.to = clamp(rowAt(ev)); mark(); return tip.hide(); }
+    if (ev.pointerType !== 'mouse') return;
+    const r = rowAt(ev), h = Math.floor((ev.clientX - cv.getBoundingClientRect().left - geo.G) / geo.cw);
+    if (r < 0 || r >= geo.n || h < 0 || h > 23) return tip.hide();
+    const i = at(geo.a + r, h), v = M.hours(S.what, S.who)[i] || 0;
+    tip.show(ev, `${num(v)} event${v === 1 ? '' : 's'}`, `${dow(M.date(Math.floor(i / 24)))}, ${hour(i % 24)}`, M.label(S.what), M.sample ? 'Sample data' : '');
+  });
+  const end = ev => {
+    if (!drag) return;
+    const g = drag; drag = null; sel.hidden = true;
+    if (ev.type !== 'pointerup' || (!g.mouse && Math.hypot(ev.clientX - g.x, ev.clientY - g.y) > 10)) return;
+    const [p, q] = d3.extent([g.from, g.to]);
+    if (geo.n > 1) set({ range: p === q && geo.n > 60 ? [Math.max(0, geo.a + p - 3), Math.min(M.days, geo.a + p + 4)] : [geo.a + p, geo.a + q + 1] });
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', tip.hide);
+}
+export default {
+  title: 'Actogram',
+  mount(root) {
+    head(root, 4, 'Actogram', 'One row for each day and one column for each hour. A stronger blue means more activity. The bars on top add up each hour. Drag down the days to zoom in.');
+    const start = el('select', { ariaLabel: 'Each row starts at', onchange: e => { shift = +e.target.value; draw(); refresh(); } }, el('option', { value: 0, textContent: 'midnight' }), el('option', { value: 12, textContent: 'noon, to keep nights whole' }));
+    start.style.cssText = 'font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);min-height:34px;padding:0 8px;max-width:100%';
+    root.append(el('div', { className: 'legend' }, el('span', {}, 'Quiet', el('span', { className: 'ramp' }), 'busy'), el('label', {}, 'Rows start at', start)), msg = el('p', { className: 'empty', hidden: true }), box = el('div', { className: 'acto' }));
+    cv = el('canvas', { ariaLabel: 'Activity by day and hour. Totals are in the table below.' }); cv.setAttribute('role', 'img'); sel = el('div', { className: 'band-sel', hidden: true }); box.append(cv, sel);
+    pointer();
+    refresh = table(root, ['Hour', '#Events'], () => { const [a, b] = S.range || [0, M.days], h = M.hours(S.what, S.who); return d3.range(24).map(i => [hour(i), d3.sum(d3.range(a, b), d => h[d * 24 + i])]); });
+  },
+  render() { this.stale = false; draw(); refresh(); },
+};

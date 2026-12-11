@@ -6,3 +6,5 @@ tools/schedule/schedule.txt
 # Exam problems are local-only (course marks them protected)
 61C-midterm-2/bank.js
 61C-midterm-2/img/
+# Full (unredacted) inventory behind /data; only the redacted data/sources.json is public
+data/private/
