@@ -1,4 +1,4 @@
-import { el, glyph, stamp, num, count, S, M, set, pick, pickPerson, rangeText } from './app.js';
+import { el, glyph, stamp, dmark, DATA, num, count, S, M, set, pick, pickPerson, rangeText } from './app.js';
 import { STATUS, SHAPE, KIND } from './model.js';
 
 const d3 = window.d3;
@@ -6,14 +6,16 @@ const month = t => { const [y, m, d] = t.split('-').map(Number); return d3.timeF
 const SENS = { normal: 'Normal', private: 'Private', restricted: 'Restricted, names hidden' };
 
 function spark(what, who) {
-  const hours = M.hours(what, who), v = d3.range(M.days).map(d => M.sum(hours, d * 24, d * 24 + 24)), y = d3.scaleSqrt([0, d3.max(v) || 1], [40, 2]), x = d3.scaleLinear([0, M.days], [0, 300]);
+  const hours = M.hours(what, who), v = who && M.coarse ? M.monthly(what, who) : d3.range(M.days).map(d => [d, d + 1, M.sum(hours, d * 24, d * 24 + 24)]);
+  const y = d3.scaleSqrt([0, d3.max(v, b => b[2]) || 1], [40, 2]), x = d3.scaleLinear([0, M.days], [0, 300]);
   const svg = d3.create('svg').attr('class', 'spark').attr('viewBox', '0 0 300 44').attr('preserveAspectRatio', 'none').attr('aria-hidden', 'true');
   if (S.range) svg.append('rect').attr('x', x(S.range[0])).attr('width', Math.max(2, x(S.range[1]) - x(S.range[0]))).attr('height', 44).attr('fill', 'var(--blue)').attr('fill-opacity', .18);
-  svg.append('path').attr('fill', 'var(--r1)').attr('d', v.map((n, d) => `M${x(d)} 40V${y(n)}H${x(d + 1)}V40z`).join(''));
+  svg.append('path').attr('fill', 'var(--r1)').attr('d', v.filter(b => b[2]).map(([a, b, n]) => `M${x(a)} 40V${y(n)}H${Math.max(x(b), x(a) + .4)}V40z`).join(''));
   svg.append('path').attr('stroke', 'var(--line)').attr('d', 'M0 40H300');
   return svg.node();
 }
-const activity = (what, who) => [el('h4', {}, 'Activity', stamp()), el('p', {}, el('b', { textContent: num(M.total(what, who, S.range)) }), ` events, ${rangeText()}`), spark(what, who)];
+const activity = (what, who) => [el('h4', {}, 'Activity', stamp(M.kind(what, who))), el('p', {}, el('b', { textContent: num(M.total(what, who, S.range)) }), ` events, ${rangeText()}${who && M.coarse ? ', counted in whole months' : ''}`), spark(what, who)];
+const when = t => d3.timeFormat('%b %-d, %Y, %-I:%M %p')(new Date(t));
 const row = (dl, k, v) => dl.append(el('dt', { textContent: k }), el('dd', {}, v));
 const note = (text, n) => `${text}${n ? '' : ' (estimated)'}`;
 
@@ -25,6 +27,8 @@ function source(s) {
   if (s.range) row(dl, 'Dates', note(`${month(s.range[0])} to ${month(s.range[1])}`, s.rangeReal));
   row(dl, 'Shape', SHAPE[s.shape]);
   row(dl, 'Privacy', SENS[s.sensitivity]);
+  if (M.real.length) row(dl, 'Data', s.real ? el('span', { className: 'data-row' }, dmark('real'), DATA.real) : s.timed ? el('span', { className: 'data-row' }, dmark('sample'), DATA.sample) : 'Estimate, no activity data');
+  if (s.real && s.updated) row(dl, 'Updated', when(s.updated));
   const out = [el('h3', { textContent: s.title }), el('p', { className: 'sub', textContent: s.about }), dl];
   if (s.timed && M.has(s.id, S.who)) out.push(...activity(what, S.who));
   out.push(el('h4', { textContent: s.near.length ? `Linked to ${s.near.length} other${s.near.length > 1 ? 's' : ''}` : 'No links yet' }));
@@ -42,7 +46,7 @@ function category(c) {
 function person(p) {
   const dl = el('dl');
   for (const ch of M.channels) if (p.series[ch]) row(dl, M.byId.get(ch).name, num(M.total({ type: 'source', id: ch }, p.id, S.range)));
-  return el('div', { className: 'person' }, el('h3', { textContent: p.name }), el('p', { className: 'sub', textContent: M.sample ? `${p.group}. A made up person.` : p.group }), ...activity(S.what, p.id), dl);
+  return el('div', { className: 'person' }, el('h3', { textContent: p.name }), el('p', { className: 'sub', textContent: M.peopleReal ? 'A real person, shown by alias. Counts are monthly totals of messages, calls and email.' : `${p.group}. A made up person.` }), ...activity(S.what, p.id), dl);
 }
 function nothing() {
   return el('div', {}, el('h3', { textContent: 'Nothing picked' }), el('p', { className: 'sub', textContent: 'Pick a source, a category, a person or a range of dates. It filters every view.' }),

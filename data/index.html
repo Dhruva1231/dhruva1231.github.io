@@ -28,7 +28,7 @@
 
 <main class="wrap">
   <div class="mast"><h1>Data map</h1><p id="summary"></p></div>
-  <p class="intro">Every place that holds data about my life, what each one keeps, and how they connect. <span data-sample>The source names and a few counts are real. The activity and the people are made up.</span></p>
+  <p class="intro">Every place that holds data about my life, what each one keeps, and how they connect. <span data-sample>The source names and a few counts are real. The activity and the people are made up.</span><span data-real>Sources marked <span class="dm dm-real" aria-hidden="true"></span> show real totals and real activity from Northstar, refreshed every day. Every other count is an estimate and every other line of activity is made up, and both are labeled. People appear only by alias, never by name.</span></p>
 
   <div class="bar" id="bar">
     <div class="tabs" role="tablist" aria-label="Views"></div>
@@ -37,7 +37,7 @@
 
   <section class="time" aria-label="Time range">
     <div class="time-head">
-      <span class="time-label">All activity, <b id="range-label"></b></span><span class="stamp" data-sample>Sample data</span>
+      <span class="time-label">All activity, <b id="range-label"></b></span><span id="strip-stamp"></span>
       <div class="seg" id="zoom" role="group" aria-label="Zoom"></div>
     </div>
     <div id="strip"></div>

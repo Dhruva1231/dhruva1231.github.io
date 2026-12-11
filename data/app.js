@@ -21,7 +21,11 @@ export function glyph(status) {
   s.setAttribute('class', 'g'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', `#g-${status}`); s.append(u);
   return s;
 }
-export const stamp = () => el('span', { className: 'stamp', 'data-sample': '', textContent: 'Sample data' });
+// real or sample. kind is 'real', 'sample', 'mixed' or null (nothing timed). Real data carries no label.
+export const stamp = kind => kind === 'sample' || kind === 'mixed' ? el('span', { className: 'stamp', textContent: kind === 'mixed' ? 'Partly sample data' : 'Sample data' }) : null;
+export const DATA = { real: 'Real data from Northstar', sample: 'Sample data, made up', mixed: 'Some real, some sample' };
+export const dmark = kind => { const m = el('span', { className: `dm dm-${kind}`, title: DATA[kind] }); m.setAttribute('aria-hidden', 'true'); return m; };
+export const kindOf = s => s.real ? 'real' : 'sample';
 export const num = n => Math.round(n).toLocaleString('en-US');
 export const count = s => s.count == null ? 'No data' : (s.countReal ? '' : '~') + num(s.count);
 export const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -42,9 +46,10 @@ export const tip = {
   },
   hide() { $('tip').hidden = true; },
 };
-export function head(root, n, title, hint, sample = true) {
-  root.append(el('div', { className: 'fig-head' }, el('span', { className: 'label', textContent: `FIG. ${n}` }), el('h2', { textContent: title }), sample ? stamp() : null), el('p', { className: 'hint', textContent: hint }));
+export function head(root, n, title, hint) {
+  root.append(el('div', { className: 'fig-head' }, el('span', { className: 'label', textContent: `FIG. ${n}` }), el('h2', { textContent: title }), el('span', { className: 'fig-stamp' })), el('p', { className: 'hint', textContent: hint }));
 }
+export const figStamp = (root, kind) => root.querySelector('.fig-stamp').replaceChildren(...[stamp(kind)].filter(Boolean));
 export function table(root, cols, rows) {   // the accessible twin of each figure, built only when opened
   const box = el('div'), d = el('details', { className: 'table' }, el('summary', { textContent: 'View as a table' }), box);
   const fill = () => box.replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...cols.map(c => el('th', { textContent: c.replace('#', ''), className: c[0] === '#' ? 'n' : '' })))),
@@ -103,7 +108,7 @@ function chips() {
   if (list.length > 1) list.push(['Clear all', { what: null, who: null, range: null }]);
   $('chips').replaceChildren(...list.map(([t, p]) => el('button', { className: 'chip', onclick: () => set(p), ariaLabel: t === 'Clear all' ? t : `Remove ${t}` }, t, t === 'Clear all' ? null : el('i', { textContent: '×' }))));
 }
-const ZOOMS = [['Year', Infinity], ['Month', 30], ['Week', 7], ['Day', 1]];
+const ZOOMS = [['All', Infinity], ['Year', 365], ['Month', 30], ['Week', 7], ['Day', 1]];
 let zoomButtons, stripKey = '', brush, brushing = false;
 function buildTime() {
   const arrow = (t, dir, label) => el('button', { textContent: t, ariaLabel: label, onclick: () => pan(dir * Math.max(1, Math.round((S.range[1] - S.range[0]) * (S.range[1] - S.range[0] > 1 ? .9 : 1)))) });
@@ -114,17 +119,21 @@ function strip() {
   const box = $('strip'), W = box.clientWidth, H = 64, base = 46;
   $('range-label').textContent = rangeText();
   $('range-label').previousSibling.textContent = `${S.who ? M.person.get(S.who).name + ', ' : ''}${M.label(S.what)}, `;
+  const kind = M.kind(S.what, S.who); $('strip-stamp').replaceChildren(...[stamp(kind)].filter(Boolean));
   ZOOMS.forEach(([, n], i) => zoomButtons[i + 1].setAttribute('aria-pressed', n === Infinity ? !S.range : !!S.range && S.range[1] - S.range[0] === n));
   zoomButtons[0].disabled = !S.range || S.range[0] <= 0; zoomButtons.at(-1).disabled = !S.range || S.range[1] >= M.days;
   const x = d3.scaleLinear([0, M.days], [0, W]), key = `${W}|${JSON.stringify(S.what)}|${S.who}`;
   if (key !== stripKey && !brushing) {
     stripKey = key;
-    const hours = M.hours(S.what, S.who), daily = d3.range(M.days).map(d => M.sum(hours, d * 24, d * 24 + 24)), y = d3.scaleSqrt([0, d3.max(daily) || 1], [0, base - 4]);
-    const svg = d3.select(box).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Activity per day. Drag to pick dates.');
-    svg.append('path').attr('class', 'days').attr('d', daily.map((v, d) => `M${x(d)} ${base}V${base - y(v)}H${x(d + 1)}V${base}z`).join(''));
+    // one bar a day, or one a month for a person (people come as monthly totals)
+    const monthly = S.who && M.coarse, hours = M.hours(S.what, S.who);
+    const bars = monthly ? M.monthly(S.what, S.who) : d3.range(M.days).map(d => [d, d + 1, M.sum(hours, d * 24, d * 24 + 24)]), y = d3.scaleSqrt([0, d3.max(bars, b => b[2]) || 1], [0, base - 4]);
+    const svg = d3.select(box).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Activity per ${monthly ? 'month' : 'day'}. Drag to pick dates.`);
+    svg.append('path').attr('class', 'days').attr('d', bars.filter(b => b[2]).map(([a, b, v]) => `M${x(a)} ${base}V${base - y(v)}H${Math.max(x(b), x(a) + .5)}V${base}z`).join(''));
     svg.append('path').attr('d', `M0 ${base}H${W}`).attr('stroke', 'var(--line)');
-    const months = d3.timeMonths(M.date(0), M.date(M.days)), every = W < 560 ? 2 : 1;
-    svg.selectAll('text').data(months.filter((_, i) => i % every === 0)).join('text').attr('x', t => x(M.dayOf(t)) + 2).attr('y', H - 3).text(t => d3.timeFormat(t.getMonth() ? '%b' : '%Y')(t)).filter(t => x(M.dayOf(t)) > W - 28).remove();
+    const long = M.days > 1100, ticks = long ? d3.timeYears(M.date(0), M.date(M.days)) : d3.timeMonths(M.date(0), M.date(M.days));
+    const every = long ? Math.max(1, Math.ceil(44 / (W * 365.25 / M.days))) : W < 560 ? 2 : 1;
+    svg.selectAll('text').data(ticks.filter(t => (long ? t.getFullYear() : t.getMonth() + t.getFullYear() * 12) % every === 0)).join('text').attr('x', t => x(M.dayOf(t)) + 2).attr('y', H - 3).text(t => d3.timeFormat(long || !t.getMonth() ? '%Y' : '%b')(t)).filter(t => x(M.dayOf(t)) > W - 34).remove();
     brush = d3.brushX().extent([[0, 0], [W, base]]).on('start brush end', ev => {
       if (!ev.sourceEvent) return;
       brushing = ev.type !== 'end';
@@ -151,8 +160,8 @@ function redraw() { stripKey = ''; for (const v of Object.values(VIEWS)) v.stale
 try {
   M = await loadModel();
   document.documentElement.classList.toggle('real', !M.sample);
-  const real = M.sources.reduce((n, s) => n + (s.members || 1), 0), inn = M.sources.filter(s => s.status === 'ingested').length;
-  $('summary').textContent = `${real} sources in ${M.categories.length} categories, ${inn} ingested so far`;
+  const all = M.sources.reduce((n, s) => n + (s.members || 1), 0), inn = M.sources.filter(s => s.status === 'ingested').length;
+  $('summary').textContent = `${all} sources in ${M.categories.length} categories, ${inn} ingested so far${M.real.length ? `, ${M.real.length} on real data` : ''}`;
   await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
   buildTabs(); buildTime();
   addEventListener('hashchange', route);

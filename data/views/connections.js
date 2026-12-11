@@ -1,4 +1,4 @@
-import { el, glyph, tip, head, table, statusLegend, S, M, set, pick } from '../app.js';
+import { el, glyph, tip, head, figStamp, table, statusLegend, S, M, set, pick } from '../app.js';
 import { KIND, STATUS } from '../model.js';
 
 const d3 = window.d3, kinds = new Set(Object.keys(KIND)), ORDER = Object.keys(STATUS);
@@ -75,6 +75,7 @@ export default {
   title: 'Connections',
   mount(root) {
     head(root, 2, 'Connections', 'Every source sits on the ring, grouped by category. A line is a link. Point at a source to see what it touches and why, or pick a numbered category to spread it out. Dashed links are unconfirmed.', false);
+    figStamp(root, M.real.length ? null : 'sample');
     root.append(statusLegend(), el('div', { className: 'checks' }, ...Object.entries(KIND).map(([k, name]) => el('label', {}, el('input', { type: 'checkbox', checked: true, onchange: e => { e.target.checked ? kinds.add(k) : kinds.delete(k); drawn = ''; this.render(); } }), name))));
     box = el('div'); list = el('div', { className: 'cat-list' }); root.append(box, list);
     svg = d3.select(box).append('svg').attr('class', 'net').attr('role', 'img').attr('aria-label', 'Graph of links between sources. The same links are in the table below.');

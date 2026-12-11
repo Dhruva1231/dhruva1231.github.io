@@ -1,4 +1,4 @@
-import { el, glyph, count, css, font, tip, head, table, statusLegend, S, M, pick } from '../app.js';
+import { el, glyph, dmark, figStamp, count, css, font, tip, head, table, statusLegend, S, M, pick } from '../app.js';
 import { STATUS } from '../model.js';
 
 const d3 = window.d3, size = s => 4.5 + Math.pow(s.count || 1, .28);   // compressed, so a source with one record still shows
@@ -33,7 +33,8 @@ function block(c, x, y, w, h) {
       if (!low) b.classList.add('side');
       if (low && text && th - f.lines * f.lh > (s.members ? 34 : 44) && ctx.measureText(text).width < tw - 12) { const n2 = el('span', { className: 't-count', textContent: text }); n2.style.font = font(13); n2.style.lineHeight = '17px'; t.after(n2); }
     }
-    b.addEventListener('pointermove', ev => ev.pointerType === 'mouse' && tip.show(ev, s.title, STATUS[s.status][0], s.count == null ? 'No data' : `${count(s)} ${s.unit}${s.countReal ? '' : ', estimated'}`));
+    if (s.real) b.append(dmark('real'));
+    b.addEventListener('pointermove', ev => ev.pointerType === 'mouse' && tip.show(ev, s.title, STATUS[s.status][0], s.count == null ? 'No data' : `${count(s)} ${s.unit}${s.countReal ? '' : ', estimated'}`, s.real ? 'Real data from Northstar' : ''));
     b.addEventListener('pointerleave', tip.hide);
     b.source = s; box.append(b);
   }
@@ -59,8 +60,11 @@ export default {
   title: 'Coverage',
   mount(root) {
     head(root, 1, 'Coverage map', 'One tile per source. A bigger tile holds more records, on a compressed scale so small ones stay visible. A ~ marks a count that is estimated.');
-    root.append(statusLegend(), map = el('div', { className: 'map' }));
-    refresh = table(root, ['Category', 'Source', 'Status', '#Records', 'Count is'], () => M.sources.filter(s => M.match(s, S)).map(s => [`${s.category}. ${M.cat.get(s.category).name}`, s.title, STATUS[s.status][0], s.count ?? '', s.count == null ? '' : s.countReal ? 'real' : 'estimated']));
+    root.append(statusLegend());
+    if (M.real.length) root.append(el('div', { className: 'legend' }, el('span', {}, dmark('real'), `Real data from Northstar, ${M.real.length} sources. Every other count is an estimate, marked with a ~.`)));
+    figStamp(root, M.real.length ? null : 'sample');
+    root.append(map = el('div', { className: 'map' }));
+    refresh = table(root, ['Category', 'Source', 'Status', '#Records', 'Count is', 'Activity is'], () => M.sources.filter(s => M.match(s, S)).map(s => [`${s.category}. ${M.cat.get(s.category).name}`, s.title, STATUS[s.status][0], s.count ?? '', s.count == null ? '' : s.countReal ? 'real' : 'estimated', s.real ? 'real' : s.timed ? 'sample' : '']));
   },
   render() {
     if (this.stale || width !== map.clientWidth) { this.stale = false; layout(); }

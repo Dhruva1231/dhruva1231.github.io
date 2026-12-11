@@ -21,7 +21,13 @@ svg,canvas { display:block; }
 .g { display:inline-block; width:11px; height:11px; flex:none; }
 .wrap { max-width:1440px; margin:0 auto; padding-inline:max(32px,env(safe-area-inset-left)); }
 .stamp { display:inline-block; flex:none; border:1px solid currentColor; padding:0 8px; font-size:14px; line-height:22px; font-weight:600; white-space:nowrap; }
-html.real [data-sample] { display:none; }
+html.real [data-sample] { display:none; } html:not(.real) [data-real] { display:none; }
+/* real or sample data. Filled square = real, dashed outline = made up, half = some of each */
+.dm { display:inline-block; width:9px; height:9px; flex:none; vertical-align:baseline; box-sizing:border-box; }
+.dm-real { background:var(--ink); } .dm-sample { border:1px dashed var(--soft); } .dm-mixed { border:1px solid var(--ink); background:linear-gradient(135deg,var(--ink) 50%,transparent 50%); }
+.tile .dm { position:absolute; top:6px; right:6px; outline:2px solid var(--paper); }
+.tile .dm + .t-name, .tile:has(.dm) .t-name { padding-right:12px; }
+#strip-stamp:empty { display:none; } .data-row { display:inline-flex; align-items:center; gap:7px; }
 
 .top { border-bottom:1px solid var(--line); font-size:16px; }
 .top .wrap { display:flex; align-items:center; height:56px; }
@@ -164,10 +170,10 @@ td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; }
   .wrap { padding-inline:20px; }
   .mast { flex-direction:column; align-items:flex-start; gap:8px; } #summary { text-align:left; }
   .intro { font-size:18px; line-height:26px; }
-  .bar { gap:0; margin-inline:-20px; padding-inline:20px; } .tabs { gap:4px; width:100%; justify-content:space-between; } .tabs button { min-height:48px; font-size:clamp(13px,3.8vw,15px); } .tabs [aria-selected=true] { font-weight:500; }
+  .bar { gap:0; margin-inline:-20px; padding-inline:20px; } .tabs { gap:2px; width:100%; justify-content:space-between; } .tabs button { min-height:48px; font-size:clamp(12px,3.6vw,15px); } .tabs [aria-selected=true] { font-weight:500; }
   #v-connections .why { display:none; } .lane:not(.sub) span { white-space:normal; font-size:13px; line-height:14px; } .lane { gap:3px; padding-right:6px; }
   .chips { margin:0; padding-top:0; width:100%; flex-wrap:nowrap; overflow-x:auto; } .chip { white-space:nowrap; }
-  .seg { margin-left:0; width:100%; } .seg button { flex:1; min-width:0; padding:0 4px; min-height:40px; }
+  .seg { margin-left:0; width:100%; } .seg button { flex:1 1 auto; min-width:0; padding:0 4px; min-height:40px; font-size:clamp(14px,4.4vw,16px); } .seg button:first-child,.seg button:last-child { flex:0 0 28px; }
   h2 { font-size:26px; line-height:32px; }
   .plist { columns:1; } .cat-list { grid-template-columns:1fr; }
   #strip text,.axis text { font-size:13px; }
