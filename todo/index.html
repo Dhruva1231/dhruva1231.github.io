@@ -286,7 +286,7 @@ function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.i
  t.innerHTML=`<span>${esc(msg)}</span>${UNDO?'<button data-undo="">Undo</button>':''}`;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',4500);}
 // editor
 function openEditor(b,isNew){const fx=b.fixed,dlg=$('#ed');
- dlg.innerHTML=`<form method="dialog"><h3>${fx?esc(b.title):isNew?'New block':'Edit block'}</h3>${fx?`<p class="sub">${ttext(b.start,b.end)}${b.loc?' · '+esc(b.loc):''}<br>${b.kind==='exam'?'Exam':'Class'} times are fixed. You can hide it from this day's plan and wallpaper.</p>`:`
+ dlg.innerHTML=`<form method="dialog"><h3>${fx?esc(b.title):isNew?'New block':'Edit block'}</h3>${fx?`<p class="sub">${ttext(b.start,b.end)}${b.loc?' · '+esc(b.loc):''}<br>${b.kind==='exam'?'Exam':b.kind==='calendar'?'Calendar':'Class'} times are fixed. You can hide it from this day's plan and wallpaper.</p>`:`
  <label>Title<input name="title" required value="${esc(b.title||'')}" autocomplete="off"></label>
  <div class="two"><label>Start<input name="start" type="time" step="300" required value="${toInput(b.start)}"></label><label>End<input name="end" type="time" step="300" value="${toInput(b.end)}"></label></div>
  <label>Category<select name="cat">${Object.entries(CATN).map(([k,v])=>`<option value="${k}" ${b.cat===k?'selected':''}>${v}</option>`).join('')}</select></label>
