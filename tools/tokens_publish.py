@@ -37,7 +37,10 @@ def main():
     if old == body and "--force" not in sys.argv:
         print("tokens: no change")
         return
-    git("pull", "-q", "--rebase", "--autostash")
+    # Fast-forward only: the checkout is never clean (ICW.JPG and icw.JPG collide on macOS),
+    # so a rebase pull refuses. If main has diverged, push fails and the next run retries.
+    git("fetch", "-q")
+    git("merge", "-q", "--ff-only", "@{u}")
     now = datetime.now(timezone.utc)
     OUT.write_text(json.dumps({"generatedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"), **body}, separators=(",", ":")) + "\n")
     git("add", "--", "home/tokens.json")
