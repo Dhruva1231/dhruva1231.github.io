@@ -127,7 +127,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <div class="seg" id="tabs" role="group" aria-label="Status"></div>
 <div class="filters" id="filters"></div>
 <div id="view"></div>
-<div class="foot">Coursework comes from bCourses, Ed, Gradescope and course sites and checks itself off when you submit. Missed = Gradescope or bCourses no longer accepts it. Checks sync across your devices. The Plan view is your lockscreen wallpaper: today and tomorrow re-render within a minute of a change.</div>
+<div class="foot">Coursework comes from bCourses, Ed, Gradescope and course sites and checks itself off when you submit. Missed = Gradescope or bCourses no longer accepts it. Checks sync across your devices. The Plan view is your lockscreen wallpaper: today and tomorrow update within 15 minutes while your Mac is awake. <button class="chip" id="wkey">Copy wallpaper key</button></div>
 </main>
 <dialog id="ed"></dialog>
 <script>
@@ -220,11 +220,28 @@ async function push(doc){const d=DOCS[doc],iv=crypto.getRandomValues(new Uint8Ar
  const body=new Uint8Array(12+ct.length);body.set(iv);body.set(ct,12);
  const r=await fetch(`${API}?doc=${doc}`,{method:'PUT',body,headers:{Authorization:'Bearer '+SYNC.tok,'Content-Type':'application/octet-stream',...(d.etag?{'If-Match':d.etag}:{})}});
  if(r.status===409)return'conflict';if(!r.ok)throw new Error('save '+r.status);d.etag=(await r.json()).etag;return'ok';}
-async function startSync(code){try{SYNC=await syncKeys(code);await Promise.all([pull('schedule'),loadChecks()]);}catch(e){PSTATUS='Sync unavailable: '+e.message}render();}
+async function startSync(code){try{SYNC=await syncKeys(code);await Promise.all([pull('schedule').then(restorePlan),loadChecks()]);}catch(e){PSTATUS='Sync unavailable: '+e.message}render();fromShortcut();}
+// plan days that haven't saved yet survive closing the page
+function keepPlan(){const o={};dirty.forEach(k=>o[k]=DOCS.schedule.data.days[k]);store.set('todo-plan-pend',o)}
+function restorePlan(){const o=store.get('todo-plan-pend',{}),ks=Object.keys(o);if(!ks.length)return;
+ ks.forEach(k=>{entry(k,true);DOCS.schedule.data.days[k]=o[k];dirty.add(k)});save()}
+// the iPhone Shortcut opens /todo/#add=today|15:30|17:00|Title (the part after # is never sent to any server)
+function fromShortcut(){const m=location.hash.match(/^#add=(.+)/);if(!m)return;history.replaceState(null,'',location.pathname);
+ let p;try{p=decodeURIComponent(m[1]).split('|')}catch(e){return}
+ const[day,a,b,...t]=p.map(x=>x.trim()),title=t.join('|').slice(0,120),ok=x=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(x);
+ view='plan';PD=dayKey(new Date(Date.now()+(/^tom/i.test(day)?864e5:0)));PMON=PD.slice(0,7);
+ if(!title||!ok(a)||(b&&!ok(b))){toast('That block was missing a title or time.');render();return}
+ const s=fromInput(a);let en=b?fromInput(b):null;if(en!=null&&en<=s)en=null;
+ mutate(`Added ${title}`,x=>x.blocks.push({id:'b'+crypto.getRandomValues(new Uint32Array(1))[0].toString(16),title,start:s,end:en,cat:'flex',loc:'',detail:''}));}
+window.addEventListener('hashchange',()=>{if(SYNC)fromShortcut()});
+$('#wkey').onclick=async()=>{if(!SYNC)return;const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('northstar-wallpaper-v1|'+SYNC.tok)));
+ await navigator.clipboard.writeText([...h].map(b=>b.toString(16).padStart(2,'0')).join(''));$('#wkey').textContent='Copied';};
 // checkmarks: shared across devices; PEND holds local changes not yet saved (id -> value, null = back to default)
 let PEND={},checkT=null;
 async function loadChecks(){await pull('checks');const o=DOCS.checks.data?.o;
- if(o)store.set('todo-done',o);else if(Object.keys(over()).length){Object.assign(PEND,over());saveChecks()}}
+ if(o&&!store.get('todo-merged-v2',false)){const mine=over();for(const k in mine)if(!(k in o))PEND[k]=mine[k];store.set('todo-done',{...mine,...o});if(Object.keys(PEND).length)saveChecks()}
+ else if(o)store.set('todo-done',o);else if(Object.keys(over()).length){Object.assign(PEND,over());saveChecks()}
+ store.set('todo-merged-v2',true);}
 function checksChanged(id,v){PEND[id]=v;clearTimeout(checkT);checkT=setTimeout(saveChecks,400)}
 async function saveChecks(){if(!SYNC)return;const d=DOCS.checks;
  for(let i=0;i<3;i++){const o={...(d.data?.o||{})};for(const[k,v]of Object.entries(PEND)){if(v==null)delete o[k];else o[k]=v}
@@ -274,12 +291,12 @@ function planView(){if(!SYNC&&!PSTATUS)return cal()+'<div class="empty">Loading 
  if(skipped.length)h+=`<div class="skipped">Skipped today: ${skipped.map(f=>`<button class="chip" data-restore="${esc(f.id)}">${esc(f.title)} ↺</button>`).join(' ')}</div>`;
  return h;}
 function findBlock(id){const{blocks}=dayBlocks(PD);return blocks.find(b=>b.id===id)}
-function mutate(msg,fn){const e=entry(PD,true),prev=JSON.parse(JSON.stringify(e));fn(e);UNDO={k:PD,prev};dirty.add(PD);render();toast(msg);clearTimeout(saveT);saveT=setTimeout(save,500);}
+function mutate(msg,fn){const e=entry(PD,true),prev=JSON.parse(JSON.stringify(e));fn(e);UNDO={k:PD,prev};dirty.add(PD);keepPlan();render();toast(msg);clearTimeout(saveT);saveT=setTimeout(save,500);}
 async function save(){if(!SYNC)return;if(saving){saveT=setTimeout(save,400);return}saving=true;stat('Saving…');const d=DOCS.schedule;
  try{d.data.updated=new Date().toISOString();d.data.by='web';let r=await push('schedule');
   if(r==='conflict'){const mine={};dirty.forEach(k=>mine[k]=d.data.days[k]);d.etag=null;await pull('schedule');d.data=d.data||{v:1,days:{}};Object.assign(d.data.days,mine);r=await push('schedule');}
   if(r!=='ok')throw new Error('changed elsewhere');
-  const wall=[...dirty].some(k=>k===dayKey(new Date())||k===dayKey(new Date(Date.now()+864e5)));dirty.clear();stat(wall?'Saved · wallpaper updates within a minute':'Saved');}
+  const wall=[...dirty].some(k=>k===dayKey(new Date())||k===dayKey(new Date(Date.now()+864e5)));dirty.clear();store.set('todo-plan-pend',{});stat(wall?'Saved · wallpaper updates within 15 minutes':'Saved');}
  catch(e){stat('Not saved yet ('+e.message+'), retrying…');saveT=setTimeout(save,5000)}finally{saving=false}}
 function stat(s){PSTATUS=s;const el=$('#pstat');if(el)el.textContent=s;}
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}
@@ -324,7 +341,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('.blk'))e.preven
 document.addEventListener('click',e=>{if(view!=='plan')return;
  const dy=e.target.closest('[data-day]');if(dy){PD=dy.dataset.day;PMON=PD.slice(0,7);PSTATUS='';render();return}
  const mo=e.target.closest('[data-mon]');if(mo){const[y,m]=PMON.split('-').map(Number),d=new Date(y,m-1+ +mo.dataset.mon,1);PMON=dayKey(d).slice(0,7);render();return}
- if(e.target.closest('[data-undo]')){if(UNDO){const d=DOCS.schedule.data;d.days[UNDO.k]=UNDO.prev;dirty.add(UNDO.k);UNDO=null;render();toast('Undone');clearTimeout(saveT);saveT=setTimeout(save,300)}return}
+ if(e.target.closest('[data-undo]')){if(UNDO){const d=DOCS.schedule.data;d.days[UNDO.k]=UNDO.prev;dirty.add(UNDO.k);keepPlan();UNDO=null;render();toast('Undone');clearTimeout(saveT);saveT=setTimeout(save,300)}return}
  const rs=e.target.closest('[data-restore]');if(rs){const id=rs.dataset.restore;mutate('Restored',en=>{en.skip=(en.skip||[]).filter(x=>x!==id)});return}
  if(e.target.closest('[data-add]')){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),s=PD===dayKey(n)?Math.ceil((nm+1)/30)*30:9*60;openEditor({start:s,end:s+60,cat:'flex'},true);return}
  const bl=e.target.closest('.blk');if(bl){if(suppress)return;const b=findBlock(bl.dataset.b);if(b)openEditor(b,false);return}
