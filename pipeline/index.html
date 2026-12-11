@@ -4,9 +4,9 @@
 <title>Pipeline diagram builder</title>
 <style>
 :root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#6b6f76;--line:#e2e2de;--accent:#2f5bd3;--accent-ink:#fff;--soft:#f1f1ee;
---IF:#dbe6ff;--ID:#d9f1e2;--EX:#fdeac4;--MEM:#eadcfb;--WB:#cfeef2;--stall:#fbdcda}
+--IF:#dbe6ff;--ID:#d9f1e2;--EX:#fdeac4;--MEM:#eadcfb;--WB:#cfeef2;--stall:#fbdcda;--flushed:#dcdde1}
 @media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1c1f;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#7b9cff;--accent-ink:#0d1020;--soft:#232428;
---IF:#24345f;--ID:#1d4530;--EX:#503d15;--MEM:#42295f;--WB:#174750;--stall:#5a2725}}
+--IF:#24345f;--ID:#1d4530;--EX:#503d15;--MEM:#42295f;--WB:#174750;--stall:#5a2725;--flushed:#44474f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
 main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
@@ -29,7 +29,7 @@ td:first-child div{display:flex;gap:2px}
 .x{border:0;background:none;color:var(--muted);padding:4px 7px}
 .c{width:56px;height:40px;padding:0;font-weight:600;font-size:13.5px;background:var(--soft);border-color:transparent;color:var(--ink);display:block}
 .c.on{outline:2px solid var(--accent);outline-offset:0}
-.IF{background:var(--IF)}.ID{background:var(--ID)}.EX{background:var(--EX)}.MEM{background:var(--MEM)}.WB{background:var(--WB)}.stall{background:var(--stall)}
+.IF{background:var(--IF)}.ID{background:var(--ID)}.EX{background:var(--EX)}.MEM{background:var(--MEM)}.WB{background:var(--WB)}.stall{background:var(--stall)}.flushed{background:var(--flushed)}.c.flushed{font-size:12px}
 #stalls{width:70px}
 #out{display:none;width:100%;min-height:170px;margin-top:10px;font:13px ui-monospace,Menlo,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
 </style></head><body><main>
@@ -42,9 +42,9 @@ td:first-child div{display:flex;gap:2px}
 <label>My stall count <input id="stalls" inputmode="numeric"></label>
 <button class="primary" id="copy">Copy for Claude</button><span class="muted" id="msg" role="status"></span></div>
 <textarea id="out" readonly aria-label="Result to copy"></textarea>
-<p class="muted">Click a cell, then a stage. The cursor moves right and new cycles appear as you go. Keys: I, D, E, M, W, S for stall, space to skip a cycle, backspace to erase, arrows to move. Paste several lines of code into an instruction box to fill multiple rows. Your work saves in this browser.</p>
+<p class="muted">Click a cell, then a stage. The cursor moves right and new cycles appear as you go. Keys: I, D, E, M, W, S for stall, F for flushed, space to skip a cycle, backspace to erase, arrows to move. Paste several lines of code into an instruction box to fill multiple rows. Your work saves in this browser.</p>
 </main><script>
-const KEY='pipeline-v1',ST=['IF','ID','EX','MEM','WB','stall'],HOT={i:'IF',d:'ID',e:'EX',m:'MEM',w:'WB',s:'stall'};
+const KEY='pipeline-v1',ST=['IF','ID','EX','MEM','WB','stall','flushed'],HOT={i:'IF',d:'ID',e:'EX',m:'MEM',w:'WB',s:'stall',f:'flushed'};
 const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const first=()=>({rows:[{i:'lw t0, 0(a0)',c:['IF','ID','EX','MEM','WB']},{i:'add t1, t2, t3',c:['','IF','ID','EX','MEM','WB']},{i:'sub t4, t0, t1',c:['','','IF']}],fw:'off',stalls:'',r:2,k:3});
 let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -74,7 +74,7 @@ function draw(){
 }
 function pick(r,k){s.r=r;s.k=k;draw()}
 function put(v){snap();const c=s.rows[s.r].c;while(c.length<s.k)c.push('');c[s.k]=v;trim(c);
- if(v==='WB'&&s.rows[s.r+1]&&!s.rows[s.r+1].c.length){s.r++;s.k=start(s.r)}else s.k++;draw()}
+ if((v==='WB'||v==='flushed')&&s.rows[s.r+1]&&!s.rows[s.r+1].c.length){s.r++;s.k=start(s.r)}else s.k++;draw()}
 function erase(){snap();const c=s.rows[s.r].c;if(!c[s.k]&&s.k>0)s.k--;if(s.k<c.length)c[s.k]='';trim(c);draw()}
 ST.forEach(v=>{const b=el('button','st '+v);b.append(el('u','',v[0]==='s'?'s':v==='IF'||v==='ID'?'':v[0]));
  if(v==='IF')b.replaceChildren(el('u','','I'),'F');else if(v==='ID')b.replaceChildren('I',el('u','','D'));else b.append(v.slice(1));
@@ -96,7 +96,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPU
  else if(k==='arrowright')pick(s.r,s.k+1);else if(k==='arrowleft')pick(s.r,Math.max(0,s.k-1));
  else if(k==='arrowdown')pick(Math.min(s.rows.length-1,s.r+1),s.k);else if(k==='arrowup')pick(Math.max(0,s.r-1),s.k);else hit=false;
  if(hit)e.preventDefault()});
-const PROBLEMS={2:{rows:[{i:'lw t0, 0(a0)',c:['IF','ID','EX','MEM','WB']},{i:'add t1, t0, t2',c:['','IF']},{i:'addi t3, t4, 1',c:[]}],r:1,k:2}};
-function load(){const p=PROBLEMS[location.hash.slice(1)];if(p){snap();s={...structuredClone(p),fw:s.fw,stalls:''};history.replaceState(null,'',location.pathname)}draw()}
+const PROBLEMS={2:{rows:[{i:'lw t0, 0(a0)',c:['IF','ID','EX','MEM','WB']},{i:'add t1, t0, t2',c:['','IF']},{i:'addi t3, t4, 1',c:[]}],r:1,k:2},3:{rows:[{i:'beq t0, t1, L',c:['IF','ID','EX','MEM','WB']},{i:'add t2, t3, t4',c:[]},{i:'sub t5, t6, t2',c:[]},{i:'L: or s0, s1, s2',c:[]}],fw:'on',r:1,k:1}};
+function load(){const p=PROBLEMS[location.hash.slice(1)];if(p){snap();s={...structuredClone(p),fw:p.fw||s.fw,stalls:''};history.replaceState(null,'',location.pathname)}draw()}
 addEventListener('hashchange',load);load();
 </script></body></html>
