@@ -79,14 +79,16 @@ def complete(full):
     return doc
 
 
-def banned(full):
+def banned(full, restricted_only=False):
+    """Words that must not appear in public files. With restricted_only, only restricted sources' names count: the
+    names a public tile swaps for a publicName (a person, say) may appear in people.json as an approved label."""
     words = set()
     for s in full["sources"]:
         if s["sensitivity"] == "restricted":
             words.add(s["name"])
             words.update(w for w in re.split(r" and |[()]", s["name"]) if len(w.strip()) > 1)
             words.add('"' + s["id"] + '"')
-        elif "publicName" in s:
+        elif "publicName" in s and not restricted_only:
             words.add(s["name"])
     return {w.strip() for w in words}
 
@@ -100,7 +102,7 @@ def check(full):
         if f.startswith("vendor/") or not (DATA / f).exists():
             continue
         text = (DATA / f).read_text(errors="ignore")
-        hits = sum(1 for w in banned(full) if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text))
+        hits = sum(1 for w in banned(full, restricted_only=f == "people.json") if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text))
         if hits:
             bad += hits
             print(f"LEAK: {hits} restricted name(s) in {f}", file=sys.stderr)

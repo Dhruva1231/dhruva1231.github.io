@@ -46,7 +46,7 @@ function category(c) {
 function person(p) {
   const dl = el('dl');
   for (const ch of M.channels) if (p.series[ch]) row(dl, M.byId.get(ch).name, num(M.total({ type: 'source', id: ch }, p.id, S.range)));
-  return el('div', { className: 'person' }, el('h3', { textContent: p.name }), el('p', { className: 'sub', textContent: M.peopleReal ? 'A real person, shown by alias. Counts are monthly totals of messages, calls and email.' : `${p.group}. A made up person.` }), ...activity(S.what, p.id), dl);
+  return el('div', { className: 'person' }, el('h3', { textContent: p.name }), el('p', { className: 'sub', textContent: M.peopleReal ? `A real person${/^Person \d+$/.test(p.name) ? ', shown by alias' : ''}. Counts are monthly totals of messages, calls and email.` : `${p.group}. A made up person.` }), ...activity(S.what, p.id), dl);
 }
 function nothing() {
   return el('div', {}, el('h3', { textContent: 'Nothing picked' }), el('p', { className: 'sub', textContent: 'Pick a source, a category, a person or a range of dates. It filters every view.' }),

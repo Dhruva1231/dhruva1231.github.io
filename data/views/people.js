@@ -38,7 +38,7 @@ export default {
   mount(root) {
     d3.sort(M.people, p => -M.total(null, p.id, null)).forEach((p, i) => order.set(p.id, i));
     head(root, 5, 'People', M.peopleReal
-      ? `Me in the middle and the ${M.people.length} people I message, call and email most, busiest first, clockwise from the top. Everyone appears by alias. A wider line means more back and forth, and each line is split by channel. Counts are monthly totals, so picking a person filters every view by month.`
+      ? `Me in the middle and the ${M.people.length} people I message, call and email most, busiest first, clockwise from the top. People appear by first name and last initial, family by relation, and the rest by alias. A wider line means more back and forth, and each line is split by channel. Counts are monthly totals, so picking a person filters every view by month.`
       : `Me in the middle and ${M.people.length} made up people around me, busiest first, clockwise from the top. A wider line means more back and forth, and each line is split by channel. Pick a person to see only them everywhere.`);
     figStamp(root, M.peopleReal ? null : 'sample');
     root.append(legend = el('div', { className: 'legend' }), box = el('div'), list = el('div', { className: 'plist' }));
