@@ -1,11 +1,11 @@
 /* Matches the homepage ("Patent Filing"): ink on paper, STIX Two Text, hairlines, numbered figures. Adds dark mode. */
 :root { color-scheme:light; --paper:#fdfdfb; --ink:#141414; --soft:#55554f; --line:#14141426; --hair:#14141412; --blue:#1c5f9e;
-  --ingested:#1c5f9e; --ingested-ink:#fff; --available:#dde8f2; --available-ink:#141414; --stalled:#f0b429; --stalled-ink:#141414; --excluded:#e7e7e2; --excluded-ink:#55554f;
+  --ingested:#1c5f9e; --ingested-ink:#fff; --cataloged:#2e7d32; --cataloged-ink:#fff; --available:#dde8f2; --available-ink:#141414; --stalled:#f0b429; --stalled-ink:#141414; --excluded:#e7e7e2; --excluded-ink:#55554f;
   --r0:#e3ecf5; --r1:#6b9ccb; --r2:#0f3a66;
   --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#8e5cd9; --c8:#c0392b; --c9:#0097a7; --c10:#8a7600; --c11:#5d6d7e; --c12:#a0522d; --c13:#2e4fa3;
   --serif:"STIX Two Text","Times New Roman",Times,serif; --ease:cubic-bezier(.2,.7,.2,1); }
 @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --paper:#141412; --ink:#ecebe5; --soft:#a6a59c; --line:#ecebe530; --hair:#ecebe516; --blue:#86b9ea;
-  --ingested:#2f74b5; --ingested-ink:#fff; --available:#22303d; --available-ink:#ecebe5; --stalled:#d99a16; --stalled-ink:#141412; --excluded:#2b2b28; --excluded-ink:#a6a59c;
+  --ingested:#2f74b5; --ingested-ink:#fff; --cataloged:#2f8f46; --cataloged-ink:#fff; --available:#22303d; --available-ink:#ecebe5; --stalled:#d99a16; --stalled-ink:#141412; --excluded:#2b2b28; --excluded-ink:#a6a59c;
   --r0:#1d2b39; --r1:#3577b3; --r2:#b5d8fa;
   --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#a77cf0; --c8:#e0584a; --c9:#1fb5c6; --c10:#c4ab1c; --c11:#8796a5; --c12:#cf7a45; --c13:#6b8af0; } }
 * { box-sizing:border-box; }
@@ -72,6 +72,7 @@ h2 { font-weight:500; font-size:30px; line-height:36px; letter-spacing:-.01em; }
 .sw { width:22px; height:16px; display:grid; place-items:center; border:1px solid transparent; }
 .sw .g { width:9px; height:9px; }
 .st-ingested { background:var(--ingested); color:var(--ingested-ink); }
+.st-cataloged { background:radial-gradient(circle,#ffffff3d 0 1px,transparent 1.6px) 0 0/6px 6px,var(--cataloged); color:var(--cataloged-ink); }
 .st-available { background:var(--available); color:var(--available-ink); }
 .st-stalled { background:var(--stalled); color:var(--stalled-ink); }
 .st-excluded { background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 7px) var(--excluded); color:var(--excluded-ink); }
@@ -108,7 +109,7 @@ td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; }
 .net.lit .edge { stroke-opacity:.04; }
 .net .edge.on { stroke:var(--blue); stroke-opacity:.9; stroke-width:1.6; }
 .net .node { color:var(--ink); pointer-events:none; }
-.net .node.ingested { color:var(--ingested); } .net .node.stalled { color:var(--stalled); } .net .node.excluded,.net .node.unknown { color:var(--soft); }
+.net .node.ingested { color:var(--ingested); } .net .node.cataloged { color:var(--cataloged); } .net .node.stalled { color:var(--stalled); } .net .node.excluded,.net .node.unknown { color:var(--soft); }
 .net .node.off { opacity:.18; }
 .net .node text { font:13px var(--serif); fill:var(--ink); visibility:hidden; }
 .net .node.show text { visibility:visible; } .net .node.me text { font-weight:600; }

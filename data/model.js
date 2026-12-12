@@ -1,6 +1,6 @@
 // Loads the three data files and answers every question the views ask. Nothing here knows about the page.
 export const STATUS = {
-  ingested: ['Ingested', 'Northstar already reads it'], available: ['Available', 'not ingested yet'], stalled: ['Stalled', 'stopped, needs a fix'],
+  ingested: ['Ingested', 'Northstar already reads it'], cataloged: ['Cataloged', 'an account noted, nothing worth importing'], available: ['Available', 'not ingested yet'], stalled: ['Stalled', 'stopped, needs a fix'],
   excluded: ['Excluded', 'left out on purpose'], unknown: ['Unknown', 'never checked'],
 };
 export const SHAPE = { stream: 'Stream of timed events', located: 'Events with a location', documents: 'Files, notes and records', account: 'Account with little activity' };

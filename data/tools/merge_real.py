@@ -8,7 +8,7 @@ first and last day, the last ingest and the events per hour, and per person the 
 alias. It holds no names, numbers, addresses, text, subjects, URLs or titles.
 
 Run build_sources.py first, so the folder's sources.json is the public copy. Each source in REAL_JSON gets its real
-count and dates and "data": "real". Every other source gets "data": "sample" and keeps its made-up activity for the
+count and dates, "data": "real" and the status "ingested". Every other source gets "data": "sample" and keeps its made-up activity for the
 year generate_sample.py covers. The made-up people are dropped: the people view shows only real people, by alias.
 """
 import json, sys
@@ -30,7 +30,7 @@ def main():
         r = real["sources"].get(s["id"])
         if r and r["count"]:
             s.update(count=r["count"], countReal=True, unit=r["unit"], range=[r["first"], r["last"]], rangeReal=True,
-                     data="real", updated=r["updated"])
+                     data="real", updated=r["updated"], status="ingested")   # real data means Northstar reads it
             done.add(s["id"])
         else:
             s["data"] = "sample"

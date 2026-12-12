@@ -160,8 +160,9 @@ function redraw() { stripKey = ''; for (const v of Object.values(VIEWS)) v.stale
 try {
   M = await loadModel();
   document.documentElement.classList.toggle('real', !M.sample);
-  const all = M.sources.reduce((n, s) => n + (s.members || 1), 0), inn = M.sources.filter(s => s.status === 'ingested').length;
-  $('summary').textContent = `${all} sources in ${M.categories.length} categories, ${inn} ingested so far${M.real.length ? `, ${M.real.length} on real data` : ''}`;
+  const all = M.sources.reduce((n, s) => n + (s.members || 1), 0), by = k => M.sources.filter(s => s.status === k).reduce((n, s) => n + (s.members || 1), 0);
+  const inn = by('ingested'), cat = by('cataloged'), cov = Math.round(100 * (inn + cat) / all);
+  $('summary').textContent = `${all} sources in ${M.categories.length} categories. ${inn} ingested and ${cat} cataloged, so ${cov}% covered${M.real.length ? `, ${M.real.length} on real data` : ''}`;
   await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
   buildTabs(); buildTime();
   addEventListener('hashchange', route);
