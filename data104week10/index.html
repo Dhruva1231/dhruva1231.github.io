@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 10 TL;DR: The Tech Workplace</title>
+<meta name="description" content="DATA C104 Week 10 TL;DR: Lectures 25–26 (The Tech Workplace) plus Wiener, Uncanny Valley, and Baker, The Stanford Freshmen Who Want to Rule the World.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 10 TL;DR: The Tech Workplace</h1>
+<p class="sub">Lectures 25–26 (Mon 10/26, Wed 10/28) and the required readings. This week came after the Midterm 2 range, so it's final-exam material that wasn't on the midterm. There was no class Fri 10/30 because of the midterm.</p>
+<p class="meta">Sources: L25 and L26 slides (bCourses schedule), Wiener "Uncanny Valley" (n+1, 2016), Baker "The Stanford Freshmen Who Want to Rule the World" (The Atlantic, 2026). Skipped: Kriss "Child's Play" (optional).</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l25">L25 · Tech Workplace 1 (culture, who counts, fit)</a></li>
+<li><a href="#wiener">Reading · Wiener, "Uncanny Valley"</a></li>
+<li><a href="#l26">L26 · Tech Workplace 2 (diversity, intersectionality, agency)</a></li>
+<li><a href="#baker">Reading · Baker, "Stanford Freshmen"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Silicon Valley's workplace culture isn't natural or neutral. It's <strong>made</strong> through reward structures, founder myths, hiring for "fit" and hierarchies, so it <strong>fits some people and not others</strong>. It's also <strong>very resilient to change</strong>. The people who don't fit often see the system most clearly (the <strong>view from below</strong>). Real change usually takes <strong>collective</strong> action, not lone heroes.</p></div>
+<ul>
+<li><strong>L25:</strong> what tech culture is (norms, scripts, projections), who counts as a tech worker (a tiered workforce with invisible labor at the bottom), how culture is used as a recruiting draw and as part of pay, and the first modes of worker agency.</li>
+<li><strong>Wiener:</strong> an insider memoir from a non-engineer at a start-up. It shows the culture, the engineer-first hierarchy, casual sexism, and how the job takes over your identity.</li>
+<li><strong>L26:</strong> who fits (gender, race, immigration), why the 2020 DEI push mostly fizzled, intersectionality, and escalating modes of agency ending in the 2018 Google Walkout.</li>
+<li><strong>Baker:</strong> the talent pipeline at its source. VCs court 18-year-olds, and the "meritocracy" is really networks and vibes, with fraud tolerated along the way.</li>
+</ul>
+
+<h2 id="l25">L25 · The Tech Workplace 1 (Carson, 10/26)</h2>
+<h3>1. Founder mythology = "disruptive innovation as culture"</h3>
+<p>The valued traits are innovation, experimentation, optimism, disruption and <em>breakage</em> ("move fast and break things," Facebook's motto until about 2014). The lecture pairs these with what that culture <strong>undervalues</strong>:</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Valorized</th><th>Devalued / missing</th></tr></thead><tbody>
+<tr><td>Innovation, disruption, breakage</td><td data-label="Devalued">Maintenance, repair, reflection (ties back to Vinsel &amp; Russell, "Hail the Maintainers," Week 9)</td></tr>
+<tr><td>Take on the world, heroic domination</td><td data-label="Devalued">Social fabric, care, collective goods, day-to-day politics</td></tr>
+<tr><td>Competitive individualism</td><td data-label="Devalued">The "carrier bag" story (Ursula K. Le Guin's alternative to the hero's spear: gathering and holding, not conquering)</td></tr>
+</tbody></table></div>
+
+<h3>2. What "culture" means here</h3>
+<p><strong>Culture = a coherent set of norms, scripts and projections.</strong> Three parts:</p>
+<ul><li><strong>Normalized practices</strong> tell you how to act. <strong>Normalized identities</strong> tell you who to be. <strong>Normalized directives</strong> are the mottos.</li>
+<li>Built through <strong>reward structures</strong>, <strong>managing selves</strong> and <strong>hierarchies and role models</strong>.</li></ul>
+<p><strong>Managing selves</strong> works at two levels. Individually: who are my role models, what gets rewarded, what success looks like, and how the culture makes me reshape myself. At the workplace level the scripts are worship founders, hustle and be "10x," hit your KPIs, climb or found your own start-up, and chase the IPO or acquihire. At the system level: who's in and who's out, how hiring screens for "fit," and how <strong>homophily</strong> (like hiring like) shapes who makes up the workforce.</p>
+
+<h3>3. Who counts as a "tech worker"?</h3>
+<p>Founders, VCs, SWEs and data scientists sit at the top. Below them are designers, PMs, HR and marketing. Further down are <strong>temps, vendors and contractors (TVCs)</strong>, Mechanical Turk and crowdworkers, data annotators (the Verge piece on AI annotation labor), and delivery drivers, custodians, cafeteria staff and clean-room chip workers.</p>
+<div class="card key"><span class="label">Point</span><p>It's a <strong>tiered workplace</strong> that rewards technical skill (and skews young). Much of the labor that makes tech run is <strong>invisible labor</strong>. That links to Crawford's "Labor" (Atlas of AI) from Week 9.</p></div>
+
+<h3>4. Reward structures and "dreams vs. realities"</h3>
+<ul><li>Rewards include salary, equity and options, perks and services, and a local ecosystem that celebrates founders and billionaires.</li>
+<li><strong>"Free movement of tech labor"</strong> rests on California's limits on non-competes and low unionization.</li>
+<li><strong>Culture is part of the pay.</strong> It's a recruiting draw for those who fit. The lecture's question is what the pay is compensating for: constant change, instability and precarity, and the fear of becoming outdated with thousands of new grads arriving every year.</li>
+<li>The lecture revisits Andreessen's "software is eating the world" against actual Silicon Valley employment, and the standard SV story from Week 9 (regional network effects, the military-industrial roots, up-and-to-the-right narratives, venture risk capital).</li>
+<li>The realities are <strong>labor and inequality in the Valley</strong>, <strong>neighbors harmed by environmental damage</strong> (a preview of L27), and a workforce with few women and few people of color.</li></ul>
+
+<h3>5. Modes of workplace agency (first pass)</h3>
+<ul><li><strong>Creating spaces, teams and networks in-house</strong></li>
+<li><strong>Lawsuits</strong></li>
+<li><strong>Whistleblowing:</strong> Frances Haugen (Facebook files), Sophie Zhang (Facebook fake engagement and political manipulation), Christopher Wylie (Cambridge Analytica)</li></ul>
+<p>The recurring question on each slide is: <em>what actually changes?</em></p>
+
+<div class="card"><span class="label">L25 takeaways</span><ul>
+<li>SV culture isn't natural. It fits certain people and groups and naturalizes familiar forms of social power.</li>
+<li>Culture can change, but change is hard and gets resisted.</li>
+<li><strong>The view from below is critical.</strong> People who don't fit a system may understand it best, and robust knowledge often comes from below or outside.</li>
+<li>Change may take more than individual agency, so look for spaces of agency <em>with others</em>.</li></ul>
+<p><strong>Tools:</strong> identity/positionality, agency, performativity. <strong>Terms:</strong> homophily, invisible labor. <strong>Case study:</strong> <em>Uncanny Valley</em>.</p></div>
+
+<h2 id="wiener">Reading · Anna Wiener, "Uncanny Valley" (n+1, 2016) · required for L25</h2>
+<p><strong>What it is:</strong> a first-person essay (later a book) by a former book-publishing worker who becomes the first customer-support hire at a hot data-analytics start-up of about 30 people, all young and mostly men, which later grows to about 100. She's a non-engineer inside an engineering culture. This is the L25 <strong>case study</strong>.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Work becomes identity.</strong> Early employees feel "we are the company." When morale drops, management treats it as a problem to fix (forced team-building, loyalty check-ins). This is <em>managing selves</em> and culture as a script she later realizes she was "reading from someone else's."</li>
+<li><strong>Perks as culture-as-pay.</strong> Job ads list kombucha on tap, ball pits and Whiskey Wednesdays, which she compares to summer camp. Start-up offices all look alike, and the snacks blur marathon training with after-school snacks.</li>
+<li><strong>Engineer-first hierarchy.</strong> Non-engineers have to prove their value, and soft skills are "a necessary inconvenience." Not wanting to learn JavaScript feels like a <em>moral failure</em>. She notes a belief in meritocracy and "shallow libertarianism," and that she's susceptible to it too.</li>
+<li><strong>Gendered "fit."</strong> Most women she meets there have cried in the bathroom. Comments about her body. The first woman engineer is the only one without server access. Her mom's advice is not to put sexism complaints in writing. Her title "Customer Success" gets ignored, while "Technical Account Manager" gets replies from founders, who are always men.</li>
+<li><strong>Homophily in hiring.</strong> Her manager asks the team to list the five smartest people they know, then asks why they don't work there. Recruiting runs through personal networks.</li>
+<li><strong>Money and precarity.</strong> Everyone talks about the IPO as salvation, and acquisitions mint sudden millionaires. Her own exit comes after a "are you down for the cause?" meeting.</li>
+<li><strong>Gentrification of SF.</strong> Investors at a party talk about buying in Oakland to invest, not to live there.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Use it as evidence for <strong>positionality and the view from below</strong>. As a non-engineer woman, Wiener can see the culture's norms because she doesn't fit them. It also gives concrete examples of homophily, culture as pay, invisible and devalued labor (support and Customer Success), and performativity (titles, dress, RipStiks, the billboard photo).</p></div>
+
+<h2 id="l26">L26 · The Tech Workplace 2 (Carson, 10/28)</h2>
+<h3>1. Who fits: gender</h3>
+<p>Women were present early on (Joanna Hoffman on the 1983 original Macintosh team, Sandy Lerner co-founding Cisco in 1984), yet the workforce stayed overwhelmingly male. The "disruption vs. care / carrier bag" table comes back here.</p>
+<h3>2. The 2020 DEI moment and its fizzle</h3>
+<ul><li>In 2020 there was a <strong>surge of DEI commitments</strong> and early optimism, focused on <strong>hiring and leadership</strong>.</li>
+<li>But it was a <strong>patchwork</strong> with <strong>no unified culture change</strong>.</li>
+<li><strong>Data-driven DEI</strong> (metrics and targets) stressed numbers over <strong>systemic or cultural change</strong>. That's a quantification critique, so tie it to Porter and the Quantification unit.</li>
+<li>After 2020, commitments were rolled back. Companies adapt to criticism for a while, then revert.</li></ul>
+<h3>3. Distinct barriers by group</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Group</th><th>Barriers named in lecture</th></tr></thead><tbody>
+<tr><td>Latinx tech workers</td><td data-label="Barriers">Entry barriers tied to education and resource gaps. Underrepresented in the workforce and leadership. Little VC access. Wider socioeconomic issues (housing, healthcare, schooling). Pressure to adopt a "global" identity. Community-led efforts for structural change.</td></tr>
+<tr><td>African Americans in tech</td><td data-label="Barriers">A long history of anti-Black racism. Discrimination and high attrition, especially for Black women. <strong>Social closure</strong>: shut out of networks and mentorship, so little internal social capital.</td></tr>
+<tr><td>Indian tech workers</td><td data-label="Barriers"><strong>"Techno-braceros"</strong>: a parallel to the mid-20th-century Bracero guest-worker program. Tech lobbied Congress to raise the <strong>H-1B</strong> cap, creating a steady pipeline. The visa <strong>legally binds workers to employers</strong>, which makes them vulnerable (<strong>legal violence</strong>). Caste is also a factor.</td></tr>
+</tbody></table></div>
+<h3>4. Intersectionality</h3>
+<p>Different groups face <strong>distinct, layered barriers</strong> shaped by race, immigration status and caste as well as gender. You can't understand tech diversity without <strong>positionality</strong>. Intersectionality brings hidden barriers into view that headcount metrics miss, by looking at history, structures and norms rather than surface numbers. Tech culture feels "natural" to some and alienating or hostile to others.</p>
+<h3>5. Modes of agency, from individual to collective</h3>
+<ol><li><strong>Gathering within:</strong> affinity groups and internal networks</li>
+<li><strong>Lawsuits</strong></li>
+<li><strong>Whistleblowing:</strong> Haugen, Zhang, Wylie</li>
+<li><strong>In-house teams:</strong> ethics and fairness teams. Timnit Gebru, Rumman Chowdhury, Safiya Noble, Seeta Peña Gangadharan and Joy Buolamwini warned about AI harms before ChatGPT and were often pushed out or ignored.</li>
+<li><strong>Collective protest and labor action:</strong> the <strong>2018 Google Walkout</strong> (Mountain View and downtown SF).</li></ol>
+<div class="card"><span class="label">The 2018 Google Walkout</span>
+<p><strong>Trigger:</strong> Google paid Android creator Andy Rubin a reported $90M exit package despite a sexual-misconduct allegation. <strong>Demands:</strong> end forced arbitration for harassment and discrimination, end pay and opportunity inequity, publish a sexual-harassment transparency report, a uniform global reporting policy, have the Chief Diversity Officer report to the CEO, and put an employee representative on the board.</p>
+<p><strong>Meredith Whittaker</strong> (a Berkeley Rhetoric grad, co-founder of AI Now, now president of Signal) framed it as needing <em>structural change</em>, not small adjustments. She linked harassment to Maven (military AI) and Dragonfly (censored search for China). Then came <strong>retaliation</strong> against organizers (NYT, 2019), #NoGCPforCBP (opposing Google Cloud for Customs and Border Protection), and the <strong>Alphabet Workers Union</strong> (NYT, Jan 4, 2021).</p></div>
+<div class="card"><span class="label">L26 takeaways</span><ul>
+<li>Diversity has long been a problem in tech, and its culture and power structures are highly resilient.</li>
+<li><strong>Positionality matters.</strong> Intersectional lenses show layered barriers that numbers can't capture.</li>
+<li>Change may take more than individual agency. Doing it from the inside is hard, so workers build their own networks, and some turn to collective action and labor organizing.</li></ul>
+<p><strong>Tools:</strong> identity/positionality, labor, vulnerability. <strong>Terms:</strong> binary, intersectionality, social closure, techno-braceros, legal violence. <strong>Case study:</strong> 2020 DEI initiatives in tech.</p></div>
+
+<h2 id="baker">Reading · Theo Baker, "The Stanford Freshmen Who Want to Rule the World" (The Atlantic, Apr 2026) · required for L26</h2>
+<p><strong>What it is:</strong> a Stanford student-journalist's report (he's the reporter whose Stanford Daily stories led to President Tessier-Lavigne's resignation) on how VCs court 18- and 19-year-olds. Steve Blank calls the result "an incubator with dorms."</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>"A Stanford inside Stanford."</strong> An invite-only layer of VC dinners, secret clubs, pre-idea funding (hundreds of thousands of dollars before any company exists), talent scouts (Sequoia, Pear), and status markers like Neo or PearX. Access depends on <strong>who you know and vibes</strong>, not technical skill.</li>
+<li><strong>Meritocracy is a myth.</strong> Amber Yang (who turned down the Thiel Fellowship and is now a VC herself) says success is about being connected, not merit. This is <strong>homophily and social closure</strong> at the pipeline's source.</li>
+<li><strong>A modern gold rush.</strong> The resource being mined is <em>talent</em>. The Bay Area holds about $23T in public-company value, Stanford earns rent from companies on its land, and the founder-CEO model runs on hype cycles (AI now, crypto before it, VR before that). About 2% of VC firms produce 95% of the returns.</li>
+<li><strong>"Actions first, questions later."</strong> Fraud and misconduct are tolerated (Theranos/Holmes, Do Kwon, Clinkle, a student who passed off a stolen model as his own). Stanford's president Levin says fraud is hard to avoid when you're rewarded for selling a vision.</li>
+<li><strong>Older insiders are skeptical.</strong> Hennessy says the dropout-genius myth is wrong because the big spinouts came from grad students. Blank says the field has lost its moral compass. Even Altman calls the VC dinner circuit an "anti-signal."</li>
+<li><strong>Power.</strong> Chamath's claim that about 150 men run the world, and a secret seminar called "How to Rule the World." It shows the founder mythology being handed down to the next generation.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Baker is the <strong>pipeline</strong> half of "who fits." Recruiting for "fit" starts before people even have jobs, and it rewards networks and performance over merit. Pair him with Wiener (inside the start-up) and with L25's reward structures and founder mythologies. He also ties to Week 9's <em>Making Silicon Valley</em> (Stanford, venture capital, the standard SV story).</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Culture (L25 definition)</dt><dd>A coherent set of norms, scripts and projections, made up of normalized practices, identities and directives.</dd>
+<dt>Managing selves</dt><dd>How workplace culture shapes what people aspire to, how they present themselves and who they become (role models, rewards, the shape of "success").</dd>
+<dt>Homophily</dt><dd>The tendency to associate with and hire people like yourself. It reproduces a homogeneous workforce through "fit" and referrals.</dd>
+<dt>Invisible labor</dt><dd>Work that tech depends on but doesn't count or reward, like contractors, crowdworkers, annotators, custodians and support staff.</dd>
+<dt>Performativity</dt><dd>Identity and culture enacted through repeated performance (hustle, dress, titles, perks).</dd>
+<dt>Positionality / view from below</dt><dd>Where you stand shapes what you can see. Outsiders to a system often understand it best.</dd>
+<dt>Intersectionality</dt><dd>Overlapping identities (race, gender, immigration status, caste) produce distinct, layered barriers that single-axis metrics miss.</dd>
+<dt>Social closure</dt><dd>Exclusion from networks, mentorship and internal social capital, so groups are kept out even after they're hired.</dd>
+<dt>Techno-braceros</dt><dd>H-1B tech workers compared to the Bracero guest-worker program, a lobbied-for labor pipeline tied to employers.</dd>
+<dt>Legal violence</dt><dd>Harm built into law itself, such as visa status binding workers to employers and making them vulnerable.</dd>
+<dt>Binary</dt><dd>Gender binary framing (men vs. women) in diversity talk, which hides other identities and intersections.</dd>
+<dt>Carrier bag (Le Guin)</dt><dd>A counter-story to heroic conquest, centering gathering, care and maintenance.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 9 (Making Silicon Valley):</strong> the standard SV story, VC and Stanford (Nicholas), maintainers vs. innovators (Vinsel &amp; Russell), labor (Crawford). Week 10 moves from the region to the <em>workplace</em>.</li>
+<li><strong>Quantification and objectivity (Porter):</strong> metric-driven DEI turns cultural problems into numbers and targets.</li>
+<li><strong>Robust knowledge and standpoint:</strong> the "view from below" theme comes back in L34 (Data from Below, Ottinger) and the feminist open-science reading.</li>
+<li><strong>L27 Environment:</strong> L25's "neighbors affected by environmental damage" previews the clean-Valley myth and data centers.</li>
+<li><strong>Ethics weeks (codes, AI ethics, research ethics):</strong> in-house ethics teams and whistleblowers show the limits of individual professional ethics and the turn toward collective action.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What does L25 mean by culture, and what are its three "normalized" parts?
+<details><summary>Answer</summary>Norms, scripts and projections. Normalized practices (how to act), identities (who to be) and directives (mottos like "move fast and break things").</details></li>
+<li>Give two examples of invisible labor in tech and one reason it stays invisible.
+<details><summary>Answer</summary>Contractors (TVCs), crowdworkers and data annotators, custodians and cafeteria staff, clean-room chip workers. It stays invisible because the tiered workplace rewards technical skill and counts only engineers and founders as "tech workers."</details></li>
+<li>How does Wiener's essay show the "view from below"?
+<details><summary>Answer</summary>As a non-engineer woman in support, she sees norms that insiders take as natural: the engineer-first hierarchy, casual sexism, homophilous hiring, and culture used as pay. She can see them because she doesn't fit.</details></li>
+<li>Why did the 2020 DEI push fail to change tech culture, per L26?
+<details><summary>Answer</summary>It was a patchwork with no unified culture change. It focused on hiring metrics and targets rather than systemic or cultural change, and companies reverted after the criticism passed.</details></li>
+<li>What are "techno-braceros," and what is the "legal violence" involved?
+<details><summary>Answer</summary>H-1B workers, compared to the Bracero guest-worker program. Tech lobbied to raise the visa cap, and visa status binds workers to employers, a vulnerability built into the law.</details></li>
+<li>List the modes of workplace agency from individual to collective, with one example each.
+<details><summary>Answer</summary>Gathering within (affinity networks). Lawsuits. Whistleblowing (Haugen, Zhang, Wylie). In-house teams (Gebru and others). Collective action (the 2018 Google Walkout, the Alphabet Workers Union).</details></li>
+<li>What was the Google Walkout's trigger, and name three of its demands.
+<details><summary>Answer</summary>The roughly $90M exit package to Andy Rubin despite a misconduct allegation. Demands: end forced arbitration, end pay inequity, a harassment transparency report, a uniform reporting policy, the CDO reporting to the CEO, and an employee rep on the board.</details></li>
+<li>How does Baker challenge the meritocracy story?
+<details><summary>Answer</summary>Access to the "Stanford inside Stanford" depends on networks, vibes and status markers, not skill. Yang says success is about connections. Fraud is tolerated. Hennessy notes the big successes came from grad students, not dropout prodigies.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 10 - Tech Workplace), the L25 and L26 slide decks, and the two required readings. Summaries are paraphrased. Optional reading (Kriss, "Child's Play") isn't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>
