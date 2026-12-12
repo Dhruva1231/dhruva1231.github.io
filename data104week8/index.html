@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 8 TL;DR: Data and AI Futures</title>
+<meta name="description" content="Lectures 19–21 (Mon 10/12, Wed 10/14, Fri 10/16) and the required readings. This week was inside the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9), and it&#x27;s fair game again on t">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 8 TL;DR: Data and AI Futures</h1>
+<p class="sub">Lectures 19–21 (Mon 10/12, Wed 10/14, Fri 10/16) and the required readings. This week was inside the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9), and it's fair game again on the final.</p>
+<p class="meta">Sources: L19 "Data Futures", L20 "AI Futures", L21 "Automation and Labor" slide decks; Le Guin "The Carrier Bag Theory of Fiction" (1986); Andreessen "The Techno-Optimist Manifesto" (2023); Noble "Social Choice in Machine Design" (in MacKenzie &amp; Wajcman, eds.); Course Review Guide (Week 8 takeaways and reading questions). Not available locally: Hildebrandt "Diana's OnLife World" (summarized from the L19 slides only). Skipped: Khatchadourian "The Doomsday Invention" (optional, L19), Braverman "Machinery" (optional, L21). Many L20 and L21 slides are image-only, so some cases appear by name only.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l19">L19 · Data Futures (narratives, futuring, templates)</a></li>
+<li><a href="#hildebrandt">Reading · Hildebrandt, "Diana's OnLife World" (from slides)</a></li>
+<li><a href="#l20">L20 · AI Futures (AI narrative templates, transhumanism)</a></li>
+<li><a href="#leguin">Reading · Le Guin, "The Carrier Bag Theory of Fiction"</a></li>
+<li><a href="#andreessen">Reading · Andreessen, "The Techno-Optimist Manifesto"</a></li>
+<li><a href="#l21">L21 · Automation and Labor</a></li>
+<li><a href="#noble">Reading · Noble, "Social Choice in Machine Design"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Talk about the future is never neutral prediction. It's <strong>narrative</strong>, and narratives do work: they decide who the hero is, what seems inevitable and what gets left out. Tech futures recycle a few <strong>narrative templates</strong> (Orwell's 1984, "AI is coming for us," the conquering Hero). Learn to <strong>denaturalize</strong> them by asking <strong>whose future</strong> and <strong>whose narrative</strong> it is, and whose it isn't. The same lens applies to automation. It isn't a force of nature that "takes jobs." It's a <strong>social relationship among workers, owners and machines</strong>, and machine design reflects <strong>choices about control</strong> (Noble).</p></div>
+<ul>
+<li><strong>L19:</strong> what narratives are and do, <strong>futuring</strong> (speculative and everyday), narrative templates like 1984, and why all futuring is a kind of fiction.</li>
+<li><strong>Hildebrandt (from slides):</strong> a speculative day in Diana's life in a smart environment of pre-emptive technologies, written to sensitize readers.</li>
+<li><strong>L20:</strong> the family of AI templates (AI controls us, we fuse with AI, AI as companion), longtermism and existential risk, transhumanism and immortality, and alternatives (Le Guin, Haraway's cyborg).</li>
+<li><strong>Le Guin:</strong> the Hero's "killer story" (spear) vs. the <strong>carrier bag</strong> (gathering, holding, the life story). Technology could be a cultural carrier bag, not a weapon of domination.</li>
+<li><strong>Andreessen:</strong> the techno-optimist creed. Growth, markets, AI and energy; "we are conquerors"; enemies include tech ethics and the precautionary principle. A live example of the Hero template.</li>
+<li><strong>L21:</strong> automation narratives (abundance vs. unemployment), labor as a social relation, technology as <strong>capital</strong>, the Machinery Question, Babbage, deskilling, Baumol's cost disease.</li>
+<li><strong>Noble:</strong> numerical control beat record-playback because management (and the Air Force) wanted <strong>control over machinists</strong>, not because it was technically better.</li>
+</ul>
+
+<h2 id="l19">L19 · Data Futures (10/12)</h2>
+<p><strong>Purpose:</strong> dig into <strong>narratives</strong> (what work they do, how they work), introduce <strong>futuring</strong> (meaning, horizons, time), and look beneath narratives of the datafied future: templates, alternatives, and futuring beyond prediction.</p>
+
+<h3>1. Narratives are everywhere, including in technology</h3>
+<p>The opening example is an 1860 claim that the sewing machine would eventually banish ragged clothing from every class and do far more for the poor than all the world's charitable ladies. A machine arrives wrapped in a story about the future.</p>
+<p><strong>Definition (also the HCE toolkit's):</strong> narratives are <strong>stories in time that express and explain things that matter to people</strong>: who we are, what the world is like, how things work, what needs to be done, and what future is possible, desirable or inevitable. Narratives are:</p>
+<ul><li><strong>Descriptive</strong> (how things are), <strong>directive</strong> (what to do), <strong>selective</strong> (what's in and out), and <strong>meaningful</strong>.</li>
+<li>Time is a basic structure of human experience, and narratives give lives coherence (Julie Beck, "Life's Stories," The Atlantic, 2015). They're a sophisticated way of working with time and dealing with empirical reality. "Data doesn't do everything."</li></ul>
+
+<h3>2. Futuring: what it does</h3>
+<p>Futuring can <strong>project, imagine, anticipate, sensitize, open up options</strong> and <strong>shape</strong>. It acts as a <strong>horizon</strong> and as a <strong>lens</strong> that can gather, mirror or distort.</p>
+<ul><li><strong>Speculative futuring:</strong> fiction that calls itself fiction, like Black Mirror (2011–19) and its everyday worlds. <strong>The Matrix</strong> (1999) steps aside from likeness-to-life altogether.</li>
+<li><strong>Everyday utopian futuring:</strong> routine futuring that doesn't announce itself, like <strong>smart-city</strong> promo videos.</li>
+<li>Futuring goes <strong>beyond prediction</strong>. It can recycle or remix the past, including the society that made it (algorithmic decision systems, scoring systems). It can shape and guide actions and outcomes. It can <strong>prevent or preempt</strong> particular futures (Hildebrandt; <em>Minority Report</em>).</li></ul>
+
+<h3>3. Narrative templates</h3>
+<p>Templates are standard narrative patterns available for reuse that "everyone" knows, <strong>like cookie cutters pressed onto reality</strong> and then decorated individually. The main example is <strong>George Orwell's <em>1984</em></strong> (1949) as the <strong>dystopian template</strong>: "Orwellian," "Big Brother is watching you," "2+2=5," "thought police." (Andreessen uses it too, calling his opponents' speech control "1984" used as an instruction manual.) The key terms also list <strong>utopia/dystopia</strong> and <strong>Afrofuturism</strong>, and the deck shows an exhibition at the Oakland Museum of California. The slide text doesn't say more.</p>
+
+<h3>4. Two families of futuring practice</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Projecting, planning, predicting</th><th>Making, building, doing</th></tr></thead><tbody>
+<tr><td>Forecasting, scenario planning</td><td data-label="Making, building, doing">Making companies</td></tr>
+<tr><td>Risk assessment, predictive analytics (Week 7)</td><td data-label="Making, building, doing">Engineering (and some science)</td></tr>
+<tr><td>Investing, venture capital, futures markets (Week 9)</td><td data-label="Making, building, doing">Social action, art</td></tr>
+</tbody></table></div>
+<p><strong>Why we do it.</strong> One reason is <strong>to impose order and control</strong>: predict, anticipate, steer, preempt; manage uncertainty; define options; shape belief and desire; make things make sense. The other is <strong>to open up imagination</strong>: get tools to think and feel with; envision and sensitize; create common ground; make the future "real enough" to take seriously before it happens.</p>
+<div class="card key"><span class="label">Rule of thumb</span><p>Futuring is about the <strong>present as well as the future</strong>, and it's always <strong>contested</strong>. <strong>All "futuring" is fiction</strong>, just in different voices and modes, and it can be positive, negative or supposedly neutral. Always ask <strong>whose future and whose narrative</strong> it is, and whose it isn't.</p></div>
+
+<div class="card"><span class="label">L19 takeaways</span><ul>
+<li>Examine how futuring works: why we do it, and how.</li>
+<li>Recognize and analyze narratives. Look for them everywhere, ask where they come from and what work they do, and recognize templates.</li>
+<li><strong>Denaturalize</strong> the narratives you're handed. Ask whose they are, how they're located in context, how they <strong>universalize</strong> one particular future or vision of the human, and whose narratives they're not.</li></ul>
+<p><strong>Tools:</strong> narratives, performativity, identity/positionality. <strong>Terms:</strong> futuring, utopia/dystopia, narrative template, 1984 / Big Brother / Orwellian, Afrofuturism. <strong>Case studies:</strong> The Matrix (1999), Diana's onlife world.</p></div>
+
+<h2 id="hildebrandt">Reading · Mireille Hildebrandt, "Introduction: Diana's OnLife World" (Smart Technologies and the End(s) of Law) · required for L19</h2>
+<div class="card note"><span class="label">Not read directly</span><p>This reading isn't in the local course files. This section is summarized from the lecture slides only. No other details are claimed.</p></div>
+<ul>
+<li><strong>What the slides show:</strong> the reading opens with Diana waking to an alarm clock tuned to her mild winter depression. It's an imagined day in an environment full of smart, data-driven technology.</li>
+<li><strong>Its stated aim</strong> (slide quote, p. 9): to help the reader imagine everyday life saturated with "pre-emptive technologies that are always one step ahead of us."</li>
+<li><strong>The slides' point:</strong> imaginative or speculative futuring isn't just fantasizing. It's designed to <strong>sensitize, clarify, and set us into action</strong>. It's listed with <em>Minority Report</em> as futuring that imagines systems which <strong>prevent or preempt</strong> particular futures.</li>
+<li><strong>It's L19's case study</strong> ("Diana's onlife world"). The Course Review Guide asks you to explain it as an example of <strong>futuring</strong>.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Use Diana's onlife world as the model of <strong>speculative futuring</strong> that sensitizes rather than predicts. Its subject, pre-emptive environments that act before you choose, links to Week 7 (prediction preempts <strong>agency</strong>; hypernudges) and to <strong>performativity</strong>.</p></div>
+
+<h2 id="l20">L20 · AI Futures (10/14)</h2>
+<p><strong>Purpose:</strong> practice thinking with narratives, templates and futuring by examining <strong>narrative templates about AI</strong>. What informs them? Whose are they? Who do they work for? What do they do? Topics: longtermism and existential risk, transhumanism past and present, longevity, immortality and death, and what other AI futures we might consider. Many slides in this deck are images (the slide text includes NYT pieces from Aug and Sep 2025 and Wired and New Yorker pieces from July and Aug 2025, without detail).</p>
+
+<h3>1. A family of templates: "AI is coming for us"</h3>
+<ul><li><strong>AI controls, enslaves or replaces us.</strong></li>
+<li><strong>We fuse with AI.</strong></li>
+<li><strong>AI becomes our companion.</strong></li></ul>
+<p>These are stories about human existence and coexistence: what's human, where its bounds are, and what threatens it. They present "universal" dreams, fears and pleasures. The lecture asks: <strong>whose</strong> ideas, narratives, futures and concerns are these?</p>
+
+<h3>2. The cases on the slides</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Theme</th><th>Examples on the slides</th></tr></thead><tbody>
+<tr><td>Immortality, transcendence</td><td data-label="Examples">Cryonics, in reality and in <em>2001: A Space Odyssey</em>. Black Mirror's "San Junipero" (2016), "heaven is a place on earth."</td></tr>
+<tr><td>Makers and the made</td><td data-label="Examples">Replicant Roy Batty meets his maker in <em>Blade Runner</em> (1982). Outlaw replicants on the run.</td></tr>
+<tr><td>Machine personhood and rights</td><td data-label="Examples">Android Data on trial in Star Trek: TNG, "The Measure of a Man" (1989)</td></tr>
+<tr><td>Companionship</td><td data-label="Examples"><em>Pygmalion</em> (1939), <em>Her</em> (2013), Joseph Weizenbaum's <strong>ELIZA</strong> chatbot (1964–67)</td></tr>
+<tr><td>AI as myth and history</td><td data-label="Examples">The deck frames AI as both an old myth and a history.</td></tr>
+</tbody></table></div>
+
+<h3>3. Alternatives</h3>
+<ul><li><strong>Le Guin</strong> (slide quote, p. 33): we've all become part of "the killer story," so she seeks "the other story, the untold one, the life story."</li>
+<li><strong>Donna Haraway, "A Cyborg Manifesto" (1985):</strong> cyborgs are the "illegitimate offspring" of militarism and patriarchal capitalism, but illegitimate offspring are often unfaithful to their origins. The cyborg is a figure that can betray the story it came from.</li></ul>
+
+<h3>4. The labor diagnostic questions (a slide shared with L21)</h3>
+<p>What forms of labor make, operate and maintain a technology, whose labor, and under what conditions? Is it visible or invisible? How does work by people relate to work by machines? What shifts and what stays the same? Is labor being disciplined or taken over in new ways? How are rewards allocated? What labor counts as valuable, and how does technology assign that value?</p>
+
+<div class="card"><span class="label">L20 takeaways</span><ul>
+<li>More than a technical system, <strong>"AI" is a future</strong> framed by several powerful narrative templates. Through them, AI has served as a <strong>mirror</strong> for the human condition, social inequality and history.</li>
+<li>The AI industry, AI research and public talk about AI have been shaped by <strong>science fiction</strong>, especially <strong>transhumanist</strong> templates about merging with machines, longevity, immortality, transcendence, apocalypse and space travel.</li>
+<li>These narratives are <strong>technologically determinist</strong> and can be read in terms of gender, class, labor and more.</li>
+<li>Looking at <strong>what's left out</strong> shows what they do and who they serve, and points to alternatives.</li></ul>
+<p><strong>Tools:</strong> narratives, identity/positionality, power, (labor). <strong>Terms:</strong> existential risk, longtermism, transhumanism, immortality/longevity, class conflict, cyborg. <strong>Case studies:</strong> <em>2001: A Space Odyssey</em>, transhumanism.</p></div>
+
+<h2 id="leguin">Reading · Ursula K. Le Guin, "The Carrier Bag Theory of Fiction" (1986) · required for L20</h2>
+<p><strong>What it is:</strong> a short, funny, angry essay by a science-fiction novelist about which stories we tell about human origins, and what that does to how we see ourselves and our technology. The Course Review Guide's question: what's the difference between a <strong>hero-spear narrative</strong> and a <strong>carrier bag narrative</strong>?</p>
+<h4>Key moves</h4>
+<ul>
+<li><strong>Gatherers, not hunters.</strong> In the regions where humans evolved, 65–80% of food was <strong>gathered</strong>, and a living took maybe a 15-hour work week. Some restless people went off to hunt mammoths and came back with meat and <strong>a story</strong>. "It wasn't the meat that made the difference. It was the story."</li>
+<li><strong>The Hero takes over.</strong> A gripping tale of spearing a mammoth beats a tale of picking oats. Once there's a Hero, everyone else (the gatherers, makers, singers) gets pressed into service in <em>his</em> story.</li>
+<li><strong>The bottle as hero.</strong> Virginia Woolf's glossary defined heroism as "botulism" and hero as "bottle." Le Guin proposes the bottle, meaning any <strong>container</strong>, as hero. Following Elizabeth Fisher's <strong>Carrier Bag Theory of human evolution</strong>, the first cultural device was probably a <strong>recipient</strong> (a bag, sling or net) to bring food home, not a weapon.</li>
+<li><strong>Against the movie myth.</strong> She mocks the film scene where the Ape Man's bone weapon is flung into the sky and becomes a spaceship (the scene matches L20's <em>2001: A Space Odyssey</em> case study). That's the story of sticks, spears and swords she refuses to tell.</li>
+<li><strong>Who counts as human.</strong> When culture is defined by weapons and killing, a woman seems "defective" or not human. In the carrier bag story she's "a human being after all."</li>
+<li><strong>The "killer story."</strong> The Hero story is "the killer story," and it may be ending. Since we're all part of it, we need the other story, the <strong>life story</strong>.</li>
+<li><strong>The novel as a bag.</strong> Against the "arrow" shape of narrative (start here, hit the target) and the rule that stories are about conflict, the novel can be a <strong>sack or medicine bundle</strong> that holds things in relation. Conflict is one element, but the point is <strong>continuing process</strong>.</li>
+<li><strong>Technology itself.</strong> If science fiction is the mythology of modern technology, its myth is the <strong>Techno-Heroic</strong>: Promethean triumph, then tragedy (apocalypse). Redefine science and technology as a <strong>cultural carrier bag rather than a weapon of domination</strong>, and SF becomes less mythic and more realistic.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Le Guin is the course's main <strong>narratives</strong> alternative. Spear/Hero means linear, conquering, conflict-driven, one protagonist. Carrier bag means gathering, holding, care, many people, ongoing process. Use her against Andreessen's "Hero's Journey" and "we are conquerors," against the Silicon Valley founder myth (Week 9), and with "Hail the Maintainers" (carrier bag work is maintenance work). Week 10 brings the carrier bag back as what tech culture devalues.</p></div>
+
+<h2 id="andreessen">Reading · Marc Andreessen, "The Techno-Optimist Manifesto" (a16z, Oct 16, 2023) · required for L20</h2>
+<p><strong>What it is:</strong> a manifesto by the co-founder of the venture capital firm Andreessen Horowitz (Fang notes he earlier gave us the Netscape browser) written as a creed of "We believe…" statements. Read it as a <strong>primary source</strong>: a narrative about the future, from a particular position, that does work in the world.</p>
+<h4>The structure of the argument</h4>
+<ul>
+<li><strong>Lies vs. truth.</strong> "We are being lied to" that technology takes jobs, raises inequality and ruins the environment. The truth, he says, is that civilization is built on technology, which is humanity's greatest achievement. Prometheus, Frankenstein, Oppenheimer and Terminator are cast as the pessimistic myths.</li>
+<li><strong>Growth.</strong> "We believe growth is progress." Societies "grow or die," like sharks. Technology is the only perpetual source of growth, and no material problem can't be solved with more technology (the Green Revolution, the Internet, vaccines).</li>
+<li><strong>Markets.</strong> Free markets as a "discovery machine" (Hayek). Creators capture only about 2% of tech's value (Nordhaus), so he calls innovation a form of philanthropy. Technology raises wages. A universal basic income would turn people into "zoo animals."</li>
+<li><strong>The techno-capital machine and accelerationism</strong> (Nick Land, Kurzweil's Law of Accelerating Returns): drive the upward spiral forever.</li>
+<li><strong>Intelligence and energy.</strong> AI is a universal problem solver. Any deceleration of AI that costs lives is "a form of murder." Nuclear fission and fusion for unlimited clean energy.</li>
+<li><strong>Abundance.</strong> Make everything as cheap as pencils. The planet could hold 50 billion people or more, then other planets.</li>
+<li><strong>"Not Utopia, but close enough."</strong> He claims Sowell's "constrained vision."</li>
+<li><strong>Becoming technological supermen.</strong> The <strong>Hero's Journey</strong>, conquering dragons and bringing home the spoils. "We are not victims, we are conquerors." "We are the apex predator." It paraphrases "a manifesto of a different time and place" that calls technology "a violent assault" on the unknown. Filippo Tommaso Marinetti is on its patron-saints list.</li>
+<li><strong>Values.</strong> Ambition, aggression, merit, competition, risk. Technology is "universalist" and doesn't care about your race or gender. America should be technologically, and so militarily, strong.</li>
+<li><strong>The Enemy.</strong> Bad ideas: "existential risk," "sustainability," ESG, "social responsibility," "trust and safety," "tech ethics," "risk management," de-growth, the <strong>Precautionary Principle</strong> (which he calls immoral), bureaucracy, the ivory tower and experts, and Nietzsche's "Last Man."</li>
+<li><strong>Patron saints:</strong> a long list from Adam Smith and Hayek to Nick Land and Marinetti, given "in lieu of detailed endnotes."</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Andreessen is a textbook <strong>narrative template</strong>: the Techno-Heroic spear story Le Guin describes, told literally as a Hero's Journey of conquest. Apply the toolkit's narrative questions. <strong>Whose story?</strong> (a VC's). <strong>What does it naturalize?</strong> (growth, markets and acceleration as inevitable). <strong>What does it crowd out?</strong> (labor, maintenance, care, ethics, environment). It's also <strong>technologically determinist</strong> (L20 takeaway) and <strong>performative</strong>: a VC's future-talk helps steer investment. It returns in Week 9. Fang quotes its "Our enemy is deceleration" line and its claim that technologically strong democracies "safeguard liberty and peace," and L23–24 show his "software is eating the world."</p></div>
+
+<h2 id="l21">L21 · Automation and Labor (10/16)</h2>
+<p>The deck opens with recent headlines about AI and jobs (Fortune, NYT, The Atlantic, 2025–26). The slide text gives only the sources.</p>
+<p><strong>Purpose:</strong> review common narratives about automation's past and future effects on labor; ask what's at stake; look at the history of machines and labor in the industrial revolution and the 20th century; understand labor and automation as <strong>social relations</strong>, not just bundles of things, tasks and skills; view automated machinery as a kind of <strong>capital</strong>; and ask how this history bears on AI automation today.</p>
+
+<h3>1. Two competing narratives, and "it depends"</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Optimistic narrative</th><th>Pessimistic narrative</th></tr></thead><tbody>
+<tr><td>Automation creates <strong>abundance</strong> and general prosperity (compare Andreessen)</td><td data-label="Pessimistic">Automation causes <strong>unemployment</strong>, depressed wages and inequality</td></tr>
+</tbody></table></div>
+<p>The real answer is "it depends," on questions like these: Does it cause unemployment or more employment? Does it eliminate job categories or create new ones? Does it raise or lower wages, and the <strong>labor share</strong> of income? Does it <strong>deskill</strong> or create skills? Does it make work easier or harder, longer or shorter? Does it empower or disempower workers, and which workers face which impacts? How does it change the meaning of labor? (Slides cite Brynjolfsson et al., Nov 2025, plus Guardian and New Yorker pieces from 2026.)</p>
+<p><strong>Exposure and expertise</strong> (Autor &amp; Thompson, Digitalist Papers): jobs are <strong>bundles of tasks</strong>. The example is accountants vs. inventory clerks. Outcomes depend on which tasks get automated (expert or non-expert) and how <strong>elastic</strong> demand for the product is.</p>
+
+<h3>2. Automation inside a social organization of production</h3>
+<p>Automation should be understood within a social organization of production defined by <strong>labor and capital</strong>, an <strong>advanced division of labor</strong>, and <strong>private property</strong> relations (who owns the machines?). Following <strong>Karl Marx and David Noble</strong>, automation does two things: it <strong>substitutes capital for labor</strong>, and it <strong>displaces control over the work process</strong>.</p>
+<p><strong>Labor</strong> (HCE toolkit) is the socially organized use of human bodies and lifetime to reproduce the material conditions of human life. Asking about labor shows production processes and working conditions, and how labor is differently valued, exploited and structured.</p>
+
+<h3>3. History: the Machinery Question</h3>
+<ul><li>Images: Fritz Lang's <em>Metropolis</em> (1927) and Chaplin's <em>Modern Times</em> (1936).</li>
+<li><strong>Gaspard de Prony's logarithm project</strong> (via historian Lorraine Daston) and <strong>Babbage's Difference Engine</strong>, captioned "an engine in place of the computer" (via Simon Schaffer). In that phrase the "computer" is a person who calculates, so the machine is replacing a worker. Crawford (Week 9) explains Babbage's view of the factory as a calculating machine.</li>
+<li><strong>In the 19th century</strong>, the ratio of capital to labor rose. Control of the machine was removed from the operator. <strong>Deskilling</strong> homogenized and expanded the workforce (women and children). Wages fell, the workday lengthened and work intensified.</li>
+<li><strong>Marx</strong> (slide quote): machinery is "the most powerful weapon for suppressing strikes." He says one could write a history of post-1830 inventions made to arm capital against workers.</li>
+<li><strong>Effects list (slide 29):</strong> longer hours; more intense work (speed, rhythm, hazard); lower wages; loss of control over the work process; deskilling and cycles of unemployment; extension of the wage relation; discipline and surveillance of labor; and also <strong>unprecedented economic growth</strong>.</li>
+<li>Present-day echoes: a Harvard Business Review piece (Feb 2026) and a "Blood in the Machine" post about office workers "turning against" (the slide's link is cut off there). The <strong>Luddites</strong> are a key term.</li></ul>
+
+<h3>4. The 20th century and the productivity puzzle</h3>
+<ul><li><strong>Scientific management</strong> (Taylor) is a key case study (see Noble and Crawford).</li>
+<li><strong>Solow's productivity paradox:</strong> "you can see the computer age everywhere but in the productivity statistics."</li>
+<li><strong>Decline in labor unions' bargaining power.</strong></li>
+<li><strong>Baumol's cost disease:</strong> the slide describes the <strong>service industry</strong> as "technologically stagnant," meaning hard to make more productive with machines. (General background, not on the slide: in Baumol's account, that makes services relatively more expensive over time.)</li></ul>
+
+<div class="card"><span class="label">L21 takeaways</span><ul>
+<li>Firms have several strategies for turning AI into profit, but ultimately they rely on the expectation that it will dramatically raise <strong>labor productivity</strong> and so economic growth.</li>
+<li>That's the context for narratives about AI and the future of work, especially <strong>mass-unemployment</strong> narratives, which shape public perception and what action seems called for.</li>
+<li><strong>Automation is not just a kind of machine</strong>, but a sociotechnical process and <strong>relationship between workers, capitalists and machines</strong>.</li>
+<li>We understand it better by viewing automation as <strong>a kind of capital</strong> that structures this relationship, starting from the industrial revolution's precedents.</li></ul>
+<p><strong>Tools:</strong> labor, narratives, power, co-production. <strong>Terms:</strong> automation, labor productivity, Luddites, technology as capital, service industry. <strong>Case studies:</strong> the Machinery Question, Babbage's Difference Engine, scientific management, Baumol's cost disease.</p></div>
+
+<h2 id="noble">Reading · David F. Noble, "Social Choice in Machine Design: The Case of Automatically Controlled Machine Tools" · required for L21</h2>
+<p><strong>What it is:</strong> a classic history-of-technology case study (reprinted in MacKenzie &amp; Wajcman, <em>The Social Shaping of Technology</em>). Why did machine-tool automation take the form of <strong>numerical control (N/C)</strong> rather than <strong>record-playback</strong>? The <strong>technological determinist</strong> says N/C simply led to industrial concentration and managerial control. Noble asks whether that's a coincidence, given that N/C was developed under management in large firms.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th></th><th>Record-playback (GE, Gisholt, 1946–47)</th><th>Numerical control (Parsons, MIT, 1949–52)</th></tr></thead><tbody>
+<tr><td>How a tape is made</td><td data-label="Record-playback">A machinist makes the first part and the machine records his motions, then plays them back.</td><td data-label="Numerical control">Blueprint, then math, then thousands of coded instructions written by programmers on computers.</td></tr>
+<tr><td>Source of the skill</td><td data-label="Record-playback">The machinist. It's a "multiplier of skill."</td><td data-label="Numerical control">The office. It "formally circumvents" the machinist as the source of the intelligence of production.</td></tr>
+<tr><td>Who controls the work</td><td data-label="Record-playback">The shop floor keeps control of feeds, speeds and output.</td><td data-label="Numerical control">Management. GE called it a "management system."</td></tr>
+<tr><td>Fate</td><td data-label="Record-playback">Shelved and never marketed to small shops, though technically as reliable</td><td data-label="Numerical control">Became the industry standard</td></tr>
+</tbody></table></div>
+<h4>Two kinds of social choice</h4>
+<ul>
+<li><strong>Horizontal relations (between firms).</strong> The <strong>Air Force</strong> funded N/C (at least $62 million, 1949–59), bought over 100 machines for contractors, and so <strong>created the market</strong>. It imposed specs (five-axis machining) where cost to the user didn't matter. It pushed the complex <strong>APT</strong> programming language (Douglas Ross, MIT) as the standard, which suppressed simpler alternatives and made small shops (83% of the industry in 1971) dependent on big computers and expert programmers. The design served the Air Force and large aircraft firms at smaller competitors' expense.</li>
+<li><strong>Vertical relations (labor vs. management).</strong> Machine shops were bastions of skilled labor and <strong>"pacing"</strong> (Taylor's "soldiering"). Taylor tried to move skill "from the hands of machinists to the handbooks of management." Peter Drucker called automation a logical extension of Taylor's scientific management. Parsons didn't tell his union about N/C. GE's project followed its biggest strike (1946). A 1946 Fortune article, "Machines Without Men," praised machines that never demand higher wages.</li>
+</ul>
+<h4>The decisive evidence</h4>
+<ul>
+<li>At record-playback demos, one manager said: "Give us something that will do what we say, not what we do."</li>
+<li>A GE engineer: with N/C, managers can "sit in their offices," write down what they want, and say "do it," with no need to argue. Another: N/C shifts control of feeds, speeds and output to management, "and why shouldn't we have it?"</li>
+<li>N/C also offered "tape time" for setting pay rates, "button-pushers" instead of skilled machinists, an end to pacing, and even Cold War security (blueprints off the floor).</li>
+<li><strong>The ideology of control.</strong> Engineers' <strong>distrust of human agency</strong>, treating human judgment as "human error," mirrors <strong>capital's distrust of labor</strong>. N/C was also a symbol of the computer age to MIT designers, and record-playback looked "quaint." Noble adds that engineers "always confuse the present and the future."</li>
+</ul>
+<h4>Reality on the shop floor</h4>
+<p>Intentions aren't outcomes. N/C machines don't run themselves. Unions contested pay grades, and managers who put unskilled people on the expensive machines quickly upgraded them. <strong>The intelligence of production remains with the workforce.</strong> A footnote adds that automation is driven not only by profit but by the <strong>ideology of automation</strong> itself, a faith that replacing labor with capital is always good.</p>
+<div class="card key"><span class="label">Exam use</span><p>Noble is the course's clearest case that <strong>design reflects power</strong> (Winner, Week 1) and that technology is <strong>co-produced</strong> with social relations, not determined by technical logic. Course Review Guide question: two reasons N/C was preferred, and by whom. (1) The Air Force's performance specs and subsidy, plus large firms chasing military contracts. (2) Management's desire for control over machinists, including ending pacing and deskilling. Engineers' love of the "automatic factory" is a third. Tools: <strong>labor, power, agency, co-production</strong>. It pairs with L21 (technology as capital, displacing control), Crawford (Taylor, Babbage, "the rate," Week 9) and Eubanks (distrust of human judgment).</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Narrative</dt><dd>A story in time that expresses and explains what matters: who we are, how the world works, what must be done, which futures are possible. It's descriptive, directive and selective.</dd>
+<dt>Futuring</dt><dd>Practices that imagine or shape the future, from speculative fiction to forecasting, VC, engineering and activism. All futuring is a kind of fiction.</dd>
+<dt>Narrative template</dt><dd>A reusable story pattern "everyone" knows, pressed onto reality like a cookie cutter (1984; "AI is coming for us").</dd>
+<dt>Utopia / dystopia</dt><dd>Ideal vs. nightmare futures. 1984 is the dystopian template for surveillance.</dd>
+<dt>Afrofuturism</dt><dd>Listed as an L19 key term (an alternative futuring tradition). The slide text gives no detail.</dd>
+<dt>Existential risk / longtermism</dt><dd>L20 terms for AI futures framed around human extinction and the far future. Andreessen lists "existential risk" among his enemies.</dd>
+<dt>Transhumanism</dt><dd>The template of transcending human limits by merging with machines (longevity, immortality, transcendence, space travel).</dd>
+<dt>Cyborg (Haraway)</dt><dd>A human-machine figure, the "illegitimate offspring" of militarism and capitalism that can be unfaithful to its origins.</dd>
+<dt>Carrier bag vs. spear</dt><dd>Le Guin's container story (gathering, holding, process, many people) vs. the Hero's killer story (conquest, conflict, one protagonist).</dd>
+<dt>Techno-optimism / accelerationism</dt><dd>Andreessen's creed: growth, markets and technology solve every material problem, so speed them up.</dd>
+<dt>Automation</dt><dd>Per L21, not just a machine but a social relationship among workers, capitalists and machines.</dd>
+<dt>Technology as capital</dt><dd>Machines as owned capital that replaces labor and moves control of the work process to owners.</dd>
+<dt>Labor productivity</dt><dd>Output per worker. AI investment rests on expecting it to jump. Solow's paradox says computers didn't show up in it.</dd>
+<dt>Deskilling</dt><dd>Breaking skilled work into simple tasks so cheaper, more replaceable workers can do it.</dd>
+<dt>Luddites</dt><dd>19th-century workers who resisted machinery. An L21 key term, invoked again in today's AI backlash.</dd>
+<dt>Machinery Question</dt><dd>The 19th-century debate over machinery's effects on workers (wages, hours, control). An L21 case study.</dd>
+<dt>Baumol's cost disease</dt><dd>L21 case study: the service industry as "technologically stagnant," a limit on productivity gains from automation.</dd>
+<dt>Numerical control vs. record-playback</dt><dd>Noble's case: office-programmed automation (management control) vs. machinist-recorded automation (shop-floor control).</dd>
+<dt>Pacing / soldiering</dt><dd>Workers controlling their own pace of output. Taylorism and N/C tried to eliminate it.</dd>
+<dt>Ideology of control</dt><dd>Noble's term for engineers treating human judgment as "human error." It mirrors capital's distrust of labor.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 1 (Winner):</strong> Noble is Winner's argument at full length. Machine design settles political questions about who controls work.</li>
+<li><strong>Week 6 (Porter, Foucault):</strong> the distrust of human judgment behind N/C matches mechanical objectivity and disciplinary surveillance of workers.</li>
+<li><strong>Week 7:</strong> prediction and risk assessment are futuring that preempts (L19). Eubanks's screeners deferring to the score parallel machinists losing control to the tape.</li>
+<li><strong>Week 9 (Silicon Valley):</strong> the standard SV story is a narrative template ("up and to the right," the garage founder). Andreessen reappears. Vinsel &amp; Russell's maintainers are Le Guin's carrier bag in practice. Crawford continues Babbage, Taylor and Ford. Fang shows the techno-optimist and "Hero" rhetoric applied to military tech.</li>
+<li><strong>Week 10 (Tech Workplace):</strong> L25 lists "the carrier bag story" as what disruptive tech culture devalues.</li>
+<li><strong>Weeks 11–13:</strong> environment (Andreessen's energy claims vs. data centers), AI ethics (Andreessen calls "tech ethics" an enemy), and data from below (whose future, whose narrative).</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What is a "narrative template"? Give the main L19 example and say what it does.
+<details><summary>Answer</summary>A standard, reusable story pattern everyone knows, pressed onto reality like a cookie cutter. Orwell's 1984 is the dystopian template ("Big Brother," "Orwellian," "thought police"). It gives instant cultural shorthand for surveillance, but it also shapes what we notice and leaves other stories out.</details></li>
+<li>L19 says futuring is done "to impose order and control" or "to open up imagination." Give two practices for each.
+<details><summary>Answer</summary>Order and control: forecasting, risk assessment and predictive analytics, steering or preempting outcomes, VC and futures markets. Opening imagination: speculative fiction (Black Mirror, Diana's onlife world) that sensitizes, envisions and makes the future "real enough" to take seriously, plus art and social action.</details></li>
+<li>How does Hildebrandt's "Diana's onlife world" count as futuring, according to the slides?
+<details><summary>Answer</summary>It's speculative futuring. An imagined day (Diana waking to an alarm tuned to her mild winter depression) in a world of pre-emptive smart technologies "one step ahead of us." Its purpose isn't to predict but to sensitize, clarify and set readers into action.</details></li>
+<li>Name the three AI narrative templates in L20, and say what L20 claims these narratives have in common.
+<details><summary>Answer</summary>AI controls, enslaves or replaces us; we fuse with AI; AI becomes our companion. They're stories about what's human and what threatens it, shaped by science fiction and transhumanism, and they're technologically determinist. Asking what they leave out (gender, class, labor) shows who they serve.</details></li>
+<li>Contrast Le Guin's spear/Hero narrative with her carrier bag narrative, and explain how Andreessen fits the first.
+<details><summary>Answer</summary>The spear story is linear, built on conflict and killing, and centered on one Hero who presses everyone else into his tale. The carrier bag story is about gathering and holding, care, many people, and continuing process (the "life story"). Andreessen literally invokes the Hero's Journey, "we are conquerors," "apex predator," and technology as a "violent assault" on the unknown. That's the Techno-Heroic myth Le Guin critiques.</details></li>
+<li>What does L21 mean by viewing automation as "a kind of capital" and a "social relationship"?
+<details><summary>Answer</summary>Machines are owned property that substitute capital for labor and move control of the work process from workers to owners. Whether automation brings abundance or unemployment depends on these relations (who owns the machines, the division of labor, bargaining power), not on the technology alone. In the 19th century it brought deskilling, lower wages, longer and more intense work, and surveillance, alongside growth.</details></li>
+<li>Give two reasons numerical control was preferred to record-playback, and by whom.
+<details><summary>Answer</summary>The Air Force and large aircraft firms: N/C met five-axis performance specs and came with huge subsidies and a guaranteed market. Management: N/C moved control of the machine from machinists to the office, ending pacing and allowing "button-pushers" and "tape time." Engineers also saw N/C as the modern symbol of the automatic factory and record-playback as quaint.</details></li>
+<li>Did N/C actually deskill machinists? What's Noble's point?
+<details><summary>Answer</summary>Not as planned. The machines didn't run themselves, unions contested pay grades, and firms had to keep skilled people on expensive machines. The intelligence of production stayed with the workforce. His point is that intentions shape technology's design, but reality can't be read off those intentions.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 8 - Data/AI Futures), the L19–L21 slide decks, the Course Review Guide's Week 8 section, and the required readings (Le Guin; Andreessen; Noble). Hildebrandt's "Diana's OnLife World" wasn't available and is summarized only from the L19 slides. Summaries are paraphrased. Optional readings (Khatchadourian; Braverman) aren't covered. Image-only slides are named but not described.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

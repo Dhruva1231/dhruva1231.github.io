@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 5 TL;DR: Privacy</title>
+<meta name="description" content="Lectures 11–12 (Mon 9/21, Wed 9/23) and the required readings. Midterm 1 was Thu 9/24 and there was no class Fri 9/25. This week came after the Midterm 1 range and is the first of the Midterm 2 focus ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 5 TL;DR: Privacy</h1>
+<p class="sub">Lectures 11–12 (Mon 9/21, Wed 9/23) and the required readings. Midterm 1 was Thu 9/24 and there was no class Fri 9/25. This week came after the Midterm 1 range and is the first of the Midterm 2 focus weeks (Midterm 2 covered weeks 1–9, weighted to 5–9). It's on the final.</p>
+<p class="meta">Sources: L11 and L12 slides (bCourses schedule), Pressly "Introduction," <em>The Right to Oblivion: Privacy and the Good Life</em> (Harvard UP, 2024, pp. 1–18), and the Course Review Guide. Not available locally: Malkin, "Contextual Integrity, Explained" (its section is built from the slides). Skipped: Mozilla on period and pregnancy tracking apps (optional, L12). Several L11 history slides are image-only, so only their titles are summarized.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l11">L11 · Privacy Foundations</a></li>
+<li><a href="#malkin">Reading · Malkin, "Contextual Integrity, Explained"</a></li>
+<li><a href="#l12">L12 · Privacy in the World</a></li>
+<li><a href="#pressly">Reading · Pressly, <em>The Right to Oblivion</em>, Introduction</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Privacy <strong>isn't one natural thing</strong>. It's a jumble of ideas, and its U.S. legal form comes from a <strong>specific time and place: the 1970s</strong>, built around fear of big government. That paradigm rests on <strong>individual control</strong>: notice and consent, <strong>FIPs</strong> and protecting <strong>PII</strong>. It helps only a little in the datafied world, where harm is <strong>collective</strong>, comes from <strong>context shifts</strong> and <strong>inferences</strong>, and involves power, vulnerability and dignity. <strong>Contextual integrity</strong> asks whether data flows fit the norms of their context. <strong>Pressly</strong> goes further: privacy's value is protecting what shouldn't become information <strong>at all</strong>.</p></div>
+<ul>
+<li><strong>L11:</strong> what privacy can mean, how 1970s U.S. law (FIPs, the Privacy Act, sectoral rules) defined it, technical fixes (de-identification, differential privacy), and the limits of that inherited paradigm.</li>
+<li><strong>Malkin:</strong> contextual integrity explained. Privacy is about <strong>appropriate flows</strong> of information within a context, not secrecy. (Summarized from the slides.)</li>
+<li><strong>L12:</strong> terms of service and their limits, three cases (Havasupai blood samples, Crisis Text Line, TSA body scanners), contextual integrity, and why "just change the regulations" isn't enough.</li>
+<li><strong>Pressly:</strong> the "ideology of information" assumes all of life can be turned into data. Privacy protects <strong>oblivion</strong>, the part of life that is never made into information.</li>
+</ul>
+
+<h2 id="l11">L11 · Privacy Foundations (Mon 9/21)</h2>
+<p>The lecture opens with Arne Svenson's photo series "Neighbors" (2012), photos of people inside their homes, taken from across the street.</p>
+
+<h3>1. Privacy is not one simple, natural thing</h3>
+<p>Privacy has meant many things: freedom of thought and speech, control over your body, solitude in your home, control over personal information, the right to be forgotten, freedom from surveillance, protection of your reputation, and protection from searches (partly from Solove, "A Concept in Disarray," 2008).</p>
+<p><strong>Purpose:</strong> see how the 19th- and 20th-century foundations were laid (legal practice, what isn't regulated, technical approaches), how the 1970s paradigm solved 20th-century problems, and what it doesn't solve.</p>
+
+<h3>2. A short U.S. timeline</h3>
+<ul>
+<li>Bill of Rights (1791), including the Fourth Amendment on searches.</li>
+<li>A mid-19th-century "information society" of "respectable citizens," and Louis Brandeis's article "The Right to Privacy" (1890).</li>
+<li>The early 20th-century administrative state and liberal individualism.</li>
+<li>1960s–70s: social movements, J. Edgar Hoover's FBI and <strong>COINTELPRO</strong> spying on the Civil Rights Movement, and Watergate. The fear was <strong>government overreach</strong>.</li>
+</ul>
+
+<h3>3. The government's response (the 1970s paradigm)</h3>
+<ul>
+<li>Fair Credit Reporting Act (1970), the report "Records, Computers, and the Rights of Citizens" (1973), and the <strong>Privacy Act (1974)</strong>, which applies FIPs to the federal government.</li>
+<li><strong>Sectoral regulation:</strong> separate laws for separate sectors, such as FERPA (education, 1974) and HIPAA (health, 1996).</li>
+<li>The <strong>FTC</strong> enforces consumer privacy, but there's <strong>no general data privacy law for U.S. businesses</strong>. It's <strong>self-regulation</strong> or "regulation by enforcement."</li>
+</ul>
+<div class="card key"><span class="label">FIPs / FIPPs (Fair Information Practices, early 1970s)</span>
+<ul>
+<li><strong>Notice/awareness:</strong> no secret record systems.</li>
+<li><strong>Choice/consent:</strong> no reuse for other purposes without consent.</li>
+<li><strong>Access/participation:</strong> a way to see and correct your records.</li>
+<li><strong>Integrity/security.</strong></li>
+<li><strong>Enforcement/redress.</strong></li>
+</ul>
+<p>The slide boils these down to three: <strong>individual consent, security, enforcement</strong>. FIPs show up across laws and guidelines; UC Berkeley has its own FIPPs plan.</p></div>
+
+<h3>4. PII</h3>
+<p><strong>Personally identifiable information</strong> (NIST, 2010): information that can distinguish or trace a person's identity (name, SSN, date and place of birth, mother's maiden name, biometrics), plus information linked or linkable to them (medical, educational, financial, employment). It's <strong>narrower</strong> than the EU GDPR's "personal data."</p>
+
+<h3>5. Technical contributions</h3>
+<ul>
+<li><strong>De-identification isn't foolproof.</strong> Latanya Sweeney (2002) showed that <strong>87%</strong> of Americans can be uniquely identified by <strong>zip code, date of birth and gender</strong>. The Netflix Prize data (2006–07) was re-identified too. Merging datasets enables <strong>re-identification</strong>.</li>
+<li><strong>Differential privacy</strong> (Dwork and others, 2000s on) treats privacy loss as something you can measure mathematically. Adding calibrated <strong>noise</strong> blocks re-identification without ruining the analysis. It was used in the <strong>2020 Census</strong> and in ML training.</li>
+</ul>
+
+<h3>6. Limits of the inherited paradigm</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>The 1970s paradigm focuses on...</th><th>...but the datafied world also involves</th></tr></thead><tbody>
+<tr><td>Individual PII</td><td data-label="Also involves">Collective impacts</td></tr>
+<tr><td>Self-management decisions at sign-up</td><td data-label="Also involves">Cumulative effects over time, beyond any one moment</td></tr>
+<tr><td>Controlling how existing information moves</td><td data-label="Also involves">Whether information should be created at all</td></tr>
+<tr><td>What's legal</td><td data-label="Also involves">What's ethical</td></tr>
+<tr><td>Big, bad government (the 1970s narrative)</td><td data-label="Also involves">Data capitalism, ML training data, algorithmic judgments, cheap surveillance, data moving beyond its context</td></tr>
+</tbody></table></div>
+<p>Privacy is <strong>sociotechnical</strong> and works as a <strong>diagnostic</strong>: what you think privacy is tells you what you think about society. Does it have to be this way? No, it's contingent, but alternatives are hard to reach.</p>
+
+<div class="card"><span class="label">L11 takeaways</span><ul>
+<li>Privacy is not "natural." Many things have been jumbled into it. It's codified by law that <strong>co-produces</strong> technologies, and its current form comes from 1970s U.S.</li>
+<li>Regulation of privacy is very limited.</li>
+<li>Know the standard best practices: FIPs, protecting PII, not counting on simple de-identification. Remember they come from 1970s concerns. Know a little about technical advances.</li>
+<li>Ask how much these rules actually help with your own concerns in the datafied world.</li></ul>
+<p><strong>Tools:</strong> sociotechnical systems, narratives, power. <strong>Terms:</strong> Privacy Act (1974), Federal Trade Commission (FTC), sectoral regulation, self-regulation, FIPs/FIPPs, individual consent, PII, data security, de-identification/re-identification, differential privacy. <strong>Case study:</strong> U.S. privacy regulations (1970s).</p></div>
+
+<h2 id="malkin">Reading · Nathan Malkin, "Contextual Integrity, Explained: A More Usable Privacy Definition" · required for L11</h2>
+<div class="card note"><span class="label">Not read directly</span><p>Not read directly: summarized from the lecture slides. The article wasn't in the course files, so this section uses L12's contextual integrity slides only. Check details against your own notes.</p></div>
+<p><strong>What it is:</strong> an explainer of <strong>contextual integrity</strong>, the privacy framework developed by Helen Nissenbaum (2004). The slides present it as an alternative to the individual-control (FIPs/PII) model.</p>
+<h4>Key ideas (from the slides)</h4>
+<ul>
+<li><strong>Privacy is about information flows</strong>, and specifically whether a flow is <strong>appropriate</strong>.</li>
+<li>Appropriateness is judged by whether the flow fits the <strong>expectations</strong> between people in <strong>relationships</strong> within a specific <strong>context</strong>. Each context (medicine, a crisis hotline, a research study) has an integrity that should be respected.</li>
+<li>It gives us language for <strong>what went wrong</strong>: a <strong>context shift</strong>, where data moves from the setting it was shared in to one that breaks the original norms. It also points to fixes: collect the least data possible and use it with respect.</li>
+<li>It raises a harder question too: should some things not be made into data at all? L12 asks whether contextual integrity is enough, since it takes the drive to datafy as given. Pressly pushes that critique further.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Contextual integrity is the course's main <strong>go-to privacy concept</strong>. Apply it by naming the original context, its norms and relationships, then the new flow, and saying whether the flow breaks those norms. Your Midterm 2 study handoff suggests using it on the Ring "Search Party" ad or the NYPD tracking story (Week 6). Contrast it with FIPs/PII (individual consent) and with Pressly (some data shouldn't exist).</p></div>
+
+<h2 id="l12">L12 · Privacy in the World (Wed 9/23)</h2>
+<p><strong>Purpose:</strong> the legacy of FIPs and PII in terms of service, and its limits; three cases; contextual integrity and its limits; the stakes; and whether it has to be this way.</p>
+
+<h3>1. Terms of service</h3>
+<ul>
+<li>ToS set up a <strong>legal relationship</strong>: you trade information for a service.</li>
+<li>Notice and consent put the burden on <strong>you</strong>. Choices are binary (<strong>opt-in/opt-out</strong>), and the design nudges you to opt in. Companies assume users won't read them.</li>
+</ul>
+
+<h3>2. Three case studies</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Case</th><th>The PII/FIPs view</th><th>What it misses</th></tr></thead><tbody>
+<tr><td><strong>Havasupai blood samples</strong> (samples retrieved from Arizona State University in 2010)</td><td data-label="PII view">Did the donors consent?</td><td data-label="Misses">Identity is <strong>collective and relational</strong>. It's about <strong>sovereignty</strong>, not just ownership, and about colonial relations. Expectations, relationships and context matter, not just a consent form.</td></tr>
+<tr><td><strong>Crisis Text Line</strong> (2022)</td><td data-label="PII view">People "chose" to share; data was anonymized; ML doesn't single anyone out</td><td data-label="Misses">It used trust from a <strong>caring relationship</strong>; consent came during a crisis; the data shifted context from personal trauma to customer-service AI; it became a commercial product without compensating the people it came from; the benefit went to others; it blurred nonprofit and for-profit.</td></tr>
+<tr><td><strong>TSA body scanners</strong></td><td data-label="PII view">A Privacy Impact Assessment was done; storage disabled; faces blurred; no other PII</td><td data-label="Misses">The issue is the <strong>body and dignity</strong>, not PII. The scanner sorts bodies as <strong>normal vs. abnormal</strong> using male and female bodies as the norm, and some people get flagged for extra screening. Power shapes who is seen as suspicious.</td></tr>
+</tbody></table></div>
+
+<h3>3. Contextual integrity</h3>
+<p>Helen Nissenbaum (2004): privacy is about <strong>appropriate data flows</strong> that match the expectations of people in relationships within specific contexts. See the Malkin section above.</p>
+
+<h3>4. Limits of individual control</h3>
+<ul>
+<li>The effects go beyond the person who consented, and companies have strong incentives to get consent quietly. Is the individual even the right unit?</li>
+<li>Harm happens even with <strong>non-identifiable data</strong> (metadata, inferences). Sources can be combined. Users are exhausted by choices. Data is reused beyond its context, including for ML/AI.</li>
+<li>Stakes beyond privacy: discrimination, manipulation, interference with decisions, dignity, sense of self.</li>
+<li>Privacy and exposure are <strong>unequal</strong> and tied up with power.</li>
+</ul>
+
+<h3>5. Five ways to think about privacy</h3>
+<ol>
+<li><strong>As a price</strong> (a business model).</li>
+<li><strong>As protecting PII</strong> (a narrow legal frame).</li>
+<li><strong>As diagnostic</strong> (what you think privacy is reveals what you think society is).</li>
+<li><strong>As co-produced</strong> (feedback loops between law and technology, e.g. the "reasonable expectation of privacy").</li>
+<li><strong>As situated, relational and contextual.</strong></li>
+</ol>
+<p>Privacy in <em>life</em> is about vulnerability, exposure, dignity and autonomy. <em>Law</em> codifies it through definitions and principles, and law is a key arena where privacy and technology <strong>co-produce</strong> each other.</p>
+
+<h3>6. Does it have to be this way?</h3>
+<p>No. The current approach was shaped by the late-20th-century U.S.: fear of government in the 1960s–70s, then cutbacks in regulatory power in the 1980s–90s. Alternatives exist but are hard to reach when you start from individual control and market exchange, without ideas of vulnerability, dignity or community. Bonus question: why isn't "just change the regulations" a great answer? (Hint from the takeaways: even recent laws are still built around PII and FIPs.)</p>
+
+<div class="card"><span class="label">L12 takeaways</span><ul>
+<li>FIPs and PII are only a starting place. Terms of service and privacy policies are today's go-to <em>legal</em> solutions, but they help in very limited ways.</li>
+<li>What matters more is <strong>what work is done with data</strong>. Data technologies stretch legal frameworks to their limit. Problems become visible mainly when <strong>expectations are violated</strong>. Power, vulnerability and dignity are at stake, not just privacy.</li>
+<li><strong>Expectations, relationships and contexts matter</strong>, but respecting them has to be thought through case by case. Some point to not making data at all. Even recent laws are still built around PII and FIPs.</li></ul>
+<p><strong>Tools:</strong> co-production, identity/positionality, power, vulnerability. <strong>Terms:</strong> terms of service, privacy policy, opt-in/opt-out, contextual integrity. <strong>Case studies:</strong> Havasupai blood samples, Crisis Text Line (2022), TSA body scanners.</p></div>
+
+<h2 id="pressly">Reading · Lowry Pressly, "Introduction," <em>The Right to Oblivion: Privacy and the Good Life</em> (Harvard UP, 2024, pp. 1–18) · required for L12</h2>
+<p><strong>What it is:</strong> a philosopher's introduction to a book arguing that we've misunderstood why privacy matters. He opens by saying we live in an age "blinded by information," and that a good life needs limits on what can be known.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>The main claim.</strong> Privacy isn't valuable mainly because it lets us <strong>control</strong> our information. It's valuable because it protects against that information being <strong>created in the first place</strong>.</li>
+<li><strong>The "ideology of information."</strong> The assumption that information exists naturally and that all of life can be translated into data. It serves surveillance states and companies. Pressly says even standard privacy defenses share it, including <strong>contextual integrity</strong>, which talks about information "flows" as if the information were already there. Privacy settings arrive "already too late."</li>
+<li><strong>How privacy became property.</strong> Drawing on Harcourt, he says that under neoliberalism privacy shifted from a value to a matter of costs and benefits, a preference you manage with settings and policies. Hence the focus on control and consent.</li>
+<li><strong>An old anxiety.</strong> Worries about privacy arrived with the camera and mass media in the 19th century. The age of information and the age of privacy anxiety go together.</li>
+<li><strong>Privacy is not secrecy.</strong> A secret is a definite fact someone knows and can keep (or use for blackmail). Privacy is destroyed once breached. Mixing them up gives us "privacy is only for people with something to hide." His reply: hiding is for those with something to hide, and privacy is something else.</li>
+<li><strong>Oblivion.</strong> Privacy protects and produces <strong>oblivion</strong>: a space with no fact of the matter, only ambiguity and possibility. Saying "that's private" asks others to stay <strong>oblivious</strong>. Historical "acts of oblivion" (the 1648 Peace of Westphalia) and the right to be forgotten share the root.</li>
+<li><strong>Respect as deliberate obliviousness.</strong> Overhearing neighbors argue through the wall is different from pressing your ear to it or writing it down. Respecting privacy means choosing not to turn someone into a store of information.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Pressly is the strongest critique of the <strong>individual-control</strong> paradigm. Use him when the question is whether some data <strong>shouldn't exist at all</strong> (L11's "controls movement, not creation" limit; L12's "some contexts point to not making data"). He also critiques contextual integrity for assuming information already exists, so set him against Malkin. Link him to the course's theme of <strong>datafication</strong> and to surveillance in Week 6.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Privacy Act (1974)</dt><dd>Applies the Fair Information Practices to U.S. federal government records.</dd>
+<dt>FIPs / FIPPs</dt><dd>Fair Information Practices: notice, choice/consent, access/correction, security, enforcement. Boiled down to consent, security and enforcement.</dd>
+<dt>FTC</dt><dd>Federal Trade Commission; enforces consumer privacy case by case ("regulation by enforcement").</dd>
+<dt>Sectoral regulation</dt><dd>Separate privacy laws for separate sectors (FERPA for education, HIPAA for health) instead of one general law.</dd>
+<dt>Self-regulation</dt><dd>Companies set their own privacy rules (privacy policies, ToS), with no general U.S. business privacy law.</dd>
+<dt>Individual consent / notice and consent</dt><dd>The model that puts the burden of protecting privacy on each user.</dd>
+<dt>PII</dt><dd>Information that can identify a person, directly or by linking. Narrower than GDPR's "personal data."</dd>
+<dt>De-identification / re-identification</dt><dd>Stripping identifiers from data; and recovering identities by combining datasets (Sweeney's zip + birth date + gender).</dd>
+<dt>Differential privacy</dt><dd>Adds calibrated noise so individuals can't be singled out, while aggregate analysis still works (2020 Census).</dd>
+<dt>Terms of service / privacy policy</dt><dd>The legal contract and disclosure that trade your information for a service.</dd>
+<dt>Opt-in / opt-out</dt><dd>Binary consent choices, usually designed to push users toward sharing.</dd>
+<dt>Contextual integrity</dt><dd>Nissenbaum: privacy means information flows that fit the norms of their context and relationships.</dd>
+<dt>Ideology of information (Pressly)</dt><dd>The assumption that all of life naturally exists as, or can become, information.</dd>
+<dt>Oblivion (Pressly)</dt><dd>The unknown that privacy protects: what is never made into information.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 2 (Making Personal Data):</strong> personal data is relational and collective, which explains the Havasupai case.</li>
+<li><strong>Week 4 (States and Populations):</strong> the state's record-keeping is what 1970s privacy law reacted to.</li>
+<li><strong>Week 6 (Surveillance):</strong> L13's narrative templates, differential exposure and data minimization (GDPR) pick up where privacy law runs out. The NYPD and Ring readings are good cases for contextual integrity.</li>
+<li><strong>Week 7 (Automated Decision-Making):</strong> Eubanks shows poor families exposed through their public-service data, a privacy harm that consent doesn't fix.</li>
+<li><strong>Week 8 (Hildebrandt):</strong> data profiles and inference in the "onlife" world stretch privacy further.</li>
+<li><strong>Weeks 12–13 (Ethics, Data from Below):</strong> codes of ethics and research ethics build on FIPs-style principles; data sovereignty echoes the Havasupai case.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What does L11 mean by saying privacy is "not natural"?
+<details><summary>Answer</summary>Privacy has meant many different things (bodily control, solitude, control of information, freedom from surveillance). Its current U.S. form was codified by law in a specific time and place (1970s), and that law co-produces technology.</details></li>
+<li>List the Fair Information Practices and the three the slide boils them down to.
+<details><summary>Answer</summary>Notice/awareness, choice/consent, access/participation, integrity/security, enforcement/redress. Boiled down to individual consent, security and enforcement.</details></li>
+<li>Why can't we count on de-identification? Give the Sweeney result.
+<details><summary>Answer</summary>Combining datasets re-identifies people. Sweeney found 87% of Americans are uniquely identified by zip code, date of birth and gender. The Netflix Prize data was also re-identified.</details></li>
+<li>Name three limits of the 1970s privacy paradigm.
+<details><summary>Answer</summary>It focuses on individual PII rather than collective impacts; on one-time consent rather than cumulative effects; on controlling existing data rather than preventing its creation; it equates legal with ethical; and it was built around fear of big government, not data capitalism.</details></li>
+<li>Use contextual integrity to explain what went wrong at Crisis Text Line.
+<details><summary>Answer</summary>Texts were shared in a context of crisis support, with norms of care and confidentiality. Using them to train a commercial customer-service product moved the data to a new context that broke those norms, even though it was "anonymized" and technically consented to.</details></li>
+<li>Why is the TSA scanner case not really about PII?
+<details><summary>Answer</summary>No PII was stored, yet the scanner judges bodies against male/female norms and flags "abnormal" ones for extra screening. The stakes are dignity, bodily norms and who gets treated as suspicious.</details></li>
+<li>What is Pressly's main claim, and how does it differ from the control model?
+<details><summary>Answer</summary>Privacy is valuable because it protects against information being created at all (oblivion), not because it lets us control information. The control model already assumes the data exists.</details></li>
+<li>How does Pressly distinguish privacy from secrecy?
+<details><summary>Answer</summary>A secret is a definite fact someone knows and can keep or use. Privacy protects a space with no fact of the matter, and it's destroyed once breached. Conflating them leads to "only people with something to hide need privacy."</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 5 - Privacy), the L11 and L12 slide decks, the Course Review Guide, and Pressly's Introduction. Malkin's article wasn't available, so its section is summarized from the lecture slides. Summaries are paraphrased. The optional Mozilla reading on period-tracking apps isn't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

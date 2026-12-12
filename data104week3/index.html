@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 3 TL;DR: Making Robust Knowledge</title>
+<meta name="description" content="Lectures 6–7 (Wed 9/9, Fri 9/11) and the required readings. There was no lecture Mon 9/7 (Labor Day). This week was in the Midterm 1 range (Thu 9/24) and in Midterm 2&#x27;s weeks 1–9 range, and it&#x27;s on th">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 3 TL;DR: Making Robust Knowledge</h1>
+<p class="sub">Lectures 6–7 (Wed 9/9, Fri 9/11) and the required readings. There was no lecture Mon 9/7 (Labor Day). This week was in the Midterm 1 range (Thu 9/24) and in Midterm 2's weeks 1–9 range, and it's on the final.</p>
+<p class="meta">Sources: L6 "Making Robust Knowledge" and L7 "Science in Society" slides (bCourses schedule), Kuhn The Structure of Scientific Revolutions (course selections: the opening of ch. II on paradigms and ch. XII "The Resolution of Revolutions"; the scan has some garbled lines), Collins &amp; Pinch "The Science of the Lambs" (ch. 6 of The Golem at Large, 2002). Skipped: Sismondo chs. 1–2 (optional).</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l6">L6 · Making Robust Knowledge (positivism, Popper, underdetermination, Kuhn)</a></li>
+<li><a href="#kuhn">Reading · Kuhn, The Structure of Scientific Revolutions</a></li>
+<li><a href="#l7">L7 · Science in Society (expertise, trust, socially robust knowledge)</a></li>
+<li><a href="#lambs">Reading · Collins &amp; Pinch, "The Science of the Lambs"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Data alone doesn't settle what we should believe. Theories are <strong>underdetermined</strong> by data, observation is <strong>theory-laden</strong>, and neither verification nor falsification describes how science actually works. Science still produces <strong>robust knowledge</strong>, because it's a <strong>collective, social activity</strong>: <strong>scientific communities</strong> working within <strong>paradigms</strong> test, judge and sometimes overturn knowledge (Kuhn). In public life, trust depends on <strong>socially robust knowledge</strong>: admitting <strong>uncertainty</strong>, communicating responsibly, and respecting <strong>local and lay expertise</strong>. The Cumbrian sheep farmers after Chernobyl show what happens when experts don't.</p></div>
+<ul>
+<li><strong>L6:</strong> how data becomes knowledge. Logical positivism, Popper's falsificationism and their limits (underdetermination, Duhem–Quine), then Kuhn's normal science, paradigms, crisis and community, with the Copernican Revolution as the case.</li>
+<li><strong>Kuhn:</strong> what a paradigm is, why scientists solve puzzles rather than test paradigms, why competing paradigms are <strong>incommensurable</strong>, and how communities get converted by persuasion rather than proof.</li>
+<li><strong>L7:</strong> science in society. What expertise is, judgment under uncertainty, the Aquila earthquake trial, the problem of legitimation vs. extension, the "scientization of politics," and socially robust knowledge.</li>
+<li><strong>Collins &amp; Pinch:</strong> British experts' overconfident, wrong advice on radioactive sheep after Chernobyl, the farmers' ignored expertise, and the collapse of trust.</li>
+</ul>
+
+<h2 id="l6">L6 · Making Robust Knowledge (9/9)</h2>
+<h3>1. The question: how does data get made into knowledge?</h3>
+<p>The lecture asks what makes scientific knowledge robust, using philosophy and history of science. It starts from the "classic scientific method" next to the <strong>data science lifecycle</strong>, and from the <strong>Copernican Revolution</strong>: Ptolemaic astronomy's epicycles vs. Copernican planetary orbits.</p>
+
+<h3>2. Two "logical" philosophies of robust knowledge</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Approach</th><th>Core claims</th><th>Implications and limits</th></tr></thead><tbody>
+<tr><td>Logical positivism (1920s–1960s)</td><td data-label="Claims">Everything starts from empirical data (or sense impressions). A theory = data + a logical structure to organize it.</td><td data-label="Implications">Scientists face data first and theory comes later. Theories get <strong>verified</strong> by experiment. It depends on <strong>induction</strong> from past data, which runs into the <strong>black swan problem</strong>. Its empiricism rests on unproven assumptions.</td></tr>
+<tr><td>Falsificationism (Karl Popper, 1934; 1930s–1970s)</td><td data-label="Claims">Theories <strong>can't be verified, but they can be falsified</strong>. A good theory is falsifiable, robust and bold (explains a lot, takes risks).</td><td data-label="Implications">Good scientists are skeptics who doubt everything. Progress toward truth comes gradually, by correcting error.</td></tr>
+</tbody></table></div>
+
+<h3>3. Limits of the logical approaches</h3>
+<ul>
+<li><strong>Scientists don't actually behave that way.</strong> There's far more tinkering. Max Planck: scientists don't change their minds; they die, and a new generation grows up.</li>
+<li><strong>Underdetermination of theories by data.</strong> Multiple competing theories can explain the same data, so the real problem is <strong>how to choose</strong> between them.</li>
+<li><strong>Duhem–Quine thesis.</strong> A hypothesis can't be tested in isolation. It's part of a network of theories and assumptions, so a failed test tells you something in the network is wrong, not which part.</li>
+</ul>
+<div class="card key"><span class="label">Why underdetermination matters (the slide's list)</span><ul>
+<li>Theories look more like <strong>tools</strong> than one-to-one statements about reality.</li>
+<li>Data may come with theoretical commitments mixed in: <strong>theory-ladenness of observation</strong> and the human work of "making" data (this links straight back to Week 2).</li>
+<li>Theories can change in ways that don't depend only on data, and they can be shaped by social and cultural factors, including our own.</li>
+<li>What we trust may be the <strong>institution of science and the community of scientists</strong>, more than any single scientific statement.</li></ul>
+<p><strong>Definition:</strong> data on its own underdetermines the theories we can use to make sense of it. Alternatives are possible, and the data may not be enough to decide what we should think at a given time.</p></div>
+
+<h3>4. Thomas Kuhn (1922–1996) and the post-1945 moment</h3>
+<p>Kuhn wrote after World War II, when science's social role and its ties to politics and power were in view. Scientists' public image was elevated, governments actively intervened in research and teaching (WWII and the Cold War), and science was reorganized for large collaborative research.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Kuhn concept</th><th>What the slides say</th></tr></thead><tbody>
+<tr><td>Normal science</td><td data-label="Meaning"><strong>Puzzle-solving within a framework that's given</strong>, taught through training.</td></tr>
+<tr><td>Paradigm</td><td data-label="Meaning">A model or <strong>exemplary solution</strong> showing how to solve puzzles. More broadly, a worldview or form of scientific life (Ptolemaic vs. Copernican paradigms).</td></tr>
+<tr><td>Revolution</td><td data-label="Meaning">Comes via <strong>crisis</strong>, ending in a <strong>paradigm shift</strong>.</td></tr>
+<tr><td>Scientific community</td><td data-label="Meaning">An <strong>institutionalized group of experts</strong> rather than lone geniuses. Science creates robust knowledge <em>because</em> it's a collective, human, social activity.</td></tr>
+</tbody></table></div>
+
+<h3>5. Implications of Kuhn</h3>
+<ul>
+<li><strong>Historical and social:</strong> scientists are embedded in communities, cultures and contexts. They make assumptions and hold authority. Ruptures are part of science. Science is <strong>intersubjectively tested</strong>, human and finite: it might have been different, and in other contexts it was. Humility about "we know the truth now" goes a long way. Science isn't free of human dynamics, politics and power, though we sometimes wish it were.</li>
+<li><strong>Philosophical:</strong> existing knowledge and expectations shape what data we look at and make, how we theorize it, and what we treat as a crisis vs. a fixable problem. There's <strong>no context-free method</strong> everyone shares. "Truth" isn't very useful for explaining the history of science (no one has direct access to it, and theories are tools).</li>
+<li><strong>Is this relativism? No.</strong> It's not "anything goes." <strong>The community arbitrates</strong> (e.g., through peer review).</li>
+</ul>
+
+<div class="card"><span class="label">L6 takeaways</span><ul>
+<li>Practice seeing science as a <strong>human and social activity</strong>, made by real people (not stick-figure scientists) and carried and judged by the <strong>scientific community</strong>.</li>
+<li>Conclusions about making knowledge: <strong>no simple relationship between data and theories</strong>, and our scientific picture of the world can change, sometimes radically.</li>
+<li>To understand how robust knowledge gets made, look beyond the data, at the social, intersubjective work of the community, and at both the <strong>content and the context</strong> of knowledge production.</li></ul>
+<p><strong>Tools:</strong> narratives, power. <strong>Terms:</strong> underdetermination, theory-dependence of observation, Thomas Kuhn, normal science, scientific community. <strong>Case study:</strong> the Copernican Revolution.</p></div>
+
+<h2 id="kuhn">Reading · Thomas Kuhn, The Structure of Scientific Revolutions (2nd ed., enlarged), selections · required for L6</h2>
+<p><strong>What it is:</strong> the classic history-and-philosophy-of-science book that introduced "paradigm" and "paradigm shift." The course selection is the opening of ch. II (where paradigms are defined) and ch. XII, "The Resolution of Revolutions" (how one paradigm replaces another).</p>
+<h4>What a paradigm is (ch. II)</h4>
+<ul>
+<li>Classic works such as Aristotle's <em>Physica</em>, Ptolemy's <em>Almagest</em>, Newton's <em>Principia</em> and <em>Opticks</em>, Franklin on electricity, Lavoisier's chemistry and Lyell's geology <strong>implicitly defined the legitimate problems and methods</strong> of a field for later generations.</li>
+<li>They shared two traits. They were <strong>unprecedented enough to attract an enduring group of adherents</strong> away from rival approaches, and <strong>open-ended enough to leave many problems</strong> for that group to solve. Achievements like this are paradigms.</li>
+<li>A paradigm bundles <strong>law, theory, application and instrumentation</strong> into accepted examples of practice that model a coherent research tradition. Studying them is what prepares students for <strong>membership in a scientific community</strong>.</li>
+</ul>
+<h4>How paradigms change (ch. XII)</h4>
+<ul>
+<li><strong>Normal scientists solve puzzles; they don't test paradigms.</strong> Like a chess player trying moves, they test only their own attempts, not the rules of the game. Paradigm-testing happens only after <strong>persistent failure produces a crisis</strong>, and only once a <strong>rival candidate</strong> exists.</li>
+<li><strong>Against verification and falsification.</strong> There's no neutral observation language, so you can't compare a theory against all possible alternatives. Anomalies aren't the same as falsifications. Kuhn doubts true falsifying experiences exist, since every theory has unsolved puzzles. If every misfit counted, all theories would be rejected all the time. What makes sense is asking which of <strong>two actual competing theories</strong> fits better (Lavoisier vs. Priestley).</li>
+<li><strong>Incommensurability</strong> has three parts. (1) Rival camps disagree about <strong>which problems</strong> a theory must solve and what counts as science (Newton's theory dropped the question of what causes gravity). (2) Old terms get used in new relationships, so camps <strong>talk past each other</strong> (critics who said space can't be "curved," or that Copernicus was mad to move the earth). (3) Most deeply, they <strong>practice in different worlds</strong> and see different things when looking at the same place. So the switch can't happen step by step through logic and neutral evidence. Like a <strong>gestalt switch</strong>, it happens all at once or not at all.</li>
+<li><strong>Conversion, not proof.</strong> Copernicanism won few converts for almost a century, and Newton's work was resisted on the Continent for over half a century. Priestley never accepted oxygen. Kuhn cites Planck's remark that new truths win when opponents die out. But lifelong resistance <strong>isn't unscientific</strong>: the same confidence in the old paradigm is what makes normal science possible.</li>
+<li><strong>What persuades:</strong> claims to solve the crisis problems (Copernicus on the calendar, Newton uniting earthly and celestial mechanics, Lavoisier, Einstein), better <strong>quantitative precision</strong> (Kepler's tables), <strong>predicting unexpected phenomena</strong> (the phases of Venus, Fresnel's white spot), and <strong>aesthetic appeal</strong> ("neater," "simpler"). Personal factors play a part too (Kepler's sun worship, an author's reputation).</li>
+<li><strong>A bet on the future.</strong> Early on, a new paradigm often isn't better even at the crisis (Copernicus's theory wasn't initially more accurate than Ptolemy's). Choosing it rests on <strong>future promise rather than past achievement</strong>, and Kuhn says that early choice can only be made on faith. Change happens as a <strong>gradual shift in the distribution of professional allegiances</strong>. There's no point where holding out becomes illogical, though someone who resists after the whole field has converted has effectively stopped being a scientist.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Kuhn is the reading for <strong>science as a social, community-based practice</strong>. Use "paradigm" (exemplary solutions plus the whole package of laws, instruments and accepted problems), <strong>normal science vs. revolution</strong>, and <strong>incommensurability</strong> to explain why data alone can't settle disputes and why authority rests with communities. It pairs with Week 2 (theory-laden, made data) and with the <strong>Narratives</strong> and <strong>Power</strong> tools the L6 deck lists. In the sheep case you can read the experts' lowland-soil model as a framework they kept applying even when it didn't fit.</p></div>
+
+<h2 id="l7">L7 · Science in Society (9/11)</h2>
+<h3>1. The questions</h3>
+<p>The week's questions so far: what is science, how does it work and change? Who gets to be in the scientific community, who makes knowledge, and who benefits? L7 asks about science's role in society at large: <strong>why we trust science</strong>, why it has authority in some contexts and not others, and how to think about <strong>science and politics</strong>. It starts where science most directly meets the public, <strong>scientific expertise</strong>, using three cases: the climate change "controversy," UK sheep farming after Chernobyl, and the Aquila earthquake trial.</p>
+
+<h3>2. Expertise</h3>
+<ul>
+<li><strong>Expertise</strong> = skill or knowledge in a domain. Technical expertise is highly valued in modern societies, technical experts often wield particular kinds of <strong>social power</strong>, and access to expertise is controlled through <strong>education and credentialing</strong>.</li>
+<li>Which experts should we trust? Jasanoff ("Three Body Problem"): what's sought from experts who inform policy is <strong>judgment in the face of uncertainty</strong> and the capacity to use that judgment <strong>in the public interest</strong>.</li>
+<li><strong>Expertise and uncertainty:</strong> expert judgments respond to uncertain conditions, so <strong>errors are inevitable over time</strong>, and they can <strong>erode public trust</strong>. Where does the fault lie?</li>
+</ul>
+<div class="card note"><span class="label">Case named on the slides without detail</span><p>The <strong>Aquila earthquake trial</strong> (with slides on Giampaolo Giuliani and Italy's national nuclear physics institute, INFN) sits under "expertise and uncertainty." The slide text gives no further facts, so study it as an example of the question of <em>where fault lies</em> when experts judge under uncertainty and the public is harmed.</p></div>
+
+<h3>3. Socially robust knowledge</h3>
+<p>Robustness here isn't about the logical or evidential strength of scientific claims. It <strong>works in tandem</strong> with that strength. It has an <strong>internal</strong> side (how the scientific community manages disputes and shares information) and an <strong>external</strong> side (how the community manages its relationship to the public). The slides also flag <strong>"science, witnessing, and trust"</strong> and the post-1945 <strong>"social contract for science."</strong></p>
+
+<h3>4. Why trust science, and how it gets politicized</h3>
+<ul>
+<li><strong>Problem of Legitimation vs. Problem of Extension</strong> (Harry Collins and Robert Evans, <em>Rethinking Expertise</em>, 2007). The slides set it beside two questions: should science be <strong>autonomous and independent</strong> or <strong>transparent and public</strong>? Does fixing a boundary between science and non-science <strong>bolster or erode</strong> trust? (The slides name the pair without defining them. The usual reading: <em>legitimation</em> asks how expert-informed decisions can be legitimate in a democracy, which pushes toward letting more people take part. <em>Extension</em> asks how far that participation should extend before real expertise gets diluted.)</li>
+<li><strong>Steven Epstein, <em>Impure Science</em> (1996):</strong> science is increasingly called on to settle political controversies. That <strong>"scientization of politics"</strong> also <strong>politicizes science</strong>, because each side rallies its own experts, like lawyers parading expert witnesses.</li>
+<li><strong>Science as politics by other means:</strong> the line between science and society blurs. Science is a form of <strong>making social order</strong>, and its power is rooted partly in <strong>rhetoric and persuasion</strong>.</li>
+</ul>
+
+<div class="card"><span class="label">L7 takeaways</span><ul>
+<li><strong>Both scientists and the public</strong> need to recognize that scientific knowledge aims less at absolute certainty and more at <strong>"socially robust knowledge"</strong> that accepts the <strong>persistence of uncertainty</strong>.</li>
+<li>Scientists have a <strong>responsibility</strong> to consider how they communicate results to the public, especially when making expert recommendations.</li>
+<li>Openness to public collaboration that respects <strong>local knowledge, expertise and needs</strong> can raise experts' credibility and improve the science.</li>
+<li>Seeing science as making socially robust knowledge means attending to how it's made by communities, <strong>sustained by its relationship to society</strong>, and how it <strong>makes social order</strong> (a form of politics).</li></ul>
+<p><strong>Tools:</strong> power. <strong>Terms:</strong> expertise, public trust, Problem of Legitimation vs. Problem of Extension. <strong>Case studies:</strong> climate science, sheep farming in Cumbria, the Aquila trial.</p></div>
+
+<h2 id="lambs">Reading · Harry Collins &amp; Trevor Pinch, "The Science of the Lambs: Chernobyl and the Cumbrian Sheepfarmers" (The Golem at Large, ch. 6, 2002) · required for L7</h2>
+<p><strong>What it is:</strong> a case chapter, built largely on Brian Wynne's interviews with the farmers, about how British experts handled radioactive contamination of hill sheep after the <strong>Chernobyl</strong> accident (26 April 1986). It's the L7 case for expertise, trust and lay knowledge.</p>
+<h4>What happened</h4>
+<ul>
+<li>Six days after the accident, heavy rain dropped radioactive <strong>caesium</strong> on the Cumbrian fells (upland Lake District), up to 20 mm of rain in 24 hours.</li>
+<li><strong>Confident all-clears.</strong> The Environment Minister told Parliament there was no health risk, and officials said the incident would be over within about a week. Daily bulletins stopped on 16 May.</li>
+<li>The same day the incident was declared "over," ministry scientists found lamb meat 50% above the official action level. Officials still said levels would soon fall.</li>
+<li>On 20 June a <strong>three-week ban</strong> on moving and slaughtering sheep was announced, with reassurances. On 24 July the Cumbrian ban was <strong>extended indefinitely</strong>. At the peak about four million sheep (a fifth of the UK flock) were restricted. In 1988 about 800 farms and over a million sheep were still under restriction.</li>
+<li>Farmers lost their main yearly income and, worse to them, their <strong>independent decision-making</strong>, now subject to a distant scientific bureaucracy.</li>
+</ul>
+<h4>Why the science was wrong</h4>
+<ul>
+<li>Rainwater doesn't spread evenly on uneven uplands, so radioactivity varied over distances as small as a metre.</li>
+<li>More seriously, the model of how caesium behaves came from <strong>lowland clay soils</strong>. In upland <strong>acid, peaty soils</strong> caesium stays chemically mobile, so grass kept absorbing it and sheep kept concentrating it. Data on upland soils existed from 1964 but had been read only as a direct radiation threat, not a route through roots into sheep.</li>
+</ul>
+<h4>Why trust collapsed</h4>
+<ul>
+<li>Errors alone weren't the problem. Farmers live with uncertainty. What angered them was the experts' <strong>overweening certainty</strong>, <strong>refusal to admit mistakes</strong>, <strong>dismissal of farmers' knowledge</strong>, and no sensitivity to the <strong>flexible judgment</strong> fell farming needs.</li>
+<li>Up close, farmers saw messy science: debates over sampling, readings varying over short distances, a batch of sheep where 13 or 14 failed and then only three on retest. That open-ended reality clashed with the experts' public certainty.</li>
+<li><strong>Ignored lay expertise.</strong> Farmers warned that sheep fenced into test plots would lose condition. They were ignored, and the experiment was later abandoned for exactly that reason. Experts also overlooked farmers' knowledge of where water collects (likely hot spots), suggested keeping sheep in the valleys (that grass is needed for winter hay), and suggested feeding straw, which farmers said sheep won't eat. The advice to "sell the lambs later" ignored the finely timed judgment of when lambs are ready for market.</li>
+<li><strong>The Sellafield factor.</strong> Contamination formed a crescent around the nearby Sellafield nuclear plant, site of a secretive 1957 reactor fire. Experts insisted, using a caesium isotope-ratio "fingerprint," that the contamination was <strong>unambiguously</strong> from Chernobyl. Farmers doubted it, partly because the same experts had been confidently wrong before and had averaged away the variability farmers saw. Later work found only about <strong>half</strong> the caesium came from Chernobyl, with the rest from weapons-test fallout and the 1957 fire.</li>
+</ul>
+<h4>The authors' conclusion</h4>
+<p>The farmers <strong>flip-flopped</strong> from seeing science as pure certainty to seeing it as a <strong>political cover-up</strong>. Collins &amp; Pinch say <strong>both views are wrong</strong>. Science is fallible and open-ended ("golem science"), and if experts had treated farmers as having <strong>relevant expertise</strong>, each side could have learned the other's value and its own limits. They criticize the British habit of <strong>paternalistic reassurance</strong> (also seen with salmonella and mad cow disease) and warn it damages both public health and science.</p>
+<div class="card key"><span class="label">Exam use</span><p>The standard case for <strong>expertise, public trust and socially robust knowledge</strong>, and for the <strong>view from below</strong>: local, practical knowledge that official science missed. Use it to argue that communicating uncertainty honestly and involving affected people builds trust and better science. Power matters too: officials controlled the farmers' livelihoods. Kuhn link: the experts read the fells through a lowland-soil model and treated misfits as noise, while the data they did have was framed by an assumption about which threat mattered.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Logical positivism</dt><dd>Knowledge starts from empirical data, theories are data plus logical structure, and theories are verified by experiment (relies on induction).</dd>
+<dt>Black swan problem</dt><dd>The problem of induction: no number of past observations proves a general claim.</dd>
+<dt>Falsificationism (Popper)</dt><dd>Theories can't be verified, only falsified. Good theories are bold, falsifiable and robust.</dd>
+<dt>Underdetermination</dt><dd>Data alone can't determine which theory to accept, since multiple theories can fit the same data.</dd>
+<dt>Duhem–Quine thesis</dt><dd>Hypotheses are tested as part of a network of assumptions, so a failed test doesn't say which part is wrong.</dd>
+<dt>Theory-dependence (theory-ladenness) of observation</dt><dd>What we observe and record already carries theoretical commitments. Data is made, not raw.</dd>
+<dt>Paradigm (Kuhn)</dt><dd>An accepted exemplary achievement (law, theory, application, instruments together) that defines a field's problems and methods. More broadly, a worldview.</dd>
+<dt>Normal science</dt><dd>Puzzle-solving within a given paradigm, learned through training.</dd>
+<dt>Crisis / paradigm shift</dt><dd>Persistent failure to solve key puzzles leads to crisis, and a rival paradigm may replace the old one.</dd>
+<dt>Incommensurability</dt><dd>Rival paradigms disagree on problems and standards, use terms differently, and "see different worlds," so no neutral proof can settle the choice.</dd>
+<dt>Scientific community</dt><dd>The institutionalized group of experts whose collective judgment, not lone genius, makes knowledge robust.</dd>
+<dt>Expertise</dt><dd>Skill or knowledge in a domain. It carries social power, and access is controlled by education and credentials.</dd>
+<dt>Public trust</dt><dd>The public's willingness to rely on experts. It's eroded by overconfidence and refusal to admit error.</dd>
+<dt>Socially robust knowledge</dt><dd>Knowledge that holds up in society: it acknowledges uncertainty and manages relationships within science and with the public.</dd>
+<dt>Problem of Legitimation vs. Problem of Extension (Collins &amp; Evans)</dt><dd>How to make technical decisions legitimate (which pushes for wider participation) vs. how far participation should extend before expertise is diluted.</dd>
+<dt>Scientization of politics (Epstein)</dt><dd>Political disputes turned into technical ones, which in turn politicizes science as each side recruits experts.</dd>
+<dt>Lay / local expertise</dt><dd>Practical knowledge held by non-credentialed people (the Cumbrian farmers' knowledge of land, water and sheep).</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 2 (Making Data):</strong> theory-ladenness is the philosophical version of "data is made," and the farmers are a view from below like BAAQMD's neighborhoods.</li>
+<li><strong>Week 4 (Statistics and eugenics):</strong> a concrete case of science shaped by social and political interests, as L6's Kuhn implications warn.</li>
+<li><strong>L14 Porter, Quantification and Objectivity:</strong> why publics came to trust numbers, and objectivity as a strategy for trust, continuing L7's question of why we trust science.</li>
+<li><strong>L20 AI Futures:</strong> narratives of certainty and inevitability about technology mirror the experts' false certainty.</li>
+<li><strong>Weeks 12–13 (AI ethics, research ethics, open science, Data from Below):</strong> public participation, lay expertise and community-made data return as remedies.</li>
+<li><strong>L25–26 Tech Workplace:</strong> "robust knowledge often comes from below or outside" is restated there.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>Contrast logical positivism and Popper's falsificationism. What do both miss, per L6?
+<details><summary>Answer</summary>Positivism builds theory from data and verifies it by experiment (relying on induction). Popper says theories can only be falsified, and good ones are bold and falsifiable. Both miss how scientists actually work (tinkering, resistance), underdetermination, and Duhem–Quine (hypotheses are tested only in networks).</details></li>
+<li>What is underdetermination, and why does it matter for trusting science?
+<details><summary>Answer</summary>Data alone can't decide between competing theories. So theories act more like tools, data carries theory, social factors can shape theory choice, and what we trust is the community and institution of science more than any single claim.</details></li>
+<li>What does Kuhn mean by a "paradigm"? List what goes into one.
+<details><summary>Answer</summary>An achievement unprecedented enough to attract lasting adherents and open-ended enough to leave problems to solve. It includes law, theory, application and instrumentation, plus the accepted problems, methods and exemplary solutions taught to students. More broadly, a worldview.</details></li>
+<li>Why is choosing between paradigms so hard? What does "incommensurable" mean?
+<details><summary>Answer</summary>Rival camps disagree on which problems matter and what counts as science, use the same terms in different ways, and in a sense work in different worlds. So no neutral logic or evidence decides it. Change happens through persuasion and conversion, like a gestalt switch, often based on future promise.</details></li>
+<li>Why does Kuhn say lifelong resistance to a new paradigm isn't unscientific?
+<details><summary>Answer</summary>The same confidence that the old paradigm will solve its problems is what makes normal science possible. Change happens as allegiances shift gradually, and there's no point at which holding out becomes illogical.</details></li>
+<li>What does L7 mean by "socially robust knowledge," and what are its internal and external sides?
+<details><summary>Answer</summary>Knowledge that works in society by recognizing the persistence of uncertainty, alongside its evidential strength. Internally, how the community handles disputes and shares information. Externally, how it manages its relationship with the public.</details></li>
+<li>Why was it so hard for the scientists to listen to the Cumbrian farmers?
+<details><summary>Answer</summary>They assumed scientific knowledge applied without local adjustment, projected false certainty, refused to admit mistakes, and didn't see farmers as having expertise. They also didn't understand fell farming's flexible judgments. The farmers turned out to be right about the fenced plots, water and hot spots, and the Sellafield contribution.</details></li>
+<li>Does Kuhn change how you see the sheep case?
+<details><summary>Answer</summary>Yes. The experts worked inside a framework (a lowland clay-soil model of caesium, a framing of the 1964 data as a direct radiation threat) and treated anomalies as temporary. Kuhn shows how frameworks shape what data is noticed. Unlike a paradigm debate among scientists, though, the outsiders here held relevant knowledge the community ignored.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 3 - Making Robust Knowledge), the L6 and L7 slide decks, and the required Kuhn and Collins &amp; Pinch readings. Summaries are paraphrased. The Aquila trial and climate-science cases appear on the slides without detail, so they're not expanded here. Optional reading (Sismondo chs. 1–2) isn't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

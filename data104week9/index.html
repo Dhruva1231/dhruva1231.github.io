@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 9 TL;DR: Making Silicon Valley</title>
+<meta name="description" content="Lectures 22–24 (Mon 10/19, Wed 10/21, Fri 10/23) and the required readings. This was the last week of the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9, ending at &quot;Making Silicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 9 TL;DR: Making Silicon Valley</h1>
+<p class="sub">Lectures 22–24 (Mon 10/19, Wed 10/21, Fri 10/23) and the required readings. This was the last week of the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9, ending at "Making Silicon Valley 3"), and it sets up Week 10's Tech Workplace unit on the final.</p>
+<p class="meta">Sources: L22, L23, L24 "Making Silicon Valley" slide decks (text export plus the PDF slides, which carry titles missing from the text); Nicholas "Silicon Valley and the Emergence of Investment Styles" (VC: An American History, 2019, pp. 183–193 as excerpted); Vinsel &amp; Russell "Hail the Maintainers" (Aeon, 2016); Fang "Silicon Valley Goes to War" (Noema, Jan 2026); Crawford "Labor" (Atlas of AI, ch. 2); Sloane "The Business of AI" (Predicted, ch. 4); Course Review Guide (Week 9 takeaways). Not watched: Eisenhower's Farewell Address video (only a link is saved locally). Skipped: "The Deaths of Effective Altruism" and "The Silicon Valley Loop" (optional, L23).</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l22">L22 · Making Silicon Valley 1 (the standard story, four layers)</a></li>
+<li><a href="#nicholas">Reading · Nicholas, "Silicon Valley and the Emergence of Investment Styles"</a></li>
+<li><a href="#eisenhower">Video · Eisenhower's Farewell Address (from slides)</a></li>
+<li><a href="#maintainers">Reading · Vinsel &amp; Russell, "Hail the Maintainers"</a></li>
+<li><a href="#l23">L23 · Making Silicon Valley 2 (VC, disruption, platforms)</a></li>
+<li><a href="#fang">Reading · Fang, "Silicon Valley Goes to War"</a></li>
+<li><a href="#l24">L24 · Making Silicon Valley 3 (platforms, gig labor, AI, the state)</a></li>
+<li><a href="#crawford">Reading · Crawford, "Labor"</a></li>
+<li><a href="#sloane">Reading · Sloane, "The Business of AI"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>There's a <strong>standard story of Silicon Valley</strong>: brilliant engineers and bold founders in garages, new materials (silicon) and technologies, venture capital, "up and to the right." That story <strong>naturalizes</strong> the Valley, making it seem natural and inevitable, which <strong>reinforces the cycle</strong> and lets each wave's winners ride the next. Underneath it are <strong>networks, the military (the state) and capital</strong>. Each wave (chips, PCs, the internet, platforms, AI) builds on the last, rests on <strong>hidden labor and material infrastructure</strong>, and now openly returns to <strong>military work</strong>. The story also leaves out the <strong>maintainers</strong> and the <strong>workers</strong>.</p></div>
+<ul>
+<li><strong>L22:</strong> Silicon Valley as a place, a narrative, a way of futuring and a wealth machine. The four layers (electronics, Stanford, silicon, computing) and what the standard story leaves out (the Ohlone, the military).</li>
+<li><strong>Nicholas:</strong> SV venture capital grew from universities (Terman's Stanford), <strong>military spending</strong> and a special climate (including California's ban on non-competes).</li>
+<li><strong>Eisenhower (video, from slides):</strong> the 1961 Farewell Address appears in L22's "silicon" layer, next to the key term <strong>military-industrial complex</strong>.</li>
+<li><strong>Vinsel &amp; Russell:</strong> "innovation" is an overhyped ideology. Most technology and most labor is <strong>maintenance</strong>.</li>
+<li><strong>L23:</strong> VC, "disruptive innovation," the founder myth ("move fast and break things"), the dot-com bubble, and the <strong>platform economy</strong> and <strong>data imperative</strong>.</li>
+<li><strong>Fang:</strong> Silicon Valley is going back to its Cold War roots in defense tech, wrapped in pro-democracy rhetoric it doesn't consistently live up to.</li>
+<li><strong>L24:</strong> platforms, gig labor, the cloud, the AI economy (OpenAI, scaling laws, Nvidia), defense tech (Palantir), Musk and Thiel, and the politics of SV capital.</li>
+<li><strong>Crawford:</strong> AI runs on <strong>exploited, hidden human labor</strong> and on old factory techniques of controlling workers' time (Babbage, Taylor, Ford, Amazon's "rate").</li>
+<li><strong>Sloane:</strong> the <strong>business of AI</strong> runs on speculation about prediction, on extraction of data and materials, on social-status judgments about whose work is "automatable," and on shrinking professional discretion.</li>
+</ul>
+
+<h2 id="l22">L22 · Making Silicon Valley 1 (10/19)</h2>
+<p><strong>Purpose:</strong> situate Silicon Valley and get oriented to its <strong>standard narrative</strong>. Understand the "4 layers": on the surface, <strong>materials, technologies and entrepreneurs</strong>; under the surface, <strong>capitalism and the state</strong>. Practice watching for networks, forces and drivers, and dynamics. What does the narrative naturalize, and what does it leave out?</p>
+
+<h3>1. What "Silicon Valley" is</h3>
+<ul><li><strong>A geography</strong>, and more.</li>
+<li><strong>A way of futuring</strong> about technology and human beings, which is <strong>performative</strong> (Week 8).</li>
+<li><strong>A narrative</strong> about how the tech world works.</li>
+<li><strong>A mechanism for creating and allocating wealth</strong> and for producing and reproducing social order, while making this seem natural.</li></ul>
+<p>"Despite itself, Silicon Valley does have a history," and that history matters for understanding how it works.</p>
+
+<h3>2. The standard story in four layers</h3>
+<p>Before the layers: the Santa Clara Valley, "the Valley of Heart's Delight," a land of cherries, apricots and prunes, <strong>on unceded ancestral lands of the Ohlone people</strong>.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Layer</th><th>What the slides show</th></tr></thead><tbody>
+<tr><td>1. Electronics</td><td data-label="Slides">America's first broadcast radio station (San Jose, 1909; KQW, now KCBS). Vacuum-tube electronics. Ship-to-shore wireless and the <strong>projection of U.S. naval power</strong>. Extending the military ecosystem: <strong>Moffett Field</strong> in Sunnyvale.</td></tr>
+<tr><td>2. Stanford</td><td data-label="Slides">Jordan, Hoover, <strong>Terman</strong>. The first Hewlett-Packard device (1939). Microwave vacuum-tube electronics for <strong>radar</strong> in WWII. "The Farm" in the 1940s–60s: surging into the top ranks of universities; science with a liberal-arts sheen; the <strong>Stanford Industrial Park</strong> with an "extremely porous boundary to industry"; the <strong>Stanford Research Institute</strong> with a strong portfolio of <strong>defense-funded research</strong>; tight links with bankers and land developers; SLAC (founded 1962). It consolidated influence in the "new" valley, "just on old terms."</td></tr>
+<tr><td>3. Silicon</td><td data-label="Slides">The first transistor (Bell Labs, New Jersey, 1947: Shockley, Bardeen, Brattain). The <strong>"traitorous eight"</strong> who broke with Shockley to found <strong>Fairchild Semiconductor</strong> (Blank, Grinich, Hoerni, Kleiner, Last, Moore, Noyce, Roberts). The first planar integrated circuit (Fairchild, 1961). A Lockheed F-80C jet and a size comparison of vacuum tube, transistor and IC. <strong>Eisenhower's Farewell Address (1961)</strong>. <strong>Intel</strong> ("Integrated Electronics"). "Silicon Valley" named in 1971.</td></tr>
+<tr><td>4. Computing</td><td data-label="Slides">Mainframes and software (1945 on), then the personal computer (1970s–80s), the internet (late 1990s), and smartphones (2010s).</td></tr>
+</tbody></table></div>
+
+<h3>3. Keys to the standard SV story</h3>
+<ul><li>A <strong>regional ecosystem</strong> of tech activity (<strong>network effect</strong>)</li>
+<li>Corporations with <strong>"free movement" of technical labor</strong></li>
+<li>The <strong>military-industrial complex</strong></li>
+<li>A West Coast imagination, and ambitious engineers who embody it</li>
+<li>A narrative of <strong>up and to the right</strong>. Projecting (and shaping) the future is the game.</li>
+<li><strong>Feedback, reinvestment and cumulation of rewards</strong> over time</li>
+<li><strong>Entrepreneurship and venture (risk) capital</strong></li></ul>
+
+<div class="card"><span class="label">L22 takeaways</span><ul>
+<li>There's a <strong>standard story</strong> of Silicon Valley. It's about <strong>materials and technologies</strong>, its actors are <strong>technologists and entrepreneurs</strong>, and underneath are <strong>networks, the military and capital</strong>.</li>
+<li>This story <strong>"naturalizes"</strong> how the Valley works. It makes the Valley seem natural and inevitable, which <strong>reinforces the cycle</strong> and lets <strong>those who rise in one wave ride the next</strong>.</li>
+<li>Silicon Valley has a bigger, broader history. It's not just "natural." How its history gets told matters (think about Stanford), and especially <strong>who gets seen as the agents of history (progress)</strong>.</li></ul>
+<p><strong>Tools:</strong> narratives, identity/positionality, power. <strong>Terms:</strong> Santa Clara Valley, Ohlone, vacuum tube, transistor, chip = integrated circuit, military-industrial complex. <strong>Case studies:</strong> wireless/radio technologies, Stanford University, the sequence Hewlett-Packard → Shockley Semiconductor → Fairchild Semiconductor → Intel.</p></div>
+
+<h2 id="nicholas">Reading · Tom Nicholas, "Silicon Valley and the Emergence of Investment Styles" (VC: An American History, 2019, ch. 6) · required for L22</h2>
+<p><strong>What it is:</strong> a chapter from a history of venture capital, on how Silicon Valley became the center of US VC. (The local excerpt runs through the start of the Arthur Rock section. The later parts on Rock, Perkins and Valentine aren't in it.) He opens with VC David Morgenthaler's 1977 testimony that venture opportunities cluster around universities and <strong>federal R&amp;D funding</strong>.</p>
+<h4>Three factors behind SV venture capital</h4>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Factor</th><th>Key evidence</th></tr></thead><tbody>
+<tr><td>Universities</td><td data-label="Evidence"><strong>Frederick Terman</strong> (Stanford engineering dean by 1941, provost by 1955) tied academia to local firms, partly out of institutional self-interest. In 1937 Stanford claimed ownership of patents. The Varian brothers' <strong>klystron</strong> (radar) earned Stanford about $2M in royalties. The <strong>Stanford Industrial Park</strong> (early 1950s: Varian, HP, later GE, Kodak, Lockheed, Xerox PARC). The Honors Cooperative Program (1954). SRI (1946). Homebrew Computer Club meetings at SLAC from 1975 (Jobs, Wozniak). Arthur Rock credits Terman, saying people "got fired from MIT" for starting companies. But Terman was also a <em>product</em> of the local radio industry, and Berkeley, San Jose State and community colleges mattered too.</td></tr>
+<tr><td>Military spending</td><td data-label="Evidence">Federal Telegraph's radio for the Navy in WWI. California got $16.4B in wartime contracts (1940–45), a "Second Gold Rush." Military microwave-tube purchases rose to $113M by 1959, and California's share of prime military contracts doubled from 13% to 26% (1951–53). <strong>Until 1967 the military bought more than half of all integrated circuits made by Bay Area firms</strong>. As an early adopter it paid for the learning curve: IC prices fell from $31.60 to $2.33 (1963–68).</td></tr>
+<tr><td>Culture, law and place</td><td data-label="Evidence">A culture that "encouraged risk and accepted failure" (Saxenian). Climate and open ham-radio clubs. <strong>Immigrant</strong> inventors (Noyce: in 1985, 80% of Intel's new PhD hires were foreign-born). Democratic management (Varian as an "association of equals," HP's managers who "wander around"). Early fringe benefits and stock options. <strong>California voids non-compete agreements</strong> (from the 1872 Civil Code, now Business and Professions Code §16600), which created truly <strong>free movement of labor</strong>.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Adaptability vs. Route 128.</strong> When McNamara cut defense purchases in the 1960s, Bay Area firms shifted products (Litton to microwave ovens; Varian's military sales fell from 90% to 40%). Boston's Route 128 didn't adapt as well. From 1959 to 1976, Northern California founded 40+ semiconductor firms and Massachusetts 5.</li>
+<li><strong>Investment styles</strong> (from the chapter intro): <strong>Arthur Rock</strong> invested in <em>people</em>, <strong>Tom Perkins</strong> (Kleiner &amp; Perkins) in <em>technology</em>, <strong>Don Valentine</strong> (Sequoia) in <em>market size</em>.</li>
+<li>The name "Silicon Valley" came from Fairchild publicist Don Hoefler's 1971 articles in <em>Electronic News</em>.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Nicholas supplies the <strong>evidence under the standard story</strong>: the "self-made" Valley was built with <strong>state (military) money</strong>, university policy and law. Use it for <strong>power</strong> and <strong>co-production</strong> (VC, universities and the Cold War state co-produced the region) and to complicate the <strong>narrative</strong> of lone founders. Pair it with Fang (the military roots return) and L25's "free movement of tech labor."</p></div>
+
+<h2 id="eisenhower">Video · Dwight D. Eisenhower, Farewell Address (1961) · assigned for L22</h2>
+<div class="card note"><span class="label">Not watched</span><p>Only a link to the video is saved locally. This section is built from the L22 slides and the readings.</p></div>
+<ul>
+<li>L22 places a slide titled "President Eisenhower's Farewell Address (1961)" in <strong>Layer 3 (Silicon)</strong>, right after the military jet and chip-scale slides and before Intel.</li>
+<li>The deck's matching key term is the <strong>military-industrial complex</strong>, which is also one of the "keys to our standard SV story." (General background, not from the course files: the address is the speech known for warning about the "military-industrial complex.")</li>
+<li>The readings give the substance. Nicholas documents military demand for Bay Area tubes, transistors and chips. Fang argues that the Valley's alliance with the Pentagon is "a legacy of the Cold War era."</li>
+</ul>
+
+<h2 id="maintainers">Reading · Lee Vinsel &amp; Andrew Russell, "Hail the Maintainers" (Aeon, 2016) · required for L22</h2>
+<p><strong>What it is:</strong> an essay by two historians of technology. Its subtitle: capitalism excels at innovation but fails at maintenance, and for most lives maintenance matters more.</p>
+<h4>Key moves</h4>
+<ul>
+<li><strong>How "innovation" became an ideology.</strong> After the disappointments of the late 1960s, "innovation" replaced "progress" as a smaller, <strong>morally neutral</strong> concept. Economists (Solow, Arrow) credited technology for growth. The 1970s–80s brought "innovation policy," and <strong>Silicon Valley became its exemplar</strong>. In the 1990s came Schumpeter's "creative destruction" and Christensen's "disruptive" innovation (which they call "now mostly discredited"). By 2000, innovation was "an erotic fetish."</li>
+<li><strong>Backlash.</strong> By the 2000s–2010s, business media called "innovation" an empty buzzword. Innovative regions also have inequality, as in the 2013 protests against Google buses in San Francisco.</li>
+<li><strong>Three better ways to see technology.</strong> (1) <strong>Technology is not innovation</strong>: most technology in use is old (Edgerton's <em>Shock of the Old</em>), and innovation stories center on "well-to-do white guys sitting in garages." (2) Recognize <strong>infrastructure</strong>. (3) Recognize the <strong>labor that keeps the world going</strong>. Innovators are maybe 1% of the workforce.</li>
+<li><strong>The maintainers.</strong> Most labor is <strong>upkeep</strong>: repair, laundry, trash, janitorial work, food prep, guards on graveyard shifts. Lilly Irani studies low-wage workers who scrub web content. Feminist scholars like Ruth Schwartz Cowan (<em>More Work for Mother</em>) showed "labor-saving" appliances raised cleanliness standards and created more housework. Maintenance work is disproportionately done by women and minorities, so minimum-wage fights are about "the dignity of being a maintainer."</li>
+<li><strong>Don't just swap heroes.</strong> Hero-worship of maintainers would miss the deeper problems, like the male-dominated culture of tech.</li>
+<li><strong>From means to ends.</strong> Innovation is morally agnostic. (Crack cocaine was "innovative.") Ask who benefits and what kind of society we want.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Use it to critique the <strong>narrative</strong> of innovation and disruption (L23) and the founder myth. It also covers <strong>labor</strong> and <strong>invisible labor</strong> (maintenance as the uncounted majority of work) and <strong>identity/positionality</strong> (gender and race in who maintains). It pairs naturally with Le Guin's carrier bag (holding and sustaining vs. the heroic spear), Crawford and Sloane, and L25's "valorized vs. devalued" table.</p></div>
+
+<h2 id="l23">L23 · Making Silicon Valley 2 (10/21)</h2>
+<p>Several opening slides are image-only. One is titled <strong>"The Californian Ideology."</strong></p>
+<p><strong>Purpose:</strong> wrap up the standard story (materials, technologies, entrepreneurs and narratives, e.g. personal computing with Steve Jobs and Apple), look at what's underneath (networks and capital), and the underlying infrastructure of <strong>finance and narratives of success</strong>: venture capital, "disruptive innovation," and the founder ideal. Then follow where it goes next: the <strong>dot-com boom and bust</strong>, and the rise of <strong>platforms and the data imperative</strong>.</p>
+
+<h3>1. The garage start-up: a mythical template</h3>
+<p>"The timeless narrative of the garage start-up": founders dreaming of making it from nothing, springing from nowhere. The slide asks: there seems to be a pattern here, so what does that pattern point to? (Answer from L22 and Nicholas: networks, Stanford, military money and capital.)</p>
+
+<h3>2. Venture capital and disruption</h3>
+<ul><li><strong>Venture capital and start-ups.</strong> The slide features <strong>Georges Doriot</strong>.</li>
+<li><strong>Disruptive innovation as operating manual.</strong> "Disruptive innovation" and the "<strong>lean startup</strong>" work both as a <strong>theory of technical-economic change</strong> for VCs and founders and as the <strong>culture and ethos</strong> of a social world.</li>
+<li><strong>Disruption as culture: founder mythologies.</strong> Innovation, experimentation, optimism, disruption, <strong>breakage</strong>. "Move fast and break things" was Facebook's internal motto until about 2014.</li>
+<li><strong>Disruption as ethos: "Move fast and break things" / "Fake it…"</strong> Sam Bankman-Fried (FTX) and Elizabeth Holmes (Theranos), alongside a 2023 Stanford Daily editorial board piece, "What does Stanford stand for?"</li>
+<li><strong>"Software is eating the world?"</strong> Marc Andreessen's slogan set against actual Silicon Valley employment (Politico, 2024).</li></ul>
+
+<h3>3. Dot-com boom and bust, then platforms</h3>
+<ul><li><strong>Dot-com boom:</strong> Marc Andreessen (Netscape), and Peter Thiel, Elon Musk and the <strong>"PayPal Mafia."</strong></li>
+<li><strong>Bubble and bust, then riding the next wave.</strong> The same people and money move on to smartphones, social media and Web 2.0.</li>
+<li><strong>The platform economy:</strong> <strong>multi-sided markets</strong>; an <strong>enclosed sphere for commodification and data collection</strong>; <strong>network effects and monopoly tendencies</strong>.</li>
+<li><strong>Platforms, ads and the data imperative.</strong> The <strong>data imperative</strong> holds that everything can and should be rendered into data and accumulated.</li></ul>
+
+<div class="card"><span class="label">L23 takeaways</span><ul>
+<li>There's a standard story of Silicon Valley, and we've now added <strong>(venture) capitalism</strong> to the story of materials and engineers.</li>
+<li>The story <strong>naturalizes</strong> how the Valley works, which reinforces the cycle and lets those who rise in one wave ride the next.</li>
+<li>This played out through the <strong>dot-com bubble</strong> and the rise of the big internet <strong>platforms</strong>.</li>
+<li>Platforms became key infrastructure of the datafied world, making <strong>data into a business model and a kind of capital to be accumulated</strong>.</li></ul>
+<p><strong>Tools:</strong> narratives, identity/positionality, performativity, power. <strong>Terms:</strong> venture capital, disruptive innovation, lean startup, "move fast and break things," dot-com bubble, platforms. <strong>Case study:</strong> Mark Zuckerberg, Elon Musk, Sam Altman.</p></div>
+
+<h2 id="fang">Reading · Tianyu M. Fang, "Silicon Valley Goes to War" (Noema, Jan 27, 2026) · required for L23</h2>
+<p><strong>What it is:</strong> an essay by a Harvard history-of-technology researcher on the tech industry's turn to defense. Its subtitle: the whiz kids who promised convenience "are embracing the military-industrial complex to defend the West."</p>
+<h4>Key moves</h4>
+<ul>
+<li><strong>The shift.</strong> In Aug 2024 Y Combinator funded its first weapons company, Ares Industries (cheap anti-ship missiles for a hypothetical Taiwan Strait war). VC investment in US defense-tech startups grew more than tenfold from 2019 to 2024 (to about $3B). Anduril, Shield AI, Saronic and Palantir boomed. Palantir's Alex Karp says the Valley "lost its way" by treating the US government as an obstacle to innovation.</li>
+<li><strong>Not new: a Cold War legacy.</strong> Terman's Stanford became a "cold war university" (historian Rebecca Lowen), with federal money rising from under $2M (1951) to $8.3M (1960). SRI and Varian's klystrons served defense. By 1957 the cutting edge of semiconductors was satellites and missile guidance. <strong>Lockheed Missiles and Space</strong> (in Sunnyvale from 1956) was Santa Clara County's largest employer before the PC industry. The libertarian origin story hides big government subsidies.</li>
+<li><strong>The counterculture detour.</strong> 1960s protests at Berkeley and Stanford. Fred Turner's <em>From Counterculture to Cyberculture</em>: activists took military tools (computers) and recast them as tools of personal expression. The Homebrew Computer Club (1975). Hackers opposed encryption export controls and the Clipper Chip. Barlow's cyberspace independence. Google's "don't be evil." In 2018, 4,000+ Google employees protested <strong>Project Maven</strong> (AI for drone imagery), and Google didn't renew it.</li>
+<li><strong>The return.</strong> Military ties never stopped (Palantir 2003, Snowden revelations, Google's Project Nimbus in 2021). With consumer markets saturated and wars plus rivalry with China, VCs now openly embrace defense. They challenge the post-1993 "Last Supper" consolidation of contractors (from 50+ to 5). Palantir's CTO calls for a "First Breakfast." SpaceX is the Pentagon's top rocket provider, and the Army swore in four tech executives as lieutenant colonels.</li>
+<li><strong>The arms-race narrative.</strong> Thiel's line ("We were promised flying cars…"). The "stagnation" thesis. Leopold Aschenbrenner's AGI race against China, adopted by hawks (a proposed "Manhattan Project-like" AGI program). Altman and Amodei invoke "democratic values." OpenAI dropped its ban on military uses in early 2024 and took a $200M DoD contract. Anthropic launched Claude Gov. Google removed its 2018 pledge against AI weapons in Feb 2025. Andreessen's techno-optimism is quoted as the moral vision behind it.</li>
+<li><strong>The democracy paradox.</strong> The rhetoric says US tech must win so autocrats can't use AI for repression. But US firms profit from similar practices: Palantir tools for mass deportation, xAI's Grok producing extremist output, Microsoft's cloud for Israel's government. Fang's verdict: patriotism that's "genuine" but "self-serving." The Valley that wanted to bring the world together has turned toward <strong>techno-nationalism</strong>.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Fang shows the <strong>military-industrial complex</strong> as the persistent "under the surface" layer of the SV story (L22) and its open return (L24's Palantir and defense tech). It's a strong case for <strong>narratives</strong> (arms race, "defend the West," democracy) and <strong>power</strong> (tech capital merging with state power). Link it to Nicholas and Eisenhower (the Cold War roots), Andreessen (techno-optimism as a moral vision), and Week 10's Google Walkout (Maven, Dragonfly).</p></div>
+
+<h2 id="l24">L24 · Making Silicon Valley 3 (10/23)</h2>
+<p><strong>Purpose:</strong> finish the story. Cover the dot-com bubble; the <strong>platform economy</strong> (2000s–2010s: the data imperative, gig labor, the cloud); the <strong>AI economy</strong> (2020s: OpenAI, the SV playbook and scaling laws, strategies for capturing profit); <strong>Silicon Valley and the state</strong> (the return of the military-industrial complex? Palantir; Musk and "Muskism"); and the <strong>politics of Silicon Valley capital</strong>.</p>
+
+<h3>1. The platform economy and the data imperative</h3>
+<ul><li>After the dot-com bubble and bust came smartphones, social media and Web 2.0. Platforms are multi-sided markets, enclosed spheres for commodification and data collection, with network effects and monopoly tendencies.</li>
+<li><strong>Data imperative loop</strong> (the same diagram as Week 7's hypernudge): (1) a user decision, (2) the decision turned into data, (3) the decision assessed against institutional goals, (4) the choice architecture reconfigured to nudge the user.</li>
+<li><strong>The gig economy and platform-based labor.</strong> "Crowdsourcing intelligence" through <strong>Amazon Mechanical Turk</strong> and microlabor platforms. The slides link stories on prisoners in Finland training AI (Wired) and AI data-annotation labor (The Verge).</li>
+<li><strong>"Software is eating the world?"</strong> again, set against SV employment. Then <strong>the cloud and software as a service</strong>.</li></ul>
+
+<h3>2. The AI economy</h3>
+<ul><li><strong>OpenAI and the Silicon Valley playbook</strong>, with Kaplan et al., <strong>"Scaling Laws for Neural Language Models"</strong> (2020), and a NYT piece (Apr 2026).</li>
+<li><strong>Nvidia: the return of hardware.</strong></li>
+<li><strong>What's the value of AI?</strong> The factors of production are <strong>data, compute, expertise, labor and energy</strong>. Who controls each? The <strong>strategies of capture</strong> are frontier models, hyperscalers/infrastructure, conglomerates and open source (Wired, Aug 2023).</li></ul>
+
+<h3>3. Silicon Valley and the state</h3>
+<ul><li><strong>Back to defense tech</strong> (Yahoo Finance, Jan 2026). <strong>"Software is eating the military?"</strong> (NYT, Mar 2026).</li>
+<li><strong>Elon Musk: "Sovereignty as a Service."</strong> <strong>Disruptive innovation as politics.</strong></li>
+<li><strong>The politics of SV capital.</strong> Peter Thiel, 2009: "I no longer believe that freedom and democracy are compatible."</li></ul>
+
+<div class="card"><span class="label">L24 takeaways (from the PDF slides and Course Review Guide)</span><ul>
+<li>After the dot-com bubble, the <strong>platform economy</strong> was the next wave of SV investment (2000s–2010s). Its dynamics reflected its origins in the VC-startup ecosystem. Platforms made data into a business model and a kind of capital to accumulate: the <strong>"data imperative."</strong> It was also about new ways of employing, managing and exploiting <strong>contract ("gig") labor at scale</strong>, plus <strong>cloud computing / software-as-a-service</strong>, all built on an often hidden material layer of <strong>data centers</strong>.</li>
+<li>Today's <strong>AI economy</strong> recapitulates and builds on the infrastructures and dynamics of the earlier waves.</li>
+<li>Don't overlook Silicon Valley's <strong>return to working with the military</strong>.</li>
+<li>The politics of SV elites can be partly explained by where SV's <strong>business models</strong> meet its complex relationship to <strong>state power</strong>.</li></ul>
+<p><strong>Tools:</strong> power, sociotechnical systems, narratives, labor, identity/positionality, performativity. <strong>Terms:</strong> platform economy, data imperative, gig economy, cloud computing / data centers, OpenAI, scaling laws, Nvidia, military-industrial complex, Palantir. <strong>Case study:</strong> Peter Thiel / Elon Musk.</p></div>
+
+<h2 id="crawford">Reading · Kate Crawford, "Labor" (Atlas of AI, 2021, ch. 2) · required for L24</h2>
+<p><strong>What it is:</strong> a chapter that starts inside Amazon's Robbinsville, NJ fulfillment center and traces AI's labor history. Her reframing: the question isn't whether robots will replace humans, but <strong>how humans are increasingly treated like robots</strong>. Large-scale computation runs on the exploitation of human bodies.</p>
+<h4>Key moves</h4>
+<ul>
+<li><strong>The warehouse.</strong> Time clocks everywhere, 15 minutes off-task per 10-hour shift, the "picking rate," workers in knee braces and wrist guards, painkiller vending machines, metal detectors at exit. Robots seem well tended, and bodies seem like "an afterthought."</li>
+<li><strong>AI as an old story.</strong> Workplace AI is a return to 1890s-style industrial exploitation: Smith's division of labor, Marx's worker as "an appendage of the machine," E. P. Thompson on time discipline. What's new is that employers can track workers' micromovements and bodily data.</li>
+<li><strong>The panopticon began at work.</strong> Samuel Bentham's <strong>inspection house</strong> (1780s, Russia) watched workers and inspired his brother Jeremy's prison Panopticon. So the panoptic prison has workplace origins. Plantation <strong>overseers</strong> are another genealogy of labor surveillance (Mirzoeff).</li>
+<li><strong>Potemkin AI and fauxtomation.</strong> Hidden labor supports AI: "ghost work" (Gray &amp; Suri), "human-fueled automation" (Irani), crowdworkers often below minimum wage (an ILO survey of 3,500 workers in 75 countries), traumatized content moderators. Some "AI" is humans pretending (x.ai's "Amy," Facebook's M). <strong>Fauxtomation</strong> (Astra Taylor) relocates labor, for example onto customers at self-checkout. The 1770 <strong>Mechanical Turk</strong> hid a human chess master. Amazon named its crowdwork platform after it, and Bezos calls it "artificial artificial intelligence." Even reCAPTCHA is unpaid training labor.</li>
+<li><strong>Babbage, Ford, Taylor.</strong> Babbage saw the factory as a computing system in which labor was a <strong>source of trouble, not value</strong> (Schaffer). Chicago's meat "disassembly line" made workers interchangeable (Braverman), and <em>The Jungle</em> brought food-safety law but not labor reform, so power accepts regulation "at the margins." Taylor's stopwatch, Foxconn's "one million animals," McDonald's timed in seconds, algorithmic scheduling and alleged wage theft.</li>
+<li><strong>Time as power.</strong> Wajcman: SV's young, male, always-on workforce builds the tools that set everyone's pace. The "master/slave" clock metaphor. Google's <strong>TrueTime</strong> is a private, planetary time standard, like railroad time and the telegraph before it. Resistance: workers smashed the time clocks at <strong>Fordlandia</strong> (1930), and "sabotage" originally meant a deliberate go-slow.</li>
+<li><strong>"The rate."</strong> Amazon workers in Minnesota, mostly women of Somali descent (supported by Abdi Muse of the Awood Center), walked out. Amazon would discuss anything but the rate ("the rate is our business model"), which is set by engineers in Seattle. "We are all tech workers" builds solidarity but risks centering tech. The real goal is just conditions for every worker.</li>
+</ul>
+<p>Crawford's summary line: today's AI is "neither artificial nor intelligent." It depends on miners, assembly-line workers, outsourced programmers, crowdworkers and unpaid users.</p>
+<div class="card key"><span class="label">Exam use</span><p>Crawford is the main text for <strong>labor</strong> and <strong>invisible labor</strong>, and a strong one for <strong>power</strong> and <strong>surveillance</strong>. Link it to Foucault (the panopticon's workplace origins), Noble and L21 (Taylor, Babbage, control over the work process), Vinsel &amp; Russell (hidden upkeep labor), L24 (gig labor, mTurk) and Week 10 (invisible labor in the tiered tech workforce, collective action).</p></div>
+
+<h2 id="sloane">Reading · Mona Sloane, "The Business of AI" (Predicted, ch. 4) · required for L24</h2>
+<p><strong>What it is:</strong> a sociologist's chapter on how AI actually makes (or doesn't make) money, and what that business model does to data, workers and professional judgment. She opens by noting that everyone thinks AI is "big business," but few can explain how it profits.</p>
+<h4>Key moves</h4>
+<ul>
+<li><strong>Speculation over proof.</strong> There's little evidence yet of AI's promised productivity gains, but expectations justify huge financialization. OpenAI was valued at $300B in March 2025, about 30 times its revenue, while unprofitable. That gap shows the allure of the <strong>prediction paradigm</strong> as a business proposition (the L18 key term). Predictions are hard to price, so AI is better understood as an <strong>asset</strong> whose business fits 21st-century capitalism: <strong>financialization, monopoly, monopsony, concentrated wealth, shareholder value</strong>.</li>
+<li><strong>Data and extraction.</strong> "Data is the new oil" (Clive Humby, 2006). Even Humby thought data has value only when refined, and Sloane asks "who works on the rigs." Google pivoted to targeted ads after the dot-com bust, and Facebook followed. Data isn't infinite. Participating in society means producing data (citing Fourcade &amp; Healy's "ordinal society"). Data-labeling work is precarious and hidden, often in the Majority World. Giving individuals "data ownership" misses the macro-level questions. Data brokers show that value creation is one-sided.</li>
+<li><strong>Material extraction.</strong> Energy- and water-hungry data centers can raise local energy prices. Chips need rare earths and scarce elements. Musk, Bezos and Branson eye space mining.</li>
+<li><strong>Valuing people: "low skill" is a status judgment.</strong> Automatons have long been imagined as servants (Talos, the Mechanical Turk in Ottoman costume). Whether a job counts as "automatable" depends on the <strong>social status</strong> of the people doing it and the <em>perceived</em> skill, which rests on credentials rather than actual ability. Cases: London black-cab drivers' "Knowledge" devalued by Uber (13,000+ drivers sued in 2024; robotaxis planned for 2027), and strawberry pickers outperforming expensive robots. Generative AI now devalues white-collar work too.</li>
+<li><strong>Professional discretion.</strong> Work gives identity and meaning. AI predictions, assumed objective, come first and humans interpret them, which shrinks discretion. <strong>Recruiters</strong> (a feminized, lower-status field, about 75% women) lose their "Boolean epistemology" to black-box semantic search and resist by gaming it. <strong>Dermatologists</strong> (higher status) use AI risk scores to learn and even to persuade patients. Status shapes who gets AI designed carefully for them.</li>
+<li><strong>Geopolitics.</strong> The "unstoppable market force" story fuels an AI race that some call "a new cold war."</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Sloane connects the <strong>business model</strong> (L24's value of AI and strategies of capture) to <strong>labor</strong> and <strong>identity/positionality</strong> (status, gender and "low skill"), <strong>agency</strong> (professional discretion), and the <strong>narratives</strong> of AI inevitability. Pair her with Crawford (hidden data work), Fourcade &amp; Healy (whom she cites), Eubanks (predictions overriding caseworker judgment), and Noble (automation as a choice about control).</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Standard story of Silicon Valley</dt><dd>Materials and technologies, technologists and entrepreneurs, with networks, the military and capital underneath. It naturalizes the Valley and reinforces the cycle.</dd>
+<dt>Naturalize</dt><dd>To make something made by people seem natural and inevitable.</dd>
+<dt>Santa Clara Valley / Ohlone</dt><dd>The orchard valley ("Valley of Heart's Delight") on unceded Ohlone land that became Silicon Valley.</dd>
+<dt>Vacuum tube → transistor → integrated circuit</dt><dd>The electronics sequence: tube (radio, radar), transistor (Bell Labs, 1947), chip/IC (Fairchild planar IC, 1961).</dd>
+<dt>Traitorous eight</dt><dd>The engineers who left Shockley Semiconductor to found Fairchild (1957). In L22's case-study sequence: HP → Shockley → Fairchild → Intel.</dd>
+<dt>Military-industrial complex</dt><dd>The alliance of military and industry (and universities) that funded and bought early SV technology, now openly returning in defense tech.</dd>
+<dt>Free movement of labor / non-competes</dt><dd>California voids non-compete agreements, so engineers can leave and start rivals.</dd>
+<dt>Venture capital</dt><dd>Risk capital for unproven start-ups, invested in people, technology or markets (Rock, Perkins, Valentine).</dd>
+<dt>Disruptive innovation / lean startup</dt><dd>Both a theory of economic change for VCs and founders and a culture and ethos ("move fast and break things").</dd>
+<dt>Dot-com bubble</dt><dd>The late-1990s internet boom and its bust. Winners rode the next wave (the PayPal Mafia, platforms).</dd>
+<dt>Platform economy</dt><dd>Multi-sided markets that enclose commodification and data collection, with network effects and monopoly tendencies.</dd>
+<dt>Data imperative</dt><dd>The belief that everything can and should be rendered into data and accumulated. Data as business model and capital.</dd>
+<dt>Gig economy</dt><dd>Platform-managed contract labor at scale (rides, deliveries, mTurk microtasks).</dd>
+<dt>Cloud / data centers</dt><dd>Software-as-a-service built on a hidden, energy- and water-hungry material layer.</dd>
+<dt>Scaling laws</dt><dd>Kaplan et al., "Scaling Laws for Neural Language Models" (2020), cited on L24's OpenAI-playbook slide. (General background, not on the slide: the paper reports that performance improves predictably as model size, data and compute grow.)</dd>
+<dt>Maintainers</dt><dd>Vinsel &amp; Russell's name for people whose upkeep work keeps the world running. Most labor, rarely celebrated.</dd>
+<dt>Potemkin AI / fauxtomation</dt><dd>Systems that look automated but rely on hidden human labor, or shift work onto customers (Crawford, citing Astra Taylor).</dd>
+<dt>Ghost work</dt><dd>Hidden, low-paid microtask labor behind AI (Gray &amp; Suri).</dd>
+<dt>"The rate"</dt><dd>Amazon's productivity metric, set centrally and non-negotiable. Crawford's case of time as power.</dd>
+<dt>Prediction paradigm (Sloane)</dt><dd>AI predictions treated as a calculable, valuable unit. The basis of AI's financial valuations.</dd>
+<dt>Low skill vs. high skill</dt><dd>Sloane's point that these labels track social status and credentials more than actual expertise, and drive what gets "automated."</dd>
+<dt>Techno-nationalism</dt><dd>Fang's term for SV's turn to national military power in the name of defending democracy.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 4 (states and statistics) and Week 1 (Winner):</strong> the state shapes technology. Cold War funding built the Valley, and design and funding choices carry politics.</li>
+<li><strong>Week 6 (Foucault):</strong> Crawford traces the panopticon to Samuel Bentham's workplace inspection house. Amazon's rate is discipline by surveillance.</li>
+<li><strong>Week 7:</strong> the platform data-imperative loop is the hypernudge diagram. Platforms run the panoptic sort as a business. Sloane extends L18's "prediction paradigm" into finance.</li>
+<li><strong>Week 8:</strong> the standard SV story is a <strong>narrative template</strong> (garage founder, "up and to the right") and a form of futuring (VC). Andreessen reappears in L23 and Fang. Noble and L21's "technology as capital" frame Crawford's labor history. Le Guin's carrier bag fits Vinsel &amp; Russell's maintainers.</li>
+<li><strong>Week 10 (Tech Workplace):</strong> L25 picks up the standard story, "free movement of tech labor," founder mythology, maintenance vs. disruption (a direct callback to Vinsel &amp; Russell) and invisible labor (Crawford). L26's Google Walkout links to Project Maven (Fang).</li>
+<li><strong>Week 11 (Environment):</strong> the data centers and material extraction in L24 and Sloane.</li>
+<li><strong>Weeks 12–13 (AI ethics, codes, data from below):</strong> who governs AI's business model and military uses, and whose knowledge counts (the maintainers, the workers).</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What is the "standard story" of Silicon Valley, and why does L22 say it matters that it "naturalizes" the Valley?
+<details><summary>Answer</summary>Materials and technologies, built by technologists and entrepreneurs, with networks, the military and capital underneath. Naturalizing makes the Valley's success seem natural and inevitable, which reinforces the cycle, lets each wave's winners ride the next, and hides who else made history (the state, workers, the Ohlone).</details></li>
+<li>Name L22's four layers and one example from each.
+<details><summary>Answer</summary>Electronics (first broadcast radio station in San Jose, 1909; naval wireless; Moffett Field). Stanford (Terman, the Industrial Park, defense-funded SRI). Silicon (Bell Labs transistor, the traitorous eight, Fairchild, Intel). Computing (mainframes, PCs, internet, smartphones).</details></li>
+<li>According to Nicholas, what three factors made Silicon Valley the center of venture capital? Give evidence for the military one.
+<details><summary>Answer</summary>Universities (Terman's Stanford), military spending, and a cultural, legal and physical climate (risk-taking, immigrants, no non-competes). Military: California's $16.4B in wartime contracts, the doubling of its share of prime contracts in 1951–53, and the military buying over half of Bay Area ICs until 1967, which paid for the learning curve as IC prices fell from $31.60 to $2.33.</details></li>
+<li>What are Vinsel &amp; Russell's three alternatives to the innovation framing?
+<details><summary>Answer</summary>(1) Technology isn't innovation, since most technology in use is old. (2) Focus on infrastructure. (3) Focus on the labor that keeps the world going, the maintainers, who are mostly low-paid and disproportionately women and minorities. Underneath: shift from means (innovation) to ends (what society we want).</details></li>
+<li>What is the "data imperative," and how did platforms turn data into capital (L23–24)?
+<details><summary>Answer</summary>The belief that everything can and should be rendered into data and accumulated. Platforms (multi-sided markets with network effects and monopoly tendencies) enclose users in a sphere of commodification and data collection, then use that data in a nudging loop for ads and prediction. Data becomes a business model and capital to accumulate.</details></li>
+<li>Why does Fang say Silicon Valley's turn to defense is "not new," and what is the "democracy paradox"?
+<details><summary>Answer</summary>The Valley grew from Cold War military money: Stanford as a "cold war university," SRI, Varian's klystrons, chips for missiles and satellites, Lockheed as the county's largest employer. The paradox: tech leaders say the US must win the AI race to defend democracy against autocrats, yet US firms build surveillance and deportation tools at home and serve controversial military uses abroad.</details></li>
+<li>What does Crawford mean by "Potemkin AI" and "fauxtomation"? Give an example.
+<details><summary>Answer</summary>Systems presented as automated that actually rely on hidden human labor (x.ai's "Amy," Facebook M, Amazon Mechanical Turk) or that shift work onto customers (self-checkout). Labor is relocated and made invisible, not eliminated.</details></li>
+<li>According to Sloane, what decides whether a job gets labeled "automatable"? Use one of her cases.
+<details><summary>Answer</summary>The social status of the workers and the perceived (credential-based) skill of the job, not how hard it really is to automate. Strawberry pickers outperform costly robots but are still targeted. London cabbies' hard-won "Knowledge" is devalued by Uber. Recruiters (a feminized field) lose discretion to AI search, while higher-status dermatologists get AI tools that support their authority.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 9 - Silicon Valley), the L22–L24 slide decks (text export and PDF slides), the Course Review Guide's Week 9 section, and the required readings (Nicholas; Vinsel &amp; Russell; Fang; Crawford; Sloane). Eisenhower's Farewell Address video wasn't watched and is summarized from the slides and readings. Summaries are paraphrased. Optional readings ("The Deaths of Effective Altruism," "The Silicon Valley Loop") aren't covered. Image-only slides are named but not described.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

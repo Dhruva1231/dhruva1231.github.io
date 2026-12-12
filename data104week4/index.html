@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 4 TL;DR: How Was the World Datafied?</title>
+<meta name="description" content="Lectures 8–10 (Mon 9/14, Wed 9/16, Fri 9/18) and the required readings. This week was Midterm 1 material (Midterm 1 on Thu 9/24 covered weeks 1–4). It was also in the Midterm 2 range as lighter-weight">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 4 TL;DR: How Was the World Datafied?</h1>
+<p class="sub">Lectures 8–10 (Mon 9/14, Wed 9/16, Fri 9/18) and the required readings. This week was Midterm 1 material (Midterm 1 on Thu 9/24 covered weeks 1–4). It was also in the Midterm 2 range as lighter-weight review (weeks 1–9, weighted to 5–9), and it's on the final.</p>
+<p class="meta">Sources: L8, L9 and L10 slides (bCourses schedule), Scott "Nature and Space," <em>Seeing Like a State</em> ch. 1 (pp. 11–33), Clayton "How Eugenics Shaped Statistics" (Nautilus, 2020), Brooks "Why Are Certain Countries Poor?" (<em>Bullsh*t Comparisons</em>, 2024, ch. 8), and the Course Review Guide. The schedule doesn't star Brooks, but the course file is labeled "Required," so it's covered as required. Many L10 slides are image-only (Gapminder and UN/IMF charts), so only their titles are summarized.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l8">L8 · Populations and States</a></li>
+<li><a href="#scott">Reading · Scott, "Nature and Space"</a></li>
+<li><a href="#l9">L9 · Eugenics and Statistics</a></li>
+<li><a href="#clayton">Reading · Clayton, "How Eugenics Shaped Statistics"</a></li>
+<li><a href="#l10">L10 · Taking the Global View</a></li>
+<li><a href="#brooks">Reading · Brooks, "Why Are Certain Countries Poor?"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Statistics began as the <strong>"science of the state."</strong> States, populations and statistics <strong>made one another</strong>. To govern, states needed to <strong>see</strong> people and land, so they built simplified, standardized views (an <strong>administrative grid</strong>, the <strong>view from above</strong>). Those views aren't neutral. They carry the interests of whoever holds power, and they are <strong>performative</strong>: they reshape the reality they claim to describe. The same history runs through <strong>eugenics</strong> (the founders of modern statistics built their tools to manage heredity) and into today's <strong>global</strong> datasets on development and fertility.</p></div>
+<ul>
+<li><strong>L8:</strong> how the modern state, the idea of a "population" and statistics grew up together, from Graunt's death tables to Quetelet's "average man," and what <strong>performativity</strong> means.</li>
+<li><strong>Scott:</strong> scientific forestry and the metric system as parables of <strong>legibility</strong>. The state narrows its vision to see and control, then remakes the world to fit its grid.</li>
+<li><strong>L9:</strong> regression, correlation and significance testing were developed by Galton, Pearson and Fisher in the service of <strong>eugenics</strong>, a form of <strong>biopower</strong> whose ideas linger.</li>
+<li><strong>Clayton:</strong> the detailed history of how the founders of statistics were eugenicists, and why "objective" significance testing is part of that legacy.</li>
+<li><strong>L10:</strong> how "the global" view was built after WWII (UN, IMF, World Bank, development), with <strong>Gapminder</strong> and global fertility data as the case study.</li>
+<li><strong>Brooks:</strong> comparing countries one by one (HDI, the "ladder of development") hides how rich and poor countries are <strong>connected</strong>. Compare <strong>relationally</strong> instead.</li>
+</ul>
+
+<h2 id="l8">L8 · Populations and States (Mon 9/14)</h2>
+<p><strong>Purpose:</strong> trace statistics back to its roots as the science of the state, and ask what a state and a population are. The setting is European modernity from the 17th century on. The deck places this in the first layer of the "datafied world" timeline: <strong>ubiquitous data</strong> (17th–19th c.), then reliable analytics (1880 on), the culture of algorithms (1945 on) and autonomous agents (now).</p>
+
+<h3>1. Sovereignty through knowledge</h3>
+<ul>
+<li>The frontispiece of Hobbes's <em>Leviathan</em> (1651) is the opening image: a sovereign made of many bodies, governing a population, a territory and an empire.</li>
+<li><strong>Biopower</strong> (Foucault): treating human life itself (births, deaths, health, reproduction) as a resource for political power.</li>
+</ul>
+
+<h3>2. "Putting the state in statistics"</h3>
+<ul>
+<li><strong>Political arithmetic</strong> (England, late 1600s): William Petty and John Graunt, concerned with the health and strength of the state.</li>
+<li><strong>Case study: John Graunt's tables.</strong> His "Table of Casualties" counted deaths in 17th-century London by cause. The key move goes from unique individuals to an <strong>abstract aggregate, "the population."</strong> Numbers come to be seen as telling the truth about a society.</li>
+<li><strong>Statistik</strong> (Germany): descriptive knowledge of the state.</li>
+<li>State classification creates the <strong>administrative grid</strong>.</li>
+</ul>
+
+<h3>3. Performativity</h3>
+<div class="card key"><span class="label">Definition</span><p><strong>Performativity:</strong> things that describe the world (language, concepts, models, classifications, measurement systems, predictions, automated decisions) can shape and even <strong>make</strong> the phenomena they describe. The slide quotes Scott (p. 24): state fictions "transformed the reality they presumed to observe."</p></div>
+<p>The deck's diagnostic questions: What does this representation <em>do</em> in the world? What assumptions does it naturalize? What identities does it impose? Whose agency does it serve? What makes the knowledge productive? How does performativity serve social control?</p>
+
+<h3>4. Counting a new nation and an "avalanche of numbers"</h3>
+<ul>
+<li>The <strong>1790 U.S. Census</strong> sorted people into free white males 16 and over, free white males under 16, free white females, all other free persons, and slaves. The categories themselves encode the social order.</li>
+<li>The age of revolutions brought an <strong>"avalanche of printed numbers."</strong></li>
+</ul>
+
+<h3>5. Case study: Quetelet's "average man"</h3>
+<ul>
+<li>Adolphe Quetelet's <strong>social physics</strong> found regularities in society, such as a table of murders in France by year and by weapon.</li>
+<li>He described distributions of human traits and built the <strong>"average man."</strong> The <strong>normal curve</strong> became an ideal type or norm, and deviation from it got read as "abnormal" or pathological.</li>
+<li>Statistics now measured <strong>differences</strong> within populations, not just totals. That sets up L9.</li>
+</ul>
+
+<div class="card"><span class="label">L8 takeaways</span><ul>
+<li>Statistics, the state and populations made one another, through the state's interest in governing territory and increasing its power.</li>
+<li>States "see" populations through simplifying abstractions: an <strong>administrative grid</strong>. These abstractions reflect the assumptions, interests and norms of those in power, and they are <strong>performative</strong>.</li>
+<li>Statistics lets society see itself in new ways: the sovereign's view from above, abstract tables and graphs, and social regularities that constitute "society."</li>
+<li>It also creates an interest in <strong>"norming"</strong> populations and assessing difference.</li></ul>
+<p><strong>Tools:</strong> performativity, power, classification. <strong>Terms:</strong> state, population, biopower, political arithmetic(k), Statistik, normal curve. <strong>Case studies:</strong> John Graunt's tables; Adolphe Quetelet's "Average Man."</p></div>
+
+<h2 id="scott">Reading · James C. Scott, "Nature and Space," <em>Seeing Like a State</em> ch. 1 (pp. 11–33) · required for L8</h2>
+<p><strong>What it is:</strong> the opening chapter of a political scientist's book on why big state schemes to improve people's lives fail. His core claim is that certain kinds of state knowledge and control need a <strong>narrowing of vision</strong>. That tunnel vision makes a complex reality <strong>legible</strong>, so it can be measured, counted, seen in aggregate and controlled.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Scientific forestry</strong> (Prussia and Saxony, roughly 1765–1800). The state's fiscal interest reduced a forest to one number: the revenue from timber. Out of view went foliage, fruit, bark, game, peasants' grazing and firewood, and the forest's role in worship and refuge. The words changed too: valuable plants became "crops," the rest "weeds"; insects became "pests"; trees became "timber" or "trash" trees.</li>
+<li><strong>The grid, then the remake.</strong> Foresters surveyed sample plots and built tables around a <em>Normalbaum</em> (standard tree), so the forest could be "read" from an office. The decisive step came next: they <strong>remade the real forest to match the model</strong>. Underbrush was cleared, and same-age Norway spruce were planted in straight rows. The forest became easy to count, manage and audit.</li>
+<li><strong>Success, then failure.</strong> It worked for one rotation. By the second, soils and nutrient cycles broke down, production fell sharply (Scott cites a 20–30 percent loss) and <strong>Waldsterben</strong> ("forest death") followed. The monoculture was vulnerable to pests and storms. What the grid left out came back to wreck the plan.</li>
+<li><strong>Social facts, "raw and cooked."</strong> States simplify people the same way, to tax, conscript and control. Absolutist France was "all thumbs and no fingers" (Scott borrows this from Lindblom), unable to see local life. Unlike trees, people resist through flight, evasion and revolt.</li>
+<li><strong>Local measures were illegible on purpose.</strong> Before the metric system, units were human-scale and tied to tasks: a basketful, a day's plowing, a "farm of one cow." The same unit name meant different amounts in different towns. A farmer's "four to seven baskets" says more about risk than an average of 5.6.</li>
+<li><strong>Measurement is political.</strong> Lords enlarged the bushel or heaped it instead of leveling it to squeeze more from tenants. Control of measurement was an <strong>attribute of power</strong>.</li>
+<li><strong>The metric revolution.</strong> Markets, popular grievances and the French Revolution pushed one uniform system ("one king, one law, one weight, and one measure"). It went with equal, "unmarked" citizenship, so it was partly <strong>emancipatory</strong>. Adoption was still slow and needed enforcement.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Scott is the go-to source for <strong>legibility</strong>, the <strong>view from above</strong> and <strong>performativity</strong>. The Review Guide asks why forestry and the metric system are alike. Both make a complex, local reality legible to a central authority by simplifying and standardizing it, and both then <strong>reshape that reality</strong> to fit the grid. Legible <em>to the state</em>, <em>for</em> taxation, conscription and control. Note his balance: simplification can be emancipatory (equal citizenship), but what it leaves out can come back to bite.</p></div>
+
+<h2 id="l9">L9 · Eugenics and Statistics (Wed 9/16)</h2>
+<h3>1. Case study: Francis Galton, regression and eugenics</h3>
+<ul>
+<li>Galton's original diagram used a straight-line fit to predict children's heights from their parents'. He called the effect <strong>"reversion towards mediocrity"</strong> before it became "regression towards the mean."</li>
+<li>He studied the inheritance of physical, mental and <em>moral</em> traits. He adapted Quetelet's curve into distributions of "men of talent" and a normal curve of "genetic worth" lined up with social class. <em>Hereditary Genius</em> (1869) has a chapter ranking races.</li>
+<li>He opened an Anthropometric Laboratory (1884) and defined <strong>eugenics</strong> (1909) as the science of improving the inborn qualities of a race.</li>
+<li>Eugenics is <strong>biopower</strong>: state-directed "better breeding."</li>
+</ul>
+
+<h3>2. Mathematical statistics as eugenic science</h3>
+<p>The founders are <strong>Galton</strong> (1822–1911), <strong>Karl Pearson</strong> (1857–1936) and <strong>Ronald Fisher</strong> (1890–1962). <strong>Significance testing</strong> grew out of eugenic questions about whether populations differ. Statistics also worked as <strong>rhetoric</strong>: it claimed objectivity, a "view from nowhere."</p>
+
+<h3>3. Anatomy of eugenics</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Feature</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Focus on populations</td><td data-label="Meaning">Reproduce "desirable" traits and eliminate "undesirables"</td></tr>
+<tr><td>Heredity as math</td><td data-label="Meaning">Heritability can be captured in mathematical laws</td></tr>
+<tr><td>Biology over society</td><td data-label="Meaning">Populations governed by natural selection; social factors treated as negligible</td></tr>
+<tr><td>Norming and ranking</td><td data-label="Meaning">Groups (class, race, disability, ethnicity, "genius") sorted and ranked by claimed biological worth</td></tr>
+<tr><td>View from above</td><td data-label="Meaning">Managed and optimized by the state</td></tr>
+<tr><td>Motivating fears</td><td data-label="Meaning">Degeneration, national vitality, different birth rates across groups; women's bodies and fertility a main target</td></tr>
+</tbody></table></div>
+
+<h3>4. Eugenics in practice, including close to home</h3>
+<ul>
+<li>American Eugenics Society exhibits (1926), the Eugenics Record Office (Laughlin and Davenport), British "positive eugenics" posters in the 1930s.</li>
+<li><strong>Stanford and Silicon Valley:</strong> David Starr Jordan (Stanford's first president) led the U.S. movement. <strong>Lewis Terman</strong> created the Stanford-Binet <strong>IQ test</strong>; his son Frederick Terman built Stanford Research Park. William Shockley is also named.</li>
+<li><strong>Afterlives after 1945:</strong> private choices (genetic counseling, screening, ancestry tests), managing women's fertility in global development, IQ testing and scientific racism, immigration restriction, and today's Silicon Valley pronatalism and embryo selection for IQ (2025 press coverage).</li>
+</ul>
+
+<h3>5. Why the history matters</h3>
+<p>The point is <strong>not</strong> that statistics is inherently eugenicist. History helps us reckon with violent pasts, <strong>denaturalize</strong> assumptions, and see that disciplines were complicit. It sensitizes us to the danger of managing populations from above with simple metrics that <strong>normalize and pathologize</strong> bodies, and it clarifies what's new today.</p>
+
+<div class="card"><span class="label">L9 takeaways</span><ul>
+<li>Linear regression and correlation came out of research on human heredity, driven by an interest in <strong>controlling</strong> heredity at the population level. That practice became eugenics.</li>
+<li>The founders of modern mathematical statistics founded and promoted eugenics as a science, a political technique and a social movement. Statistics and eugenics were <strong>co-produced</strong>.</li>
+<li>Eugenics was almost always tied to white supremacist, elitist and ableist visions of a "desirable" order.</li>
+<li>Both belong to the longer co-production of state, population and statistics (<strong>biopower</strong>). Eugenic ideas still linger in powerful institutions.</li></ul>
+<p><strong>Tools:</strong> power, classification, identity/positionality. <strong>Terms:</strong> eugenics, biopower, regression to mediocrity, Karl Pearson, Ronald Fisher, significance testing, Lewis Terman/IQ testing, Stanford. <strong>Case study:</strong> Francis Galton, linear regression and eugenics.</p></div>
+
+<h2 id="clayton">Reading · Aubrey Clayton, "How Eugenics Shaped Statistics" (Nautilus, Oct 2020) · required for L9</h2>
+<p><strong>What it is:</strong> a mathematician's essay on the eugenic roots of the statistical tools every data science student uses. It opens with University College London removing Galton's and Pearson's names from buildings and statistics societies renaming awards named for Fisher. Clayton compares it to finding that Stonewall Jackson had invented quantum physics.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Galton</strong> coined "nature vs. nurture," invented regression and correlation, popularized the bell curve for human ability, and ranked races. Where Quetelet saw one "average man," Galton assumed each race had its own curve.</li>
+<li><strong>Pearson</strong> founded mathematical statistics and the journal <em>Biometrika</em>. His <strong>chi-squared test</strong> set the template of a significance test (null hypothesis, test statistic, p-value cutoff). He used skull measurements to argue for distinct races, argued in a 1900 address for war against "inferior races," and still claimed his work was impartial. The first university department of mathematical statistics grew out of his Galton eugenics chair.</li>
+<li><strong>Fisher</strong> coined "maximum likelihood," "sufficient statistic" and ANOVA, and wrote <em>Statistical Methods for Research Workers</em> (1925). He was also a committed eugenicist who backed sterilization laws and opposed UNESCO's 1950 statement on race.</li>
+<li><strong>Real-world harm.</strong> Eugenics fed the UK Mental Deficiency Act (1913), U.S. marriage bans, immigration restrictions and forced sterilization. Hitler called an American eugenics book (by Madison Grant) his "bible."</li>
+<li><strong>The link to today's critiques.</strong> For eugenicists it was enough to show a difference <em>existed</em>. Significance asks "whether," not "how much." That habit survives in today's misuse of p-values (the ASA now advises against saying "statistically significant"). Clayton's line: data don't speak for themselves.</li>
+<li><strong>Conclusion:</strong> statistics is a human enterprise. It should give up the ideal of perfect objectivity and become more inclusive.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Use Clayton to show <strong>co-production</strong> (the tools and the politics grew together) and to challenge claims of <strong>objectivity</strong>. The Review Guide asks what this history helps us do if we keep using statistics. Answer: question the claim that methods are neutral, ask whose questions the tools were built to answer, watch for norming and ranking of groups, and remember that data don't speak for themselves. It pairs with Porter (Week 6) on why "objective" numbers persuade.</p></div>
+
+<h2 id="l10">L10 · Taking the Global View (Fri 9/18)</h2>
+<p><strong>Purpose:</strong> see how a "global view" was built through administrative statistics, and ask what's at stake in governing from above, including the hope of "doing good" from above. Case study: <strong>Gapminder.org</strong> population data, set against less innocent stories about global fertility and population control.</p>
+
+<h3>1. The administrative state's toolkit</h3>
+<ul>
+<li>The <strong>administrative grid</strong> again: the 1940 U.S. Census asked location, household, name, relation, sex, race, age, education, birthplace, earlier residence and employment.</li>
+<li>The <strong>administrative state</strong> and the Federal Statistical System produce indicators such as <strong>CPI</strong> and <strong>GDP</strong>.</li>
+<li>Tools that make administrative data: standardized categories, data processing, record matching, controlled archiving, survey design and sampling. States aren't the only users; insurers, pollsters and marketers use them too.</li>
+</ul>
+
+<h3>2. What makes things "global" (after WWII)</h3>
+<ul>
+<li><strong>Cold War:</strong> First, Second and Third Worlds.</li>
+<li><strong>Decolonization:</strong> independence movements, non-aligned nations, the Global South.</li>
+<li><strong>Economic globalization:</strong> flows of goods and capital, multinationals, and "development" imagined as a linear path.</li>
+<li><strong>International institutions:</strong> the <strong>UN</strong>, World Bank and <strong>IMF</strong>, often run from the Global North, with data used for international management. The deck shows UN Stats, the IMF datamapper and Gapminder charts.</li>
+</ul>
+
+<h3>3. Questions to ask of global data</h3>
+<ul>
+<li><strong>Narratives:</strong> what story does the data tell?</li>
+<li><strong>Power:</strong> what counts, and whose lives matter?</li>
+<li><strong>Expertise and authority:</strong> who gets to see and decide?</li>
+<li><strong>Representation, "not just rights but wrongs":</strong> representations simplify and can be well meant, but the people represented can experience them as obscure, incomplete, instrumentalizing, unfair or out of their control.</li>
+</ul>
+
+<h3>4. Bonus slides: the fertility story</h3>
+<p>Who fears a "population explosion," and where did the fear come from? After WWII, eugenic concerns moved into <strong>demography</strong> and <strong>"family planning."</strong> Fertility management could continue colonial relations and treat poor women of color as experimental subjects. The problem got framed as women in poor countries having too many babies, which left out capital flows, wages, migration and pollution. Policy language shifted from <strong>"population control"</strong> (1950s–60s) to <strong>"women's empowerment"</strong> (1990s–2000s).</p>
+
+<div class="card"><span class="label">L10 takeaways</span><ul>
+<li>See how global views got built up, and look for the role of the administrative state and its successors.</li>
+<li>Don't take global views for granted. "The global" is a very modern (post-WWI) view. Know the institutions and narratives behind it. Global datasets come with the <strong>view from above</strong>, so ask who makes them, how, why and what they leave out.</li>
+<li>Concrete example: Gapminder and global fertility data, versus alternative narratives centered on people on the ground.</li></ul>
+<p><strong>Tools:</strong> narratives, power, identity/positionality, representation, performativity. <strong>Terms:</strong> administrative state, United Nations (UN), International Monetary Fund (IMF), development, fertility, demography, "family planning." <strong>Case study:</strong> Gapminder.org.</p></div>
+
+<h2 id="brooks">Reading · Andrew Brooks, "Why Are Certain Countries Poor? Dismantling Comparative Models of Development" (<em>Bullsh*t Comparisons</em>, 2024, ch. 8) · for L10</h2>
+<p><strong>What it is:</strong> a geographer's chapter arguing that the usual way of comparing countries (each judged on its own, ranked on a ladder) is misleading. Poverty and wealth are <strong>relational</strong>: they are produced by connections between places.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>The HDI.</strong> The Human Development Index combines life expectancy, education and income, so it's better than GDP alone and probably the best measure available. But it can mislead: Ireland ranked near the top partly because multinational profits booked there for tax reasons inflated its income figures.</li>
+<li><strong>The "ladder of development."</strong> Walt Rostow's five stages of growth (1960), subtitled "A Non-Communist Manifesto," pictured every country climbing the same steps toward mass consumption. The flaw: rich countries' "take-off" relied on <strong>colonial extraction</strong> (Mozambican cotton for Portuguese mills, Indian tea, Liberian rubber), and today's poor countries have no one to extract from.</li>
+<li><strong>"Stuck in the waiting room."</strong> Treating poor countries as just "behind" (Chakrabarty's "waiting room of history") ignores that they share one economic system with rich ones. Geography-is-destiny explanations are discredited, and Blaut calls the whole view "the colonizer's model of the world."</li>
+<li><strong>Relational comparison.</strong> Rodney's "development of underdevelopment": a <strong>core</strong> grew rich partly by building advantages over a <strong>periphery</strong> that supplies raw materials, crops and cheap labor and carries debt. South Korea escaped by changing its relationships (protected industry, ties to Washington, little debt).</li>
+<li><strong>Sierra Leone case.</strong> Its life expectancy today resembles Britain's around 1912, so it's tempting to call it "behind." Brooks argues it's in a painful <em>present</em>, not the past. Its skilled nurses and doctors migrate to the UK's NHS (the <strong>medical brain drain</strong>), so Britain's good health outcomes are partly drawn from Sierra Leone. Aid is a sticking plaster on that wound.</li>
+<li><strong>Conclusion:</strong> keep comparing, but relationally, honestly and aware of your own position.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Brooks is the <strong>critique of the global view from above</strong>. Use him to show how a ranking (HDI) and a <strong>narrative</strong> (the development ladder) hide <strong>power</strong> relations, and how relational comparison brings them back. He pairs with L10's Gapminder case and with Scott on what simplified views leave out.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>State / population</dt><dd>The modern state governs a territory and a "population," an abstract aggregate that statistics made visible.</dd>
+<dt>Biopower (Foucault)</dt><dd>Power that takes human life (births, deaths, health, reproduction) as its object and resource.</dd>
+<dt>Political arithmetic(k)</dt><dd>17th-century English counting for the state (Petty, Graunt).</dd>
+<dt>Statistik</dt><dd>German descriptive "science of the state."</dd>
+<dt>Administrative grid</dt><dd>The state's system of categories for seeing and managing people and land (census categories, cadastral maps).</dd>
+<dt>Legibility (Scott)</dt><dd>Making complex local reality readable to a central authority by simplifying and standardizing it.</dd>
+<dt>Performativity</dt><dd>Representations, classifications and measures shape or create what they describe.</dd>
+<dt>View from above</dt><dd>The sovereign's or institution's synoptic, aggregate view, which leaves out local knowledge.</dd>
+<dt>Normal curve / "average man"</dt><dd>Quetelet's ideal type; deviation from it got read as abnormal or pathological.</dd>
+<dt>Eugenics</dt><dd>Galton's science of "improving" a race's inborn qualities through managed reproduction.</dd>
+<dt>Regression to mediocrity</dt><dd>Galton's original name for regression to the mean, from his heredity studies.</dd>
+<dt>Significance testing</dt><dd>Pearson and Fisher's method for deciding if a difference "exists," built on eugenic questions.</dd>
+<dt>Administrative state</dt><dd>Government run through bureaucracies and statistical systems (census, CPI, GDP).</dd>
+<dt>Development / demography / "family planning"</dt><dd>Post-WWII frames for managing global populations and fertility, often from the Global North.</dd>
+<dt>HDI</dt><dd>Human Development Index: life expectancy, education and income combined.</dd>
+<dt>Relational comparison (Brooks)</dt><dd>Explaining wealth and poverty through connections between places (core and periphery), not as separate stages.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Weeks 2–3 (Making Data, Making People):</strong> classification, representation and the view from above/below now get their historical roots. Quetelet's "average man" is a case of making up people.</li>
+<li><strong>Week 5 (Privacy):</strong> the state's growing record-keeping is what 1970s privacy law (FIPs, the Privacy Act) reacted to.</li>
+<li><strong>Week 6 (Surveillance, Quantification):</strong> Foucault's panopticism extends biopower. Porter explains why the numbers this week produced came to feel objective.</li>
+<li><strong>Week 7 (Automated Decision-Making):</strong> Eubanks and Fourcade &amp; Healy show scoring and ranking people from above, today's version of norming populations.</li>
+<li><strong>Week 9 (Silicon Valley):</strong> Stanford's eugenic history (Jordan, Terman) sits underneath the Valley's origin story.</li>
+<li><strong>Week 13 (Data from Below):</strong> the alternative to the view from above that this week critiques.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What does it mean that statistics, the state and populations "made one another"?
+<details><summary>Answer</summary>States wanted to govern territory and grow their power, so they counted people. Counting created "the population" as an abstract aggregate, and statistics grew as the state's science. Each depended on the others (L8).</details></li>
+<li>Define performativity and give one example from this week.
+<details><summary>Answer</summary>Representations and classifications shape the reality they describe. Examples: German foresters replanting the forest to match their tables; census categories (1790) entrenching social divisions; the normal curve turning "average" into "normal."</details></li>
+<li>Why does Scott compare scientific forestry to the metric system? Legible to whom, for what?
+<details><summary>Answer</summary>Both simplify and standardize a complex, local reality so a central state can see and manage it, and both reshape reality to fit the grid. Legible to the state, for taxation, conscription and control.</details></li>
+<li>What went wrong with scientific forestry?
+<details><summary>Answer</summary>After a first-rotation success, the monoculture degraded the soil, production fell, pests and storms hit, and "forest death" (Waldsterben) followed. What the model left out came back.</details></li>
+<li>Name the three founders of mathematical statistics and one tool each is linked to.
+<details><summary>Answer</summary>Galton (regression, correlation), Pearson (chi-squared test, Biometrika), Fisher (maximum likelihood, ANOVA, Statistical Methods for Research Workers). All three promoted eugenics.</details></li>
+<li>If we keep using statistics, what does Clayton's history help us do?
+<details><summary>Answer</summary>Drop the claim of perfect objectivity, ask what questions the tools were built to answer, notice when methods norm and rank groups, and remember that data don't speak for themselves.</details></li>
+<li>What does L10 mean by saying global datasets "come with the view from above"? Use Gapminder.
+<details><summary>Answer</summary>Global data is made by states and international institutions (UN, IMF, World Bank), often from the Global North, for managing populations. Gapminder's fertility charts can frame the problem as women in poor countries having too many babies, leaving out capital flows, wages, migration and colonial history.</details></li>
+<li>How does Brooks's Sierra Leone case show relational comparison?
+<details><summary>Answer</summary>Sierra Leone isn't simply "behind" Britain. Its trained nurses and doctors migrate to the NHS, so Britain's good health outcomes are partly drawn from Sierra Leone's poor ones. The two are connected, not on separate rungs of a ladder.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 4 - How Was the World Datafied?), the L8, L9 and L10 slide decks, the Course Review Guide, and the three readings (Scott, Clayton, Brooks). Summaries are paraphrased. Image-only slides (L10 global data charts) are summarized from their titles.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

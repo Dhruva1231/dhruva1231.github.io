@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 1 TL;DR: Foundations</title>
+<meta name="description" content="Lectures 1–2 (Wed 8/26, Fri 8/28) and the required reading. This was the first week of the Midterm 1 range (Thu 9/24). Midterm 2 also covered weeks 1–9, and the final covers everything, so these tools">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 1 TL;DR: Foundations</h1>
+<p class="sub">Lectures 1–2 (Wed 8/26, Fri 8/28) and the required reading. This was the first week of the Midterm 1 range (Thu 9/24). Midterm 2 also covered weeks 1–9, and the final covers everything, so these tools and Winner's argument come back all semester.</p>
+<p class="meta">Sources: L1 "Introduction" and L2 "Making the Datafied World 2" slides (bCourses schedule), Winner "Do Artifacts Have Politics?" (Daedalus, 1980). L2 had no readings. No optional readings this week.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l1">L1 · Introduction (technologies have politics, the HCE toolkit)</a></li>
+<li><a href="#winner">Reading · Winner, "Do Artifacts Have Politics?"</a></li>
+<li><a href="#l2">L2 · Making the Datafied World 2 (the rental-pricing case)</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Technologies aren't neutral tools. They're <strong>ways of building order in the world</strong>: their material design can structure power, settle political questions and engineer relationships between people, and then fade into the landscape (<strong>"technologies have politics"</strong>). The datafied world works the same way. A rental-pricing algorithm is a <strong>sociotechnical system</strong>, not just "the algorithm," and the story that it is simply inevitable is <strong>technological determinism</strong>. The course hands you an <strong>HCE toolkit</strong> to see this, starting with four tools: <strong>power, sociotechnical systems, identity/positionality and narratives</strong>.</p></div>
+<ul>
+<li><strong>L1:</strong> Robert Moses's low overpasses as the founding example, five ways technology structures social order, and the first four HCE tools with their diagnostic questions.</li>
+<li><strong>Winner:</strong> the classic essay. Artifacts have politics in two ways. Either a design <em>settles an issue</em> in a community, or a technology is <em>inherently political</em> (it requires, or fits strongly with, a particular arrangement of power).</li>
+<li><strong>L2:</strong> the "datafied world" and its layers, a worked case (RealPage-style rental-pricing algorithms) run through all four tools, technological vs. societal vs. sociotechnical narratives, and "everydayness" and "world-making."</li>
+</ul>
+
+<h2 id="l1">L1 · Introduction (8/26)</h2>
+<h3>1. Opening hook</h3>
+<p>The lecture opened on current AI infrastructure news (OpenAI's announcement of new "Stargate" data-center sites, and a Boston Review piece from August 2026), then jumped back to Langdon Winner and <strong>Robert Moses</strong> (pictured in 1938, with the Grand Central Parkway on Long Island). The move is the whole course in miniature: today's big data and AI systems can be read the way Winner read bridges.</p>
+
+<h3>2. Technologies have politics</h3>
+<p>The slides quote Winner twice. Moses's concrete-and-steel structures embody a <strong>systematic social inequality</strong>, a way of <strong>engineering relationships among people</strong> that eventually becomes "just another part of the landscape." And technologies are "ways of building order" in the world: the issues that divide or unite people are settled not only in politics proper but in tangible arrangements of steel, concrete, wires and transistors.</p>
+<div class="card key"><span class="label">Five ways technology structures social order (from the slides)</span>
+<ol>
+<li>It <strong>integrates into everyday life</strong>.</li>
+<li>It <strong>becomes part of the landscape</strong> (it stops being noticed).</li>
+<li>It <strong>embodies social values, positions and narratives</strong>.</li>
+<li>It <strong>engineers relationships</strong> between people.</li>
+<li>It <strong>becomes an obligatory passage point</strong> (you have to go through it).</li>
+</ol>
+<p>This list comes back in L2 and L3 (where the last item becomes "a necessary passage point / depended upon"). It's a ready-made checklist for any case.</p></div>
+
+<h3>3. The HCE toolkit</h3>
+<p>The full toolkit has 11 tools: <strong>Power, Sociotechnical Systems, Narratives, Identity/Positionality, Agency, Classification, Co-production, Labor, Performativity, Representation, Vulnerability</strong>. Week 1 introduces the first four. The slides stress what tools are for: they help you <strong>see, act and make things</strong> and think contextually, but they are <strong>not algorithms for ethical action</strong>.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Tool</th><th>Course definition (paraphrased)</th><th>Key diagnostic questions</th></tr></thead><tbody>
+<tr><td>Power</td><td data-label="Definition">The <strong>asymmetric capacity</strong> of a person or technology to structure or alter the behavior of others. Scientific and technological power is intertwined with political power.</td><td data-label="Ask">How does the technology shift power, and in whose favor? Is it explicit or covert? Who can challenge it, and what checks exist? Always ask <strong>"Who decides?"</strong> and also who decides who decides. Power can work by shaping the <em>decision premises</em> of others.</td></tr>
+<tr><td>Sociotechnical systems</td><td data-label="Definition">A system where people's and technologies' actions are so intertwined that you <strong>can't isolate the "technical part"</strong> and deal with it on its own.</td><td data-label="Ask">What ensemble of human, non-human and technical agents makes it work? Where does "the technology" blur into the rest? Who is served by focusing only on the technology? How are risk and responsibility distributed, and who carries the burden when it fails?</td></tr>
+<tr><td>Identity/Positionality</td><td data-label="Definition">Life-shaping, socially conditioned aspects of selfhood (gender, race, class, disability, immigration, income). Identity is not only how you see yourself but <strong>how society sees and treats you</strong> (positionality). It shapes and is shaped by technology.</td><td data-label="Ask">Who are the stakeholders? Who's at the table and who isn't? Whose identity is shifted or redefined? Who is treated as having no positionality, just "speaking for everyone"? How does <em>your</em> positionality shape what you see?</td></tr>
+<tr><td>Narratives</td><td data-label="Definition">Stories in time that explain what matters to people: who they are, how the world works, what must be done, and which futures seem possible, desirable or <strong>inevitable</strong>. They can feel natural, so they always need questioning.</td><td data-label="Ask">What is the narrative, and whose story is it? Who has agency in it? What outcomes does it make seem natural or impossible? Where did it come from? Does it reproduce a template? What alternative narratives does it crowd out?</td></tr>
+</tbody></table></div>
+
+<p>The rest of L1 was logistics (sections, warm-ups, PollEv, the course reader) and staff introductions, which aren't exam content.</p>
+
+<div class="card"><span class="label">L1 takeaways</span><ul>
+<li>Explain what it means that <strong>"technologies have politics"</strong>: they structure social order and exert power in specific ways <strong>through their material configuration</strong>, using Moses's overpasses (Winner).</li>
+<li>Get familiar with the first four HCE tools and how they help make sense of a simple case.</li></ul>
+<p><strong>Tools:</strong> power, sociotechnical systems, identity/positionality, narratives. <strong>Terms:</strong> "technologies/artifacts have politics." <strong>Case study:</strong> Robert Moses's overpasses.</p></div>
+
+<h2 id="winner">Reading · Langdon Winner, "Do Artifacts Have Politics?" (Daedalus, 1980) · required for L1</h2>
+<p><strong>What it is:</strong> a short political-theory essay arguing that machines, structures and systems can be judged not only for efficiency or side effects but for the ways they <strong>embody specific forms of power and authority</strong>. By "politics" Winner means <strong>arrangements of power and authority in human associations</strong>, plus the activities inside those arrangements. By "technology" he means pieces or systems of hardware.</p>
+
+<h4>The two positions he's arguing against</h4>
+<div class="tablewrap"><table class="stack"><thead><tr><th>View</th><th>What it says</th><th>Winner's verdict</th></tr></thead><tbody>
+<tr><td>Technological determinism</td><td data-label="Claim">Technology develops by its own internal dynamic and then, unmediated, molds society to fit its patterns.</td><td data-label="Verdict">Naive. Ignoring how social and economic forces shape technology gets you nowhere.</td></tr>
+<tr><td>Social determination of technology</td><td data-label="Claim">What matters isn't the technology itself but the social or economic system it's embedded in. Find the power holders behind it and you've explained everything.</td><td data-label="Verdict">A needed corrective, but taken literally it implies technical things don't matter at all. Winner wants a <strong>complement</strong>: take artifacts themselves seriously.</td></tr>
+</tbody></table></div>
+
+<h4>Way 1: technical arrangements as forms of order</h4>
+<p>The design or arrangement of a device <strong>settles an issue in a particular community</strong>. These cases are flexible: a similar device could have been built with different political effects.</p>
+<ul>
+<li><strong>Moses's overpasses.</strong> About 200 low overpasses on Long Island parkways, some with only about nine feet of clearance, were built (per Robert Caro's biography) to keep buses off. Car-owning upper and middle-class whites could reach Jones Beach. Poor and Black people, who mostly rode transit, were kept out because 12-foot buses couldn't pass. Moses also vetoed a rail extension to the beach. The bridges outlast the man and his alliances.</li>
+<li><strong>Other built examples:</strong> Haussmann's wide Paris boulevards, meant to prevent street fighting like 1848. Late-1960s campus plazas and buildings designed to defuse demonstrations.</li>
+<li><strong>McCormick's reaper plant (1880s).</strong> Untested pneumatic molding machines (about $500,000) were installed to break the skilled workers' union. They made worse castings at higher cost and were dropped after three years, but by then the union was gone. Efficiency wasn't the point.</li>
+<li><strong>No conspiracy needed.</strong> The 1970s disability movement showed that buses, buildings, sidewalks and plumbing excluded disabled people mostly through <em>neglect</em>, not intent.</li>
+<li><strong>The tomato harvester (University of California).</strong> Researchers bred hardier, less tasty tomatoes to fit the machine. Each machine cost over $50,000, which suited only big growers. Growers fell from about 4,000 (early 1960s) to about 600 (1973), and roughly 32,000 jobs were lost by the late 1970s. No one plotted this. The "deck has been stacked" in advance by decades of agricultural research favoring agribusiness. A farmworker group sued the University over it.</li>
+</ul>
+<p>Two kinds of choices matter: the <strong>"yes or no"</strong> choice to adopt a technology at all, and <strong>design choices after adoption</strong> (adding electronic sorters to the harvester changed who benefited). Winner cites David Noble's study of two machine-tool designs with different consequences for management vs. workers (that's the L21 reading). The <strong>greatest latitude of choice is at first introduction</strong>. After that, choices harden into equipment, investment and habit, so technological innovations are like <strong>legislative acts or political foundings</strong>.</p>
+
+<h4>Way 2: inherently political technologies</h4>
+<p>Some technologies seem to <strong>require, or be strongly compatible with</strong>, particular political relationships, so choosing them is choosing a form of political life.</p>
+<ul>
+<li><strong>Engels, "On Authority":</strong> cotton mills, railways and ships at sea need coordination and subordination no matter who owns them. (Plato used the ship-and-captain analogy to argue for authority in the state. Marx, by contrast, thought machinery could dissolve the old division of labor.)</li>
+<li><strong>Strong version:</strong> the technology <em>requires</em> certain social conditions, as a practical necessity (e.g., the claim that accepting nuclear power means accepting a techno-scientific-industrial-military elite).</li>
+<li><strong>Weak version:</strong> the technology is <em>strongly compatible with</em> but doesn't strictly require them (solar advocates say decentralized solar suits democracy and equality).</li>
+<li>A further split: conditions <strong>internal</strong> to the system (how a factory is run) vs. <strong>external</strong> (effects on society at large).</li>
+<li><strong>The atom bomb</strong> is the clearest inherently political artifact: it demands a centralized, rigid chain of command whatever the regime.</li>
+<li><strong>Chandler's</strong> history of railroads argues large systems demanded centralized, hierarchical management. Whether that's truly <em>required</em> isn't purely an empirical question.</li>
+<li><strong>Practical necessity crowds out other moral reasons.</strong> Claims about liberty or equality get dismissed with "that's no way to run a railroad." Business leaders wonder why democracy should work for government if it doesn't work in the firm ("democracy stops at the factory gates").</li>
+<li><strong>Plutonium recycling</strong> could justify background checks, covert surveillance, wiretapping and even martial law to guard the fuel, a cost in civil liberties.</li>
+</ul>
+<p><strong>His conclusion:</strong> both interpretations apply in different circumstances, and one system can have flexible and intractable parts. The effects of renewable energy will depend on specific hardware and institutions. Context still matters: a ship at sea may need a captain, but a ship at the dock needs only a caretaker.</p>
+<div class="card key"><span class="label">Exam use</span><p>Winner is the course's anchor for the <strong>Power</strong> tool and for rejecting both technological and social determinism. Use the two ways as an analytic template for any data system: does its <em>design</em> settle who wins and loses (Moses, McCormick, the harvester), or does adopting it <em>require</em> a particular order (bomb, plutonium)? Stress that political effects can come from <strong>neglect or stacked incentives</strong>, not just intent, and that choices are most open <strong>at first introduction</strong>.</p></div>
+
+<h2 id="l2">L2 · Making the Datafied World 2 (8/28)</h2>
+<h3>1. The datafied world and its layers</h3>
+<p>The lecture's goals: introduce the datafied world (meaning, connections, layers), analyze one example (the rental market), and reinforce three concept pairs: <strong>making the world into data</strong>, <strong>technological determinism vs. sociotechnical narratives</strong>, and <strong>everydayness and world-making</strong>. The slides name four <strong>layers of the datafied world</strong>: <strong>reliable analytics</strong>, <strong>culture of algorithms</strong>, <strong>ubiquitous data</strong> and <strong>autonomous agents</strong>.</p>
+
+<h3>2. Case study: rental-pricing algorithms (RealPage)</h3>
+<p>The case was built from news coverage: ProPublica (Oct 2022) on the YieldStar rent-setting software, Wired (Aug 2024) on the antitrust lawsuit against RealPage, CalMatters (Dec 2024) on California lawmakers wanting to ban pricing software, and Inc. (Aug 2025) on a DOJ settlement with Greystar over AI rent pricing. Step one is always: <strong>where did it come from, and what's datafied about it?</strong></p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>What's datafied</th><th>What's not (directly) datafied</th></tr></thead><tbody>
+<tr><td>Renters' application data and rental history; property features (bedrooms, square feet, amenities); improvements; financial history (e.g., foreclosures); lease terms (monthly rent); days vacant, unit by unit and aggregated; retention after rent increases; local demographics; local market conditions</td><td data-label="Not datafied">Renters' experiences; their tradeoffs (pay rent vs. other options); whose money is paying the rent; stories of moving out or on; other qualitative experiences; structural dynamics; temporal structures (e.g., regulation)</td></tr>
+</tbody></table></div>
+
+<h3>3. The four tools applied</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Tool</th><th>What the slides point to</th></tr></thead><tbody>
+<tr><td>Power</td><td data-label="Applied">Actors: renters and landlords (individuals or organized? all landlords or just large ones?), governments (city bans, federal lawsuits), the analytics companies giving pricing recommendations, investigative journalists, and "whoever or whatever is actually driving increases in rent." Ask how data and algorithms shift power and who benefits.</td></tr>
+<tr><td>Sociotechnical systems</td><td data-label="Applied">More than "the algorithm": landlords supplying data about their properties and requiring tenants' data too, and <strong>many landlords using the same tool</strong> (a systemic effect). Also tenants' organizations, public-interest journalists, regulators (with a history of <strong>antitrust</strong>) and electoral politics.</td></tr>
+<tr><td>Identity/Positionality</td><td data-label="Applied">Wealth, income and class (individual or generational) shape your relation to the tool: access to housing, to becoming a landlord, to becoming a data scientist. And what does your own position lead you to look for?</td></tr>
+<tr><td>Narratives</td><td data-label="Applied">Competing stories: "just a new tool, not good or bad"; "cutting-edge and inevitable"; "a new way to exploit renters, so regulate or block it"; "price-gouging drives unaffordability" vs. "housing shortages were already there." <strong>Missing narratives:</strong> hardly anyone talks about <strong>violating people's privacy</strong>, and everyone fixates on the algorithm instead of asking what else is happening.</td></tr>
+</tbody></table></div>
+
+<h3>4. Three kinds of narrative</h3>
+<ul>
+<li><strong>Technological narrative:</strong> expanding capacities (processing, storage, cost, connectivity) lead from data collection to analytics to ML to AI, algorithms set the terms, and adoption is inevitable. That's <strong>technological determinism</strong>: technology drives history, then has "impacts" on society. The slides grant it captures something real but say it <strong>misses key things</strong>.</li>
+<li><strong>Societal narrative:</strong> the historical forces, economic logics and social structures that brought analytics into renting and got embedded in it, plus the people steering, protesting and regulating it. Ask who has agency and who benefits.</li>
+<li><strong>Sociotechnical narrative:</strong> combines the two. Making the algorithm, auditing it, renters' political or technical action, journalism and regulatory frames all belong in one story.</li>
+</ul>
+
+<h3>5. Everydayness and world-making</h3>
+<p><strong>Everydayness:</strong> data and datafication make up daily life. A slide (citing Shoshana Zuboff in the NYT, January 2020) lists what's now datafied: home, car, medical conditions, what you stream, location, how people move in your city, voice, what you eat and buy, children's play, school, brain waves, bloodstream. The course question: <em>how did these parts of everyday life become datafied?</em> <strong>World-making:</strong> datafication shapes <strong>power, meaning and social order</strong>, not just efficiency.</p>
+
+<div class="card"><span class="label">L2 takeaways</span><ul>
+<li>See how the four top-level HCE tools work in the datafied world.</li>
+<li>Describe the layers of the datafied world.</li>
+<li>Know the key concepts: <strong>technological determinism vs. sociotechnical narratives</strong>, and <strong>everydayness and world-making</strong>.</li></ul>
+<p><strong>Tools:</strong> power, sociotechnical systems, identity/positionality, narratives. <strong>Terms:</strong> datafied world, technological determinism, everydayness, world-making. <strong>Case study:</strong> rental-pricing algorithms (RealPage).</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>"Technologies / artifacts have politics" (Winner)</dt><dd>Technical things can embody specific forms of power and authority through their material design, not only through how they're used.</dd>
+<dt>Politics (Winner's definition)</dt><dd>Arrangements of power and authority in human associations, and the activities that take place within them.</dd>
+<dt>Technological determinism</dt><dd>The view that technology develops by its own logic, drives history, and then has "impacts" on society. The course treats it as a narrative that misses the social side.</dd>
+<dt>Social determination of technology</dt><dd>The opposite view: only the social and economic system matters, not the artifact. Winner calls it a useful corrective that goes too far.</dd>
+<dt>Technical arrangements as forms of order</dt><dd>Winner's first way: a specific design settles an issue in a community (Moses's bridges, McCormick's machines, the tomato harvester).</dd>
+<dt>Inherently political technologies</dt><dd>Winner's second way: systems that require (strong version) or are strongly compatible with (weak version) a particular political order (the bomb, nuclear power, solar).</dd>
+<dt>Obligatory passage point</dt><dd>One of the five ways technology structures social order: it becomes something everyone has to go through or depend on.</dd>
+<dt>HCE toolkit</dt><dd>Eleven analytic tools (power, sociotechnical systems, narratives, identity/positionality, agency, classification, co-production, labor, performativity, representation, vulnerability). Aids to seeing and acting, not algorithms for ethics.</dd>
+<dt>Power</dt><dd>The asymmetric capacity to structure or alter others' behavior. Core question: who decides, and who decides who decides?</dd>
+<dt>Sociotechnical system</dt><dd>People and technology so intertwined that the "technical part" can't be isolated and fixed on its own.</dd>
+<dt>Identity / positionality</dt><dd>Socially conditioned aspects of selfhood, including how society sees and treats you, which shape what you can see.</dd>
+<dt>Narratives</dt><dd>Stories that make some futures feel natural or inevitable. They need questioning precisely because they feel natural.</dd>
+<dt>Datafied world</dt><dd>A world made into data, with layers of reliable analytics, a culture of algorithms, ubiquitous data and autonomous agents.</dd>
+<dt>Everydayness</dt><dd>Datafication woven into ordinary daily life (home, car, streaming, food, school, body).</dd>
+<dt>World-making</dt><dd>Data and technology shape power, meaning and social order, rather than just describing the world.</dd>
+<dt>Sociotechnical narrative</dt><dd>An account that combines the technological and societal stories, including the people who build, audit, resist and regulate a system.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 2 (Making Data):</strong> L2's "what's datafied vs. not" table becomes L3's question of how data gets made, and the five-characteristics list returns in L3.</li>
+<li><strong>L21 Automation and Labor (Noble):</strong> Winner cites Noble's machine-tool study as an example of design choices shifting power between managers and workers.</li>
+<li><strong>Week 5 Privacy:</strong> L2 flagged privacy as the "missing narrative" in the rental case.</li>
+<li><strong>L13 Surveillance:</strong> Winner's plutonium example (surveillance and wiretapping justified by technical necessity) previews security-driven surveillance.</li>
+<li><strong>L20 AI Futures:</strong> techno-optimist "inevitability" stories (Andreessen) are technological determinism in narrative form.</li>
+<li><strong>Weeks 9–10 and L27:</strong> the Stargate data-center hook ties to Silicon Valley's political economy and to the environmental costs of AI infrastructure.</li>
+<li><strong>L31 Professional Codes:</strong> Winner returns with "Brandy, Cigars, and Human Values," so his view of technology as politics frames the ethics weeks too.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What does Winner mean by "technological determinism" and "social determination of technology," and what's his position on each?
+<details><summary>Answer</summary>Technological determinism: technology develops by its own internal dynamic and molds society. Social determination: only the social or economic system behind a technology matters. He rejects naive determinism, accepts social determination as a corrective, but says taken literally it ignores the artifacts themselves. He wants to add attention to the things.</details></li>
+<li>What does Winner mean by "politics"?
+<details><summary>Answer</summary>Arrangements of power and authority in human associations, plus the activities that take place within those arrangements.</details></li>
+<li>Explain the two ways a technology can be political, with one example of each.
+<details><summary>Answer</summary>(1) A specific design or arrangement settles an issue in a community, and similar devices could have been built differently (Moses's low bridges, McCormick's molding machines, the tomato harvester). (2) Inherently political technologies require, or are strongly compatible with, a particular political order (the atom bomb's centralized command, nuclear power and plutonium, solar and decentralization).</details></li>
+<li>Why does the tomato harvester matter to Winner even though no one intended harm?
+<details><summary>Answer</summary>It shows political effects without conspiracy. Decades of research favoring agribusiness "stacked the deck," so the costly machine suited only large growers. Growers dropped from about 4,000 to about 600 and roughly 32,000 jobs disappeared. The machine embodies that social order.</details></li>
+<li>List the five ways technology structures social order from L1.
+<details><summary>Answer</summary>It integrates into everyday life, becomes part of the landscape, embodies social values/positions/narratives, engineers relationships, and becomes an obligatory passage point.</details></li>
+<li>Apply the sociotechnical-systems tool to rental-pricing algorithms. What's there besides "the algorithm"?
+<details><summary>Answer</summary>Landlords feeding in property data and requiring tenants' data, many landlords using the same tool (systemic effect), tenants' organizations, journalists, regulators and antitrust history, and electoral politics. Focusing only on the algorithm hides these.</details></li>
+<li>Give two things the rental market datafies and two it doesn't, and say why the gap matters.
+<details><summary>Answer</summary>Datafied: application data and rental history, lease terms, days vacant, retention after increases, local demographics. Not datafied: renter experiences, tradeoffs, stories of moving out, structural dynamics. What isn't counted can't easily shape the system's decisions.</details></li>
+<li>How do technological, societal and sociotechnical narratives differ?
+<details><summary>Answer</summary>Technological: capacities grow, algorithms set the terms, adoption is inevitable (determinism). Societal: historical forces, economic logics, embedded social structures and the people steering or resisting. Sociotechnical: combines both, including building, auditing, journalism, regulation and renters' action.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 1 - Foundations), the L1 and L2 slide decks, and the required Winner reading. Summaries are paraphrased. L1 logistics and staff slides aren't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

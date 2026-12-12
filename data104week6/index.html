@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 6 TL;DR: Making Social Order</title>
+<meta name="description" content="Lectures 13–15 (Mon 9/28, Wed 9/30, Fri 10/2) and the required readings. This week was in the Midterm 2 focus range (weeks 5–9) and is on the final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 6 TL;DR: Making Social Order</h1>
+<p class="sub">Lectures 13–15 (Mon 9/28, Wed 9/30, Fri 10/2) and the required readings. This week was in the Midterm 2 focus range (weeks 5–9) and is on the final.</p>
+<p class="meta">Sources: L13, L14 and L15 slides (bCourses schedule, plus the public PDF decks), Foucault "Panopticism" (<em>Discipline and Punish</em>, 1975), Porter "Objectivity and Authority: How French Engineers Reduced Public Utility to Numbers" (<em>Poetics Today</em>, 1991), and the Course Review Guide. Not read directly: Vasquez's NYT piece on the NYPD (summarized from the panels reproduced in the L13 slides) and the Ring "Search Party" ad (it doesn't appear in the slides). Skipped (optional): "The Most Surveilled Place in America" (L13) and Yeung, "Hypernudge" (L15). L15 has no required reading.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l13">L13 · Surveillance and Security</a></li>
+<li><a href="#foucault">Reading · Foucault, "Panopticism"</a></li>
+<li><a href="#vasquez">Reading · Vasquez, NYT on the NYPD</a></li>
+<li><a href="#ring">Reading · Ring "Search Party" ad</a></li>
+<li><a href="#l14">L14 · Quantification and Objectivity</a></li>
+<li><a href="#porter">Reading · Porter, "Objectivity and Authority"</a></li>
+<li><a href="#l15">L15 · Making Decisions</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>Data doesn't just describe society, it helps <strong>make social order</strong>. <strong>Surveillance</strong> sorts people, spots "deviations" and makes them actionable, and it falls unevenly (<strong>differential exposure</strong>). <strong>Numbers</strong> carry authority because modern, democratizing societies needed a way to build trust among strangers, so "<strong>objectivity</strong>" came to mean following impersonal rules (<strong>mechanical objectivity</strong>). And "<strong>decision-making</strong>" itself is a recent, Cold War-era way of framing human agency, now built into platforms through <strong>choice architecture</strong> and <strong>nudges</strong>. In all three, power works through systems that look neutral.</p></div>
+<ul>
+<li><strong>L13:</strong> three narrative templates for surveillance (<strong>1984</strong>/control, <strong>Panopticon</strong>/discipline, <strong>global analytics</strong>/security), how 9/11 and the PATRIOT Act normalized data surveillance, Snowden, and state-corporate partnerships.</li>
+<li><strong>Foucault:</strong> the plague town and Bentham's Panopticon show <strong>discipline</strong>: constant possible visibility makes people police themselves.</li>
+<li><strong>Vasquez (NYT):</strong> how the NYPD tracks New Yorkers through transit data, cameras, plate readers and social media, and shares it (from the slides).</li>
+<li><strong>Ring ad:</strong> required, but not shown in the slides; see the note.</li>
+<li><strong>L14:</strong> why we trust numbers. Quantification became a <strong>technology of distance</strong> and of trust, and objectivity came to mean rule-following.</li>
+<li><strong>Porter:</strong> French state engineers used cost-benefit numbers to justify public works because they faced public suspicion. Quantification comes from <strong>weakness</strong>, not strength.</li>
+<li><strong>L15:</strong> how agency got framed as "decision-making" (behaviorism, game theory, cognitive science, behavioral economics), and how nudges and <strong>hypernudges</strong> steer behavior at scale.</li>
+</ul>
+
+<h2 id="l13">L13 · Surveillance and Security (Mon 9/28)</h2>
+<p>The lecture opens with a Flock Safety license-plate-reader ad and a 2025 MIT Technology Review story about drones that could chase shoplifters, then polls: How might you be surveilled now? When have you changed your behavior because of it? Was it inevitable that we'd end up this exposed? Several slides reproduce panels from the NYT piece on the NYPD (see the Vasquez section).</p>
+<p><strong>Purpose:</strong> learn the narrative templates for surveillance; see how its current U.S. form emerged (civil liberties history, 9/11, the War on Terror, Snowden); see how it got normalized (government-corporate partnerships, security as the reason); and see how surveillance <strong>makes social order</strong> by sensing deviations and making them actionable, through punishment or <strong>preemption</strong>.</p>
+
+<h3>1. Three narrative templates</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Template</th><th>Mode</th><th>How it works</th><th>Its narrative</th></tr></thead><tbody>
+<tr><td><strong>#1 <em>1984</em></strong> (Orwell)</td><td data-label="Mode">Control the population</td><td data-label="How">An all-powerful surveillance state, Big Brother</td><td data-label="Narrative">You can't escape; you'll be totally dominated.</td></tr>
+<tr><td><strong>#2 Panopticon</strong> (Bentham)</td><td data-label="Mode">Discipline the inmates</td><td data-label="How">Always exposed, can't see the watcher, so you judge and change yourself</td><td data-label="Narrative">Monitor yourself so the watchers don't have to.</td></tr>
+<tr><td><strong>#3 Global analytics</strong></td><td data-label="Mode">Security</td><td data-label="How">Oversight across all channels; separate signal from noise; find, target, preempt (Palantir Gotham, Anduril)</td><td data-label="Narrative">Find and eliminate the bad actors and we'll be secure. Only bad actors need worry.</td></tr>
+</tbody></table></div>
+<p>What's at stake is <strong>privacy and much more</strong>: making social order (control, discipline, security) and today's social relations (profit, state-corporate partnerships, infrastructure that can be extended and repurposed).</p>
+
+<h3>2. From civil liberties to 9/11</h3>
+<ul>
+<li><strong>20th century:</strong> the Fourth Amendment; wartime fears of "internal enemies" and "aliens"; mail surveillance and wiretapping, with or without warrants.</li>
+<li><strong>21st century:</strong> the <strong>PATRIOT Act (2001)</strong> and NSA warrantless surveillance (the Terrorist Surveillance Program). The strategy: identify, track and <strong>preempt</strong> terrorists before they act.</li>
+</ul>
+
+<h3>3. Case study: Snowden NSA whistleblowing (2013)</h3>
+<p>Edward Snowden leaked documents on massive foreign and domestic surveillance. The first story showed Verizon giving the <strong>NSA</strong> daily access to phone <strong>metadata</strong> on about 120 million subscribers. The Washington Post published NSA slides on the <strong>PRISM</strong> program.</p>
+
+<h3>4. Normalized surveillance in the datafied world</h3>
+<p>The deck's list: <strong>bulk, cheap, granular, retrospective, predictive, continuous, ubiquitous, global, embedded, inconspicuous, suspicionless, automatic</strong>, running on extensible, repurposable infrastructure. What brings it into being: <strong>porous boundaries between corporations and the state</strong> (defense, policing and prisons). Examples include Anduril, a five-year chart of Palantir's soaring stock, and a run of 2020–2026 news clippings.</p>
+
+<h3>5. Surveillance culture and alternatives</h3>
+<ul>
+<li>Surveillance is "everywhere" and "everyday," but <strong>not the same for everyone</strong>. <strong>Differential exposure:</strong> some groups are targeted, others aren't. People respond differently too, including social segregation in public life.</li>
+<li><strong>Alternatives:</strong> individual agency (even Zuckerberg tapes over his laptop camera), contestation (a set of 2025–26 local news clips on pushback), and regulation, such as the GDPR's <strong>data minimization</strong> principle (collect only what's adequate, relevant and necessary for the purpose).</li>
+</ul>
+<p>Closing questions: who watches, who gets watched, what work the watching does, which deviations it maps; what social order gets built in, what should be beyond its reach, and what behavior we avoid because it would be marked as deviant.</p>
+
+<div class="card"><span class="label">L13 takeaways</span><ul>
+<li><strong>9/11 crystallized modern data-analytic surveillance</strong>, normalized in the name of anti-terrorism (security). Its impact is broad but not the same for everyone.</li>
+<li><strong>Narrative templates shape how we think of surveillance</strong>: control, discipline, security. <em>1984</em> and the panopticon are still templates. Datafication adds something new: <strong>targeted, differentiating precision</strong>.</li>
+<li><strong>Surveillance makes social order</strong>: differential exposure and responses, state-corporate partnerships, repurposing tools and datasets for new "others," and friction, resistance and alternative futures.</li></ul>
+<p><strong>Tools:</strong> power, sociotechnical system, positionality. <strong>Terms:</strong> <em>1984</em> (Orwell), Panopticon (Bentham), PATRIOT Act (2001), National Security Agency (NSA), differential exposure, data minimization. <strong>Case study:</strong> Snowden NSA whistleblowing.</p></div>
+
+<h2 id="foucault">Reading · Michel Foucault, "Panopticism," <em>Discipline and Punish</em> (1975; trans. Alan Sheridan, 1977) · required for L13</h2>
+<p><strong>What it is:</strong> a chapter from Foucault's history of the prison. It argues that modern power works less through the king's spectacular violence and more through <strong>discipline</strong>: watching, recording, sorting and normalizing individuals.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>The plague town</strong> (late 17th century). The town is sealed and divided into quarters and streets, each with an official. Everyone stays inside, shows themselves at the window for a daily roll call, and every case is recorded and reported up a hierarchy. Foucault calls this a compact model of the <strong>disciplinary mechanism</strong>.</li>
+<li><strong>Leper vs. plague.</strong> Leprosy brought <strong>exclusion</strong> (one binary split, exile, a dream of a pure community). Plague brought <strong>discipline</strong> (many fine divisions, each person assigned a place, a dream of a disciplined society). In the 19th century the two merge: asylums, prisons, schools and hospitals brand people with binaries (mad/sane, normal/abnormal) and then manage them individually.</li>
+<li><strong>Bentham's Panopticon.</strong> A ring of backlit cells around a central tower. Each inmate is alone and fully visible to the tower but can't see the other inmates or the guard. Foucault says "visibility is a trap." The inmate is an object of information, never a subject in communication.</li>
+<li><strong>The main effect:</strong> a state of <strong>conscious and permanent visibility</strong> that makes power work automatically. Power should be "visible and unverifiable": you always see the tower but never know if you're being watched right now. So the inmate polices himself and becomes the principle of his own subjection.</li>
+<li><strong>Power becomes automatic and impersonal.</strong> It no longer matters who sits in the tower or why. A few people can watch many, and power acts <strong>before</strong> offenses happen.</li>
+<li><strong>A generalizable model.</strong> The Panopticon is a laboratory for experimenting on people and works for prisons, hospitals, schools and workshops alike. Discipline spreads through the whole society, strengthening production, education and morality rather than the sovereign's sudden violence.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Foucault is the source of <strong>template #2</strong> (discipline) and of the idea that surveillance <strong>makes social order</strong> by producing <strong>self-discipline</strong> and sorting people into normal and abnormal. Apply it to anything where people change their behavior because they might be watched (social media, workplace monitoring, gig-economy ratings). It extends <strong>biopower</strong> from Week 4. Note the limit L13 raises: datafied surveillance adds targeted precision and differential exposure that the Panopticon model doesn't capture.</p></div>
+
+<h2 id="vasquez">Reading · Elizabeth Daniel Vasquez, "The N.Y.P.D. Is Teaching America How to Track Everyone Every Day Forever" (NYT Opinion, Sept 2025) · required for L13</h2>
+<div class="card note"><span class="label">Not read directly</span><p>Not read directly: summarized from the lecture slides. L13 reproduces several panels from this interactive piece (slides 10–15), and this section uses only those. Check details against your own notes.</p></div>
+<h4>What the slide panels show</h4>
+<ul>
+<li>Wherever you go in New York City, the police are likely tracking you. Entering the subway sends your identity, banking information and location into city databases.</li>
+<li>On the street, thousands of security cameras record you. Some belong to the NYPD; others are connected to or available to its databases.</li>
+<li>Driving in, traffic cameras capture your plate, make, model, color, distinctive markings and even passengers.</li>
+<li>Posts on Facebook, Instagram, Twitter or TikTok can be scraped and stored, capturing thoughts, plans, political statements and friend groups.</li>
+<li>Americans have long known their data was slipping to tech companies and government agencies, while the EU protected its citizens against digital surveillance.</li>
+<li>The NYPD gave the Department of Homeland Security a file on a Palestinian woman who had attended a protest, including her personal data and a <strong>sealed</strong> arrest record. It's a stark example of how much police collect, keep and share.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>A concrete case of L13's <strong>normalized surveillance</strong> (bulk, continuous, suspicionless, embedded) and of <strong>repurposing</strong> data for new "others" (local police data flowing to federal immigration and security agencies). Use <strong>contextual integrity</strong> (Week 5) to name the broken norm: transit, traffic and protest data moving into security files. The DHS example also shows <strong>differential exposure</strong>.</p></div>
+
+<h2 id="ring">Reading · Ring "Search Party" Super Bowl ad (2026) · required for L13</h2>
+<div class="card note"><span class="label">Not read directly</span><p>Not read directly, and the L13 slides (including the image-only ones) don't show or describe this ad, so there's nothing here to summarize. Use your own notes or rewatch it before the exam.</p></div>
+<div class="card key"><span class="label">Exam use</span><p>Your Midterm 2 study handoff pairs it with contextual integrity and the NYPD piece. Whatever the ad shows, the L13 framework applies: ask which <strong>narrative template</strong> it uses (security? a friendly, community version?), how it <strong>normalizes</strong> home cameras as part of everyday life, which <strong>state-corporate</strong> links it hides or shows, and who bears the <strong>differential exposure</strong>.</p></div>
+
+<h2 id="l14">L14 · Quantification and Objectivity (Wed 9/30)</h2>
+<p>The lecture opens with Berkeley's U.S. News rankings (#1 in data science, #4 in computer science), then a collage of numbers we live with (an air-quality dashboard, Gapminder bubbles, Quantified Self, Strava). The question: <strong>why do we trust numbers?</strong> The book behind the lecture is Porter's <em>Trust in Numbers</em>.</p>
+<p><strong>Purpose:</strong> see how quantitative data came to seem objective, authoritative and trustworthy (don't take it for granted); ask what "objective" means; and see numbers as <strong>rhetorical devices</strong> that support communication, accountability and trust in complex, democratizing societies.</p>
+
+<h3>1. A short history of trusting numbers</h3>
+<ul>
+<li><strong>Science:</strong> Galileo held that only quantifiable properties are fully real ("primary properties"), promising rigor, precision and control. Precision vs. intelligibility: Priestley vs. the Lavoisiers.</li>
+<li><strong>The administrative state:</strong> Petty's political arithmetic (1690), the 1790 census, cadastral maps (Week 4).</li>
+<li><strong>Finance:</strong> double-entry bookkeeping as "a technology of trust."</li>
+<li><strong>The French Revolution:</strong> numbers as transparent and open, a tool to banish the prejudice and secrets of the old regime (Condorcet).</li>
+<li><strong>Rules and democratic political culture:</strong> liberalism and the <strong>rule of law</strong> grew out of problems of social trust. Institutions try to appear fair (impartial, neutral, disinterested, impersonal) by replacing personal judgment with rules and methods. The ideal is the <strong>judge as automaton</strong>. Porter calls objectivity an adaptation to the suspicions of powerful outsiders.</li>
+</ul>
+
+<h3>2. Varieties of objectivity</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Kind</th><th>What it means</th><th>Slide example</th></tr></thead><tbody>
+<tr><td>Truth-to-nature</td><td data-label="Meaning">Show the ideal type, not one messy specimen</td><td data-label="Example">A Linnaeus botanical illustration (1737)</td></tr>
+<tr><td>Disciplinary objectivity / expertise</td><td data-label="Meaning">Trust the trained judgment of an expert community</td><td data-label="Example">Professional consensus</td></tr>
+<tr><td><strong>Mechanical objectivity</strong></td><td data-label="Meaning">Follow impersonal, standardized rules and keep human intervention to a minimum ("algorithms!")</td><td data-label="Example">1890s snowflake photomicrographs showing a real, asymmetric flake</td></tr>
+</tbody></table></div>
+<p>Objectivity also means <strong>intersubjectively stabilized</strong> knowledge: what a community can agree on. The <strong>judge as automaton</strong> today: MLB's Automated Ball-Strike (ABS) system, with a strike zone set by fixed measurements and "call overturned."</p>
+
+<h3>3. Quantification as a technology of distance</h3>
+<ul>
+<li>Porter: <strong>quantification is a technology of distance</strong>. Math is rule-bound, demands strict discipline and is nearly the same everywhere, so numbers produced by rules seem disinterested and independent of who made them.</li>
+<li>That lets them support communication, trust and agreement in a <strong>"society of strangers,"</strong> and makes them central to bureaucracy.</li>
+<li>Quantification is a <strong>"weapon of the weak"</strong>: used where experts <em>lacked</em> authority (U.S. vs. British accounting and medicine; the FDA in 1906 and SEC in 1934).</li>
+</ul>
+<div class="card key"><span class="label">Why we trust numbers (the slide list)</span><p>They promise <strong>transparency and accountability</strong>; condense complex information; make things <strong>commensurable</strong>; travel across distances; come from standardized rules with shared decision criteria; restrict subjectivity; and appear impartial or fair.</p></div>
+
+<h3>4. Case study: U.S. News university rankings</h3>
+<p>Rankings are <strong>performative</strong>: they don't just measure universities, they change them, as schools reshape themselves to climb (Espeland &amp; Sauder, <em>Engines of Anxiety</em>).</p>
+
+<div class="card"><span class="label">L14 takeaways</span><ul>
+<li>Quantitative data is a <strong>rhetorical practice</strong>, a "strategy of communication." We argue and persuade with it, and it serves as evidence, within science, between science and the public, and in bureaucracies, international institutions and courts.</li>
+<li>Numbers haven't always been persuasive or "objective." The question is how "we" (not just the state, but institutions, lay publics, even scientists) came to trust them.</li>
+<li>Quantification emerged as a technology for <strong>securing social trust</strong> in modern, especially democratizing, societies.</li>
+<li>"Objectivity" is a modern concept, <strong>co-produced</strong> with quantification, democracy and the rule of law. It came to mean <strong>rule-following under public, uniform standards</strong>, instead of personal trust or trust in disciplines.</li>
+<li>It's both scientific and political (and legal): a way to build trust by presenting decisions as disinterested and impartial.</li></ul>
+<p><strong>Tools:</strong> power, representation, performativity. <strong>Terms:</strong> mechanical objectivity, technology of distance, trust, accountability, impartiality, transparency, rule of law, liberalism. <strong>Case study:</strong> U.S. News and World Report university rankings.</p></div>
+
+<h2 id="porter">Reading · Theodore M. Porter, "Objectivity and Authority: How French Engineers Reduced Public Utility to Numbers" (<em>Poetics Today</em>, 1991) · required for L14</h2>
+<p><strong>What it is:</strong> a historian's case study of 19th-century French state engineers (the <strong>Corps des Ponts et Chaussées</strong>, recruited from the École Polytechnique) who learned to justify canals and railways with cost-benefit calculations. He uses it to explain why numbers gained authority in public life.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Not heroes or villains.</strong> The spread of quantification isn't just science advancing or a technocratic power grab. It has as much to do with <strong>changes in the political order</strong> as with science.</li>
+<li><strong>Resistance, not authority, forces numbers.</strong> Administrators turn to calculation when they <em>can't</em> decide behind closed doors and must justify themselves to outsiders. Numbers seem honest and disinterested, and they combine an appearance of democratic openness with real exclusivity, since few can check the math.</li>
+<li><strong>Two kinds of objectivity.</strong> Objectivity means <strong>intersubjectivity</strong> (shared, communicable knowledge) and <strong>impartiality</strong> (fairness). He compares scientific and judicial objectivity: a jury is trusted for having no stake, a scientist for applying fixed rules. A <strong>mechanical</strong> procedure looks fair because it stands outside private interests. Often an objective answer is valued more than a deep one.</li>
+<li><strong>Born of weakness.</strong> Secure elites don't bind themselves to rigid calculation; they trust their judgment. Quantification is "a movement born of weakness rather than strength," and it reached its fullest form under the pressures of <strong>modern democracy</strong>. Calculation is mainly for justifying choices, not making them.</li>
+<li><strong>The engineers' calculations.</strong> France required a "declaration of public utility" before land could be taken for public works, and parliament and local officials scrutinized projects. Navier (1832) argued a canal is worth building if enough tonnage saves enough on transport, even if tolls couldn't pay for it, so the state, not shortsighted private capital, should build it. Dupuit (1844) countered that utility varies by user and can be read from what people will pay, an early form of <strong>marginal utility</strong>. Minard calculated the waste from competing Paris railways.</li>
+<li><strong>Standardizing values.</strong> The move from Navier to Dupuit shows values were contested. Once they settled, calculation could shrink the role of judgment. Standardizing methods went hand in hand with <strong>standardizing values</strong>.</li>
+<li><strong>Technocracy is not the same as quantification.</strong> Polytechnique elites saw themselves as cultured leaders who trust their instincts, not number-crunchers. Numbers are "a tribute to democracy," needed when position alone can't command trust. The engineers quantified because they couldn't fully control controversial decisions about where to build and what to charge.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Porter is the reading behind L14. Use him to explain <strong>why numbers persuade</strong>: they offer impartiality and <strong>accountability</strong> to suspicious outsiders, not just truth. Key twist: quantification is a <strong>weapon of the weak</strong>, a response to distrust, while confident elites rely on judgment. Apply it to any metric used to justify a decision: risk scores (Eubanks, Week 7), DEI targets (Week 10), university rankings. Pair with Clayton (Week 4) on objectivity as rhetoric.</p></div>
+
+<h2 id="l15">L15 · Making Decisions (Fri 10/2)</h2>
+<p>The opening images are a Skinner box, a three-step decision chart and a Prisoner's Dilemma matrix. Polls: is your life a sequence of decisions? When did people start "making decisions"? A Google Ngram shows the phrase <strong>"decision-making"</strong> barely appears before about 1940, climbs steeply from 1950 to 1975, and rises again after 1990.</p>
+<p><strong>Agency</strong> is the ability of a person or group to act, and context always shapes who has it and how much. The common answer today is that we act by freely choosing the "best" option at discrete moments, and choosing best means acting rationally. This lecture asks where that picture came from.</p>
+<p><strong>Purpose:</strong> denaturalize decision-making as the truth about rational action and see it as a <strong>technology</strong> with a history; look at the politics of managing (or manipulating) choice through choice architecture and nudges; and see how "decision-making" was <strong>co-produced</strong> with managerial social order, now built into datafied infrastructure and AI.</p>
+<p>The datafied-world layers now get "drives": ubiquitous data (turn the world into data), reliable analytics (know the world through data), the culture of algorithms (objectify, regularize, automate) and autonomous agents (optimize, adapt, govern).</p>
+
+<h3>1. Before and after 1945</h3>
+<ul>
+<li><strong>Before 1945, two traditions:</strong> <em>decisions</em> as legal and political authority (Carl Schmitt), and <em>choices</em> as economic behavior and voting (homo economicus).</li>
+<li><strong>Problems it was built to solve:</strong> WWII logistics and resource allocation; Cold War nuclear strategy.</li>
+<li><strong>Cybernetics and the "cyborg" sciences</strong> (1940s–50s): self-regulating systems that blur humans, animals, machines and societies (Norbert Wiener, <em>Cybernetics</em>, 1948; "Cyborgs and Space," 1960).</li>
+</ul>
+
+<h3>2. Four models of the decider</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Model</th><th>Era</th><th>Key figures</th><th>Picture of the person</th></tr></thead><tbody>
+<tr><td><strong>Behaviorism</strong></td><td data-label="Era">Early 20th c.</td><td data-label="Figures">B.F. Skinner (radical behaviorism, <em>Walden Two</em>)</td><td data-label="Picture">Behavior shaped by reinforcement and reward</td></tr>
+<tr><td><strong>Game theory / rational choice</strong></td><td data-label="Era">Cold War</td><td data-label="Figures">von Neumann &amp; Morgenstern, RAND, Herman Kahn</td><td data-label="Picture">A rational strategist maximizing payoffs (Prisoner's Dilemma)</td></tr>
+<tr><td><strong>Mind as machine as bureaucracy</strong> (cognitive science)</td><td data-label="Era">1950s–60s</td><td data-label="Figures">Herbert Simon ("bounded rationality")</td><td data-label="Picture">Cognition as an algorithm: find the problem, design options, choose</td></tr>
+<tr><td><strong>Behavioral economics</strong></td><td data-label="Era">1970s on</td><td data-label="Figures">Kahneman &amp; Tversky (heuristics and biases)</td><td data-label="Picture">Predictably irrational, so choices can be steered</td></tr>
+</tbody></table></div>
+<p>The deck also flags a 2023 New Yorker story on fabricated-data allegations against behavioral scientists Dan Ariely and Francesca Gino.</p>
+
+<h3>3. Choice architecture and nudges</h3>
+<ul>
+<li><strong>Choice architecture:</strong> designing the setting in which people choose (the cafeteria line in Thaler &amp; Sunstein's <em>Nudge</em>). Its goal is <strong>behavior modification</strong>.</li>
+<li><strong>Libertarian paternalism:</strong> steer people toward "better" choices while leaving them technically free. Power here is <strong>second-order decision-making</strong>: deciding how others will decide. The slide draws an arrow from the Panopticon plan to the cafeteria.</li>
+<li><strong>Case study: Facebook's 2010 election experiment.</strong> Users saw either an informational "go vote" message or a social version showing friends who had voted. The social message boosted turnout (reported in <em>Nature</em>, 2012). A platform nudged a national election at scale.</li>
+<li>Zuboff (<em>Surveillance Capitalism</em>) quotes a data scientist describing "treatments" that reward good behavior and test which behaviors are profitable, Skinner at platform scale.</li>
+</ul>
+
+<h3>4. Hypernudges (Karen Yeung)</h3>
+<p><strong>Cybernetic choice architecture:</strong> continuously updated, personalized behavior modification at scale through a feedback loop. (1) You decide, (2) the decision becomes data, (3) it's scored against the platform's goals, (4) the choice architecture is reconfigured to nudge you. Example: a speed bump is a fixed nudge; Google Maps rerouting you is a hypernudge.</p>
+
+<h3>5. Decision-making as an artifact, and co-production</h3>
+<p>The deck sets the Prisoner's Dilemma beside Moses's low bridges on Long Island (Winner, Week 1): models of decision-making have politics too. <strong>Co-production:</strong> technology and society make each other. Technical models of rational choice, platform choice architecture and AI on one side; individualistic agency, markets, managerial order and theories of the mind on the other. Its analytic power lies in being specific about what is co-produced with what.</p>
+
+<div class="card"><span class="label">L15 takeaways</span><ul>
+<li>See "decision-making" as a <strong>recent product of history</strong>. Many models of it were co-produced with <strong>managerial</strong> forms of social order. Framing human agency as decision-making is limiting; what else might there be?</li>
+<li>Explain <strong>choice architecture</strong>: its goal (behavior modification) and examples in and outside the datafied world.</li>
+<li>See how <strong>power</strong> works in designing choice architectures and nudges.</li>
+<li>See how datafied infrastructures use choice architecture to channel perceptions, decisions and behaviors, individually and at scale, and the consequences for <strong>second-order decision-making</strong> and the view from above.</li></ul>
+<p><strong>Tools:</strong> co-production, agency, power. <strong>Terms:</strong> cyborgs/cybernetics, Cold War, behaviorism, game theory/rational choice, cognitive science, choice architecture/nudges, libertarian paternalism. <strong>Case study:</strong> Facebook election turnout.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt><em>1984</em> (Orwell)</dt><dd>Surveillance template #1: total control by an all-seeing state.</dd>
+<dt>Panopticon (Bentham)</dt><dd>Template #2: a prison design where possible visibility makes inmates discipline themselves.</dd>
+<dt>Discipline (Foucault)</dt><dd>Power that works by watching, recording, sorting and normalizing individuals, until they police themselves.</dd>
+<dt>Global analytics</dt><dd>Template #3: data-driven security that finds, targets and preempts "bad actors."</dd>
+<dt>PATRIOT Act (2001)</dt><dd>Post-9/11 law that expanded government surveillance powers.</dd>
+<dt>NSA</dt><dd>National Security Agency; ran bulk metadata collection and PRISM, exposed by Snowden (2013).</dd>
+<dt>Differential exposure</dt><dd>Surveillance falls unevenly: some groups are targeted, others barely touched.</dd>
+<dt>Data minimization</dt><dd>GDPR principle: collect only what's adequate, relevant and necessary for the purpose.</dd>
+<dt>Mechanical objectivity</dt><dd>Objectivity as following impersonal, standardized rules with minimal human judgment.</dd>
+<dt>Technology of distance</dt><dd>Porter: numbers let strangers far apart communicate and trust without knowing each other.</dd>
+<dt>Trust / accountability / impartiality / transparency</dt><dd>What quantification promises to public institutions under scrutiny.</dd>
+<dt>Rule of law / liberalism</dt><dd>The political culture of governing by public, uniform rules, which shaped modern objectivity.</dd>
+<dt>Weapon of the weak</dt><dd>L14, after Porter: quantification is adopted by those who lack enough authority to rely on judgment.</dd>
+<dt>Agency</dt><dd>The capacity of a person or group to act, always shaped by context.</dd>
+<dt>Cybernetics</dt><dd>The science of self-regulating feedback systems, blurring humans and machines.</dd>
+<dt>Behaviorism</dt><dd>Skinner: behavior shaped by reinforcement.</dd>
+<dt>Game theory / rational choice</dt><dd>Cold War model of the decider as a payoff-maximizing strategist.</dd>
+<dt>Choice architecture / nudge</dt><dd>Designing the setting of choice to steer behavior without forbidding options.</dd>
+<dt>Libertarian paternalism</dt><dd>Steering people "for their own good" while leaving them formally free.</dd>
+<dt>Hypernudge (Yeung)</dt><dd>A continuously updated, personalized, data-driven nudge loop.</dd>
+<dt>Co-production</dt><dd>Technology and society shape each other; neither alone determines the other.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 4 (States, Eugenics, Global View):</strong> the Panopticon extends biopower and the view from above. Porter explains why the state's numbers (census, Quetelet, Galton) came to feel objective.</li>
+<li><strong>Week 5 (Privacy):</strong> surveillance picks up where FIPs and consent fail. Contextual integrity is a good tool for the NYPD and Ring cases.</li>
+<li><strong>Week 7 (Automated Decision-Making):</strong> Eubanks's risk scores and Fourcade &amp; Healy's "classification situations" are mechanical objectivity and second-order decision-making in practice.</li>
+<li><strong>Week 8 (Data/AI Futures):</strong> Hildebrandt's "onlife" world is hypernudging everywhere; Noble shows choices built into machine design.</li>
+<li><strong>Week 9 (Silicon Valley):</strong> Cold War funding (RAND, defense) and today's defense tech (Fang; Anduril, Palantir) continue the state-corporate partnership from L13.</li>
+<li><strong>Week 10 (Tech Workplace):</strong> data-driven DEI targets are a Porter-style move.</li>
+<li><strong>Weeks 11–12 (Moral philosophy, AI ethics):</strong> L15's question of what agency is beyond "decisions" sets up ethical theory.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>Name L13's three surveillance templates, the mode of each, and its narrative.
+<details><summary>Answer</summary>1984 (control): you can't escape. Panopticon (discipline): monitor yourself so the watchers don't have to. Global analytics (security): find and eliminate the bad actors; only they need worry.</details></li>
+<li>Why does Foucault say power in the Panopticon should be "visible and unverifiable," and what is the effect?
+<details><summary>Answer</summary>Inmates always see the tower but never know if they're watched at a given moment. So they act as if always watched and discipline themselves. Power works automatically, no matter who (if anyone) is in the tower.</details></li>
+<li>What is the difference between leper-style exclusion and plague-style discipline?
+<details><summary>Answer</summary>Exclusion makes one binary split and casts people out. Discipline divides space finely, assigns everyone a place, and watches and records each individual. Modern institutions combine both: binary branding plus individual management.</details></li>
+<li>What does "differential exposure" mean? Use the NYPD example.
+<details><summary>Answer</summary>Surveillance falls unevenly. The NYPD's file on a Palestinian protester, including a sealed record, shared with DHS, shows how some people are targeted and their data repurposed for new "others."</details></li>
+<li>Why does Porter call quantification "a technology of distance" and a "weapon of the weak"?
+<details><summary>Answer</summary>Rule-bound numbers seem independent of who made them, so they build trust among strangers far apart. They're used by those under suspicion or lacking authority, who must justify decisions publicly. Secure elites rely on judgment instead.</details></li>
+<li>How did French engineers use numbers, and what does the Navier vs. Dupuit debate show?
+<details><summary>Answer</summary>They used cost-benefit calculations to justify public works to parliament and the public, presenting choices as disinterested. Navier and Dupuit disagreed on how to measure utility, which shows values were contested; objectivity required standardizing values as well as methods.</details></li>
+<li>What are the three varieties of objectivity in L14, and which one matters most for algorithms?
+<details><summary>Answer</summary>Truth-to-nature (the ideal type), disciplinary objectivity (trusted expertise), and mechanical objectivity (following impersonal rules with minimal human intervention). Mechanical objectivity is the one algorithms embody, like the ABS strike zone.</details></li>
+<li>What is a hypernudge, and how does it differ from a simple nudge? Use the Facebook case.
+<details><summary>Answer</summary>A nudge is a fixed choice design (a cafeteria line, a speed bump). A hypernudge is a feedback loop: your choices become data, are scored against the platform's goals, and the choice architecture is reconfigured to steer you, continuously and personally. Facebook's 2010 voting message showed a platform can nudge behavior at national scale.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 6 - Making Social Order), the L13, L14 and L15 slide decks (text and public PDFs), the Course Review Guide, and the required readings by Foucault and Porter. The Vasquez NYT piece is summarized from the panels in the L13 slides, and the Ring ad isn't covered because the slides don't show it. Summaries are paraphrased. Optional readings ("The Most Surveilled Place in America," Yeung's "Hypernudge") aren't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

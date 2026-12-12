@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 7 TL;DR: Automated Decision-Making</title>
+<meta name="description" content="Lectures 16–18 (Mon 10/5, Wed 10/7, Fri 10/9) and the required readings. This week was inside the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9), and it&#x27;s fair game again on the ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 7 TL;DR: Automated Decision-Making</h1>
+<p class="sub">Lectures 16–18 (Mon 10/5, Wed 10/7, Fri 10/9) and the required readings. This week was inside the Midterm 2 range (Thu 10/29 covered weeks 1–9, weighted to weeks 5–9), and it's fair game again on the final.</p>
+<p class="meta">Sources: L16 "Fairness", L17 "Prediction", L18 "Risk" slide decks, Eubanks "The Allegheny Algorithm" (Automating Inequality, ch. 4), Fourcade &amp; Healy "Classification Situations" (The Ordinal Society, ch. 3), Course Review Guide (Week 7 takeaways and reading questions). Skipped: ProPublica "Machine Bias" and "mulching" (optional, L16), Horan "The Unisex Insurance Debate" and Sadowski "Total Life Insurance" (optional, L18). Several slides are image-only, so a few cases appear here by name only.</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l16">L16 · Fairness (COMPAS, bias, accuracy)</a></li>
+<li><a href="#eubanks">Reading · Eubanks, "The Allegheny Algorithm"</a></li>
+<li><a href="#l17">L17 · Prediction (beyond fairness, the panoptic sort)</a></li>
+<li><a href="#fourcade">Reading · Fourcade &amp; Healy, "Classification Situations"</a></li>
+<li><a href="#l18">L18 · Risk (actuarial fairness, neoliberalism)</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p>The usual way to criticize automated decision-making (ADM) is to ask whether an algorithm is <strong>"biased"</strong> or <strong>"fair,"</strong> and then to define fairness as <strong>accuracy</strong> (how errors are spread across groups). That framing turns a <strong>social problem into a technical one</strong>. The week widens the lens three times. ADM also affects <strong>due process, stigma, agency and institutions</strong> (L17). It works as a <strong>sorting and ranking machine</strong> that builds social order (the <strong>panoptic sort</strong>). And "fairness" itself has a <strong>history</strong>: <strong>actuarial fairness</strong> (you pay for your own risk) was <strong>co-produced with neoliberalism</strong> and narrows older, more collective claims to equality (L18).</p></div>
+<ul>
+<li><strong>L16:</strong> COMPAS and the "standard narrative" of algorithmic bias. ProPublica and Northpointe both treat fairness as accuracy, and their two definitions can't both be met. Beyond "garbage in, garbage out": proxies, ground truth, intersectionality, who decides.</li>
+<li><strong>Eubanks:</strong> the Allegheny Family Screening Tool (AFST) predicts child maltreatment from public-services data, so it profiles poor families ("poverty profiling") and can produce the very outcomes it predicts.</li>
+<li><strong>L17:</strong> what fairness-as-accuracy misses (procedural rights, stigma, performativity, agency, responsibility, institutional goals). ADM as bureaucratic objectivity and as a panoptic, disciplinary sorting machine. Insurance and credit scores pioneered it.</li>
+<li><strong>Fourcade &amp; Healy:</strong> scoring systems put people in <strong>classification situations</strong> (positions that shape life chances). The digital traces you accumulate work like a new kind of capital, <strong>eigencapital</strong>.</li>
+<li><strong>L18:</strong> a history of risk, from marine insurance to the welfare state's <strong>collectivized</strong> risk to private insurance's <strong>individualized</strong> risk. Risk assessment became a template for neoliberal governance, and prediction became a paradigm.</li>
+</ul>
+
+<h2 id="l16">L16 · Fairness: Automated Decision-Making 1 (10/5)</h2>
+<p><strong>Purpose of the lecture:</strong> learn the standard narrative about "algorithmic bias," study its best-known case (COMPAS), and then look at fairness with a <strong>sociotechnical</strong> lens. The lecture's claim is that fairness isn't mainly a technical problem. It needs specific institutional and social context, a view of algorithms as sociotechnical systems, and an understanding of fairness as a <strong>political and contested</strong> concept.</p>
+
+<h3>1. The case: COMPAS in the courtroom</h3>
+<p><strong>COMPAS</strong> (Correctional Offender Management Profiling for Alternative Sanctions), sold by Northpointe, is a <strong>risk assessment</strong> tool that predicts <strong>recidivism</strong> (reoffending). ProPublica studied it using data from Broward County, Florida.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Who</th><th>Verdict</th><th>Definition of fairness</th></tr></thead><tbody>
+<tr><td>ProPublica</td><td data-label="Verdict">Not fair</td><td data-label="Definition">A fair algorithm can't make errors more often for one racial group than another (equal error rates).</td></tr>
+<tr><td>Northpointe</td><td data-label="Verdict">Fair</td><td data-label="Definition">A score means the same thing regardless of race. Of defendants scored "7," about 60% of white and 61% of Black defendants reoffended (calibration).</td></tr>
+<tr><td>"MonkeyCage"</td><td data-label="Verdict">It's complicated</td><td data-label="Definition">Given the structure of the data, the two definitions are <strong>mathematically incompatible</strong>. You can't satisfy both.</td></tr>
+</tbody></table></div>
+<div class="card key"><span class="label">The move to remember</span><p>Both sides assume <strong>a fair algorithm = an accurate algorithm</strong>. The obvious fix, then, is to "fix the algorithm" by making it more accurate. The rest of the lecture questions that assumption.</p></div>
+
+<h3>2. Problematic proxies</h3>
+<p>Obermeyer et al. (2019) studied a health algorithm that used <strong>health costs as a proxy for health needs</strong>. A proxy is a measurable stand-in for the thing you actually care about. If the proxy tracks something else (here, spending), the model can be accurate and still unfair.</p>
+
+<h3>3. Beyond "garbage in, garbage out" (GIGO)</h3>
+<p>The common response is <strong>GIGO</strong>: biased data in, biased results out, so clean the data. The lecture asks what GIGO doesn't capture. First steps beyond it are questions of <strong>representation</strong>:</p>
+<ul><li>What are you actually predicting? What does the data represent?</li>
+<li>What <strong>proxies</strong> are you using?</li>
+<li>What counts as the <strong>"ground truth"</strong> for judging accuracy or fairness? For COMPAS: what is recidivism, and what is a crime?</li></ul>
+<p>The deck then shows <strong>Gender Shades</strong> (gendershades.org) and a slide on <strong>intersectionality</strong> as a critique of <strong>single-axis thinking</strong>. Checking accuracy by race alone or by gender alone can hide failures for people at the intersection. (Fourcade &amp; Healy give a related example: early commercial facial recognition misgendered Black women.)</p>
+
+<h3>4. Fairness is contextual and contested</h3>
+<ul><li>Fairness isn't "one simple, natural thing." The <strong>choice of fairness metric is always political</strong>. Who decides, and who should decide? (the <strong>power</strong> tool)</li>
+<li><strong>The social significance of errors:</strong> how does <strong>vulnerability</strong> to an error vary by <strong>positionality</strong>? A false "high risk" label costs a poor defendant more than a rich one.</li>
+<li><strong>Fairness = accuracy?</strong> The framing comes from <strong>anti-discrimination law</strong>: "is the algorithm fair?" becomes "does it discriminate against a protected class?" becomes "do error rates vary across protected classes?" So fairness turns into accuracy and a social problem turns into a technical one. Yet decision-making algorithms are <em>supposed</em> to discriminate, in the sense of sorting people.</li>
+<li>The deck ends by asking what "fairness" might <strong>miss</strong>, which sets up L17.</li></ul>
+
+<div class="card"><span class="label">L16 takeaways</span><ul>
+<li>Risk-based ADM like COMPAS can be "biased" or "discriminatory" because it often <strong>reproduces and reinforces existing structural inequalities</strong>, marginalizations and privileges.</li>
+<li>COMPAS is now part of the <strong>standard narrative</strong> about algorithmic bias, which shows how systems that claim neutrality can discriminate.</li>
+<li>That narrative frames fairness as <strong>accuracy</strong> (the distribution of errors) and blames <strong>biased datasets (GIGO)</strong>, problems that better statistics can supposedly fix.</li>
+<li>But it's often abstract. It ignores the algorithm as a <strong>sociotechnical system</strong>. Fairness is <strong>contextual and contested</strong>.</li>
+<li>Focusing too much on bias and fairness can <strong>obscure the systemic social issues</strong> behind "technical" failures.</li></ul>
+<p><strong>Tools:</strong> power, narratives, classification, identity/positionality, sociotechnical systems. <strong>Terms:</strong> risk assessment, fairness, bias/accuracy/error, intersectionality, recidivism, anti-discrimination law, proxies. <strong>Case study:</strong> COMPAS.</p></div>
+
+<h2 id="eubanks">Reading · Virginia Eubanks, "The Allegheny Algorithm" (Automating Inequality, ch. 4) · required for L16</h2>
+<p><strong>What it is:</strong> an ethnographic chapter on the <strong>Allegheny Family Screening Tool (AFST)</strong>, a predictive risk model used since August 2016 by Allegheny County's (Pittsburgh) Office of Children, Youth and Families (CYF) to score calls to its child abuse and neglect hotline. Eubanks sits with intake screeners, talks to administrators and designers, and interviews parents. The Course Review Guide asks: how is the AFST trained and used, and what does Eubanks criticize? It's also L17's case study.</p>
+
+<h4>How the AFST works</h4>
+<ul>
+<li><strong>The data warehouse.</strong> Built in 1999 by DHS director Marc Cherna, it holds over a billion records (about 800 per county resident) from 29 programs: jail, probation, housing authority, mental health, drug and alcohol services, welfare, schools and more.</li>
+<li><strong>Origins.</strong> After a 2012 state budget cut, the county funded a predictive model. The team (economist Rhema Vaithianathan and Emily Putnam-Hornstein) had built a similar model in New Zealand. There the public objected, and the minister halted a plan to risk-rate 60,000 newborns, writing that they were "children not lab rats."</li>
+<li><strong>Where it sits.</strong> It's the last step of intake. Screeners first judge whether the allegation meets the legal definition and how immediate the danger is, then click a button and get a score from 1 to 20. A score above 20 <strong>automatically triggers an investigation</strong> unless a supervisor overrides it.</li>
+<li><strong>The opening example.</strong> Stephen, 6, whose mother suspected he'd been abused and whose family may now be homeless, scored 5. Krzysztof, 14, living in a cold, cluttered house, scored 14, because his family's record with public services went back to his mother's childhood.</li>
+</ul>
+
+<h4>Three places human choices hide inside the model</h4>
+<p>Eubanks quotes Cathy O'Neil that models are "opinions embedded in mathematics."</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Component</th><th>What the AFST does</th><th>The problem</th></tr></thead><tbody>
+<tr><td>Outcome variable</td><td data-label="What it does">Actual fatalities are too rare to model, and "substantiation" is unreliable. So it uses two <strong>proxies</strong>: <strong>community re-referral</strong> (another hotline call within two years) and <strong>child placement</strong> in foster care within two years.</td><td data-label="Problem">It predicts what the <em>community and the agency will do</em>, not which children will be harmed. It takes whichever of the two scores is higher.</td></tr>
+<tr><td>Predictive variables</td><td data-label="What it does">A stepwise probit regression tested 287 variables and kept 131 (critics call this "data dredging").</td><td data-label="Problem">The data covers only families who use <strong>public</strong> services. About a quarter of the variables directly measure poverty (TANF, SSI, SNAP, medical assistance) and another quarter measure contact with juvenile probation and CYF itself.</td></tr>
+<tr><td>Validation data</td><td data-label="What it does">Tested on 76,964 referrals (2010–2014), split 70/30. Area under the ROC curve was 76%.</td><td data-label="Problem">That's only halfway between a coin toss and perfect. Applied to 2016's 15,139 reports, it implies about 3,633 wrong predictions. The validation data is itself a record of human decisions.</td></tr>
+</tbody></table></div>
+
+<h4>Key arguments</h4>
+<ul>
+<li><strong>Poverty profiling.</strong> Middle-class families get help privately (therapists, rehab, nannies), and none of it enters the warehouse. Poor families who ask the county for help are flagged as risks. The model, she writes, "confuses parenting while poor with poor parenting." Poverty isn't a legally protected class, so this goes largely unchallenged.</li>
+<li><strong>Neglect vs. poverty.</strong> About three-quarters of investigations are for <strong>neglect</strong>, and almost every indicator of neglect (lack of food, bad housing, utility shutoffs) is also an indicator of poverty.</li>
+<li><strong>The bias is at referral, not screening.</strong> A 2010 county study found that racial disproportionality mostly enters when the <strong>community calls</strong> the hotline, not when screeners decide. (There were 3.5 times as many white children as Black and biracial children, but equal numbers of reports.) The AFST optimizes the step the county controls, screening, while defining harm through the most biased step, <strong>calls</strong>. It can't detect nuisance calls either.</li>
+<li><strong>Machines training people.</strong> The score is supposed to support judgment, but managers told screeners that when research and score disagree, "there's something you're missing." Screeners asked to change their assessments after seeing the score.</li>
+<li><strong>Self-fulfilling prophecy (performativity).</strong> A high score brings more scrutiny, more re-referrals and tougher judges. If the child is removed, the model counts it as a correct prediction.</li>
+<li><strong>Durable records and due process.</strong> Lower-level (GPS) reports stay in the warehouse <strong>indefinitely</strong> and can't be expunged, so a child like Harriette may start out with a higher score as a parent. Administrators say "where there's smoke there's fire." A lawyer calls it a due-process problem.</li>
+<li><strong>The double role.</strong> CYF is both a provider of support and an investigator. Accepting help means accepting the agency's power to remove your children, so families trade privacy and due process for resources.</li>
+<li><strong>Human vs. machine discretion.</strong> Parents would rather have a fallible person they can talk to: "You can't fix that number." Automated discretion is "the discretion of the few," and human discretion is the discretion of the many.</li>
+<li><strong>Best case, still worrying.</strong> The AFST was open, participatory and slow, which makes it the <em>best</em> case. Yet community members asked, "What happens when you're gone?" Under austerity the same score could trigger removals, not just investigations.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Eubanks is the go-to example for <strong>classification</strong> (who and what the AFST counts), <strong>representation</strong> and <strong>proxies</strong> (re-referral stands in for harm), <strong>performativity</strong> (the toolkit lists the AFST under it), <strong>vulnerability and positionality</strong> (poor and Black families), and <strong>agency</strong> (screeners deferring to the score). Pair her with Porter (trust in numbers), Foucault (surveillance of the poor), L17's "beyond fairness" list and Fourcade &amp; Healy, who summarize her case.</p></div>
+
+<h2 id="l17">L17 · Prediction: Automated Decision-Making 2 (10/7)</h2>
+<p>The deck opens with August 2020 headlines (Guardian, CNBC, Wired) about the <strong>UK "Ofqual" controversy</strong>, one of the lecture's case studies. The slide text gives only the headlines. The recap: algorithms can be "biased" when they reproduce known structural inequality, sometimes because of data or model choices, but fairness is better seen as <strong>contextual and contested (political)</strong>. Today's question is what we miss when fairness-as-accuracy is the only test.</p>
+
+<h3>1. Fairness beyond accuracy, and dimensions beyond fairness</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Dimension</th><th>What the slides say</th></tr></thead><tbody>
+<tr><td>Procedural rights</td><td data-label="What it means">Fairness as <strong>due process</strong> (Fifth and Fourteenth Amendments). Predictive policing raises <strong>Fourth Amendment</strong> questions about unreasonable search and seizure.</td></tr>
+<tr><td>Representation</td><td data-label="What it means">Being <strong>classified as risky</strong> in a database <strong>stigmatizes</strong>. Tags <strong>circulate and endure</strong>, following you across databases, and can be hard or impossible to remove (compare the AFST's unexpungeable GPS records).</td></tr>
+<tr><td>Performativity of predictions</td><td data-label="What it means">The <strong>self-fulfilling prophecy</strong>: risk classifications make themselves true through <strong>feedback loops</strong>.</td></tr>
+<tr><td>Agency</td><td data-label="What it means">Predictive systems <strong>restrict or foreclose agency</strong>, both for the people scored and for the professionals using the scores.</td></tr>
+<tr><td>Institutions</td><td data-label="What it means">Does a <strong>human-in-the-loop</strong> fix bias? Who is <strong>responsible</strong> when things go wrong? How does risk scoring raise the prominence of risk in human decisions and change the institution's <strong>goals</strong>? Risk assessment gets institutionalized as a key category of justice and good governance (<strong>co-production</strong>).</td></tr>
+</tbody></table></div>
+
+<h3>2. Is ADM "inherently political"?</h3>
+<p>The phrase echoes Winner (Week 1). The slide quotes Eubanks: ADM shatters the safety net, criminalizes the poor, intensifies discrimination, and reframes shared social decisions about who we want to be as <strong>systems engineering problems</strong>.</p>
+<ul><li><strong>Rules and democratic political culture.</strong> Liberalism and the "rule of law" grew out of problems of <strong>social trust</strong>. Institutions try to look fair through impartiality, neutrality and self-restraint, replacing the self with rules and methods. That gives us the ideal of the <strong>judge as automaton</strong>. Objectivity is supposed to make bureaucracy transparent and accountable. Porter: objectivity is "an adaptation to the suspicions of powerful outsiders."</li>
+<li><strong>"Haven't people always made decisions?"</strong> Yes, but technical models of rational decision-making are <strong>co-produced with managerial forms of social order</strong>.</li></ul>
+
+<h3>3. ADM as panoptic disciplinary technology</h3>
+<p>ADM automates <strong>sorting and ranking people through surveillance and discipline</strong>, and the Panopticon (Foucault, Week 6) is its speculative template. The scope the slides list:</p>
+<ul><li><strong>Employment:</strong> résumé screening, predicting success. <strong>Insurance:</strong> approving or denying coverage, pricing premiums on future behavior or lifespan. <strong>Credit scores:</strong> predicting default.</li>
+<li><strong>Education:</strong> admissions, proctoring, advising, testing and sorting. <strong>Courtrooms:</strong> recidivism scores for bail, parole and sentencing. <strong>Law enforcement:</strong> predicting crime by person or place, which brings more surveillance. <strong>Public welfare:</strong> screening claims, allocating resources by need or vulnerability.</li></ul>
+<p><strong>Insurance and credit scores</strong> pioneered this panoptic logic (the slides cite a NYT piece from March 11, 2024). Then come <strong>social media, the panoptic sort and "eigencapital"</strong> (Fourcade &amp; Healy), illustrated by the Black Mirror episode "Nosedive" (2016), where everyone rates everyone.</p>
+
+<h3>4. Beyond discipline: cybernetic choice architecture</h3>
+<p>Automated prediction also works <em>beyond</em> discipline. Karen Yeung's <strong>"hypernudges"</strong> (Week 6's optional reading) are continuously updated, personalized behavior modification at scale through feedback loops:</p>
+<ol><li>The user makes a decision.</li><li>The decision is turned into data.</li><li>The decision is assessed against the institution's goals for desirable behavior.</li><li>The <strong>choice architecture</strong> is reconfigured to nudge the user toward that behavior, and the loop repeats.</li></ol>
+<p>The result is <strong>personalization at the level of populations</strong>.</p>
+
+<div class="card"><span class="label">L17 takeaways</span><ul>
+<li>ADM and risk assessment have ethically relevant dimensions <strong>beyond fairness-as-accuracy</strong>: violations of procedural and civil liberties, preempting and shaping human agency, <strong>performativity</strong> of predictions, redistributed <strong>responsibility</strong>, and changed institutional logics and goals.</li>
+<li>Look at ADM holistically, as a <strong>form of governance</strong>. What social order does it promote? Is it "inherently political"?</li>
+<li>Start by seeing ADM as automated <strong>sorting and ranking through surveillance and discipline</strong>, with the <strong>Panopticon</strong> as its template.</li>
+<li><strong>Insurance and credit scoring</strong> pioneered this panoptic logic. Why might that matter? (L18 answers.)</li></ul>
+<p><strong>Tools:</strong> agency, performativity, narratives, sociotechnical system, identity/positionality, classification, representation. <strong>Terms:</strong> welfare, risk assessment, ranking, panoptic sort, discipline, credit scores, insurance. <strong>Case studies:</strong> UK "Ofqual" controversy, Allegheny Family Screening Tool (AFST).</p></div>
+
+<h2 id="fourcade">Reading · Marion Fourcade &amp; Kieran Healy, "Classification Situations" (The Ordinal Society, 2024, ch. 3) · required for L17</h2>
+<p><strong>What it is:</strong> a sociology chapter on how digital data and machine learning sort and rank people, and what new kinds of inequality that creates. It opens with "Our machines classify because people do." Classification is basic to human life, and categories feel natural because they're collectively made and enforced (building on Hacking's "making up people" and <strong>looping effects</strong> from Week 2). The Course Review Guide asks: what is eigencapital and what are its types, and how does a classification situation differ from standard demographic categories?</p>
+
+<h4>Key moves</h4>
+<ul>
+<li><strong>Data doubles and the panoptic sort.</strong> Analytics assemble your traces into a <strong>data double</strong> and sort it into predicted categories (market segments, risk brackets) that are <strong>actionable</strong>. Oscar Gandy called this <strong>"the panoptic sort,"</strong> a discriminatory "difference machine" that allocates options and opportunities through routine measurement, and in his words a system of power.</li>
+<li><strong>Classification situations.</strong> These are <strong>positions in a generated system of categories that shape your life chances</strong> (Max Weber's term). Unlike race or gender categories, they're <strong>behavioral, probabilistic and "postdemographic"</strong>. They're built from what you do, often can't (by law) use demographic categories, and may not match any group you'd recognize.</li>
+<li><strong>Nominal vs. ordinal.</strong> <strong>Nominal</strong> judgments <em>name</em> what something is (types, labels, clusters, "nearest neighbors"). <strong>Ordinal</strong> judgments <em>rank</em> things on a scale (test scores, credit scores). They convert into each other easily. The problem isn't quantification as such, since qualitative distinctions can discipline too. It's the fusion of naming and ranking with new data and tools at scale.</li>
+<li><strong>Why ML classifiers go wrong.</strong> They need "ground truth" training data, and that data comes from a world already structured by inequality and <strong>asymmetric surveillance</strong>. Examples: early facial recognition misgendering Black women; Amazon's hiring tool learning to reject women's résumés; the <strong>AFST</strong> (they summarize Eubanks: oversampling, redundant data and an ill-defined objective "stigmatize" poverty). Also <strong>shortcut learning</strong>: a pneumonia X-ray model learned to recognize which <em>hospital</em> an image came from.</li>
+<li><strong>Opacity.</strong> When models are opaque, people end up in categories they can't see or understand, and advice on improving a credit score becomes "lore." A risk score can replace a bank balance, a watchlist can trump a passport, and "one's data double crosses the border first."</li>
+</ul>
+
+<h4>Eigencapital</h4>
+<p>From the "eigen" in eigenvector ("characteristic"): all your recorded digital traces, condensed in principle into a measure of your <strong>social location</strong>. It's a resource that advantages those who accumulate it, modeled on Bourdieu's <strong>cultural capital</strong> and <strong>habitus</strong>, the effortless "unbought grace of life" of the privileged.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Form</th><th>What it looks like</th></tr></thead><tbody>
+<tr><td>Embodied</td><td data-label="Looks like">The well-scored person moves through the world with <strong>ease</strong>: cards that work, short waits, a quick camera check at the border. Example: call centers rank customers with "customer importance scores," and the distribution of waiting time tracks the distribution of power.</td></tr>
+<tr><td>Objectified</td><td data-label="Looks like">Work you do to produce <strong>"good data"</strong>: a parent managing a child's credit, a driver installing a monitoring app to lower insurance. It's about <strong>legibility</strong>, it's prescriptive, and it feels like work.</td></tr>
+<tr><td>Institutionalized</td><td data-label="Looks like">One number recognized across institutions. <strong>US credit scores</strong> now get used "off label" for insurance, tenant screening and even dating. China's <strong>social credit</strong> experiments aim at this but haven't reached it.</td></tr>
+</tbody></table></div>
+<ul><li><strong>Invisibility is a trap too.</strong> Not being measured is coded as suspicious or a moral fault. Avoiding debt just gets you a bad score. People are taught to "build credit."</li>
+<li>Platforms chase a single "trustworthiness" score (Facebook's "trust rank," an Airbnb patent). Those who opt out or score badly face exclusion. The authors call them the <strong>"lumpenscoretariat."</strong> A score that circulates and is copied into other indexes is far more powerful than a local reputation.</li></ul>
+<div class="card key"><span class="label">Exam use</span><p>Fourcade &amp; Healy give you the vocabulary for <strong>classification</strong> and <strong>power</strong>: <em>classification situation</em>, <em>panoptic sort</em>, <em>eigencapital</em>, <em>nominal vs. ordinal</em>. Connect them to Hacking (looping effects), Bowker &amp; Star (classification has consequences), Foucault (the Panopticon behind the "panoptic" sort), L18 (credit and insurance as the template), and L23–24 (the platform <strong>data imperative</strong>).</p></div>
+
+<h2 id="l18">L18 · Risk: Automated Decision-Making 3 (10/9)</h2>
+<p><strong>Purpose:</strong> ask what the <strong>politics</strong> of automated risk assessment and of "fairness" are, and how they make social order, by placing them in the <strong>history of liberalism</strong>. Why is risk assessment everywhere, where did it come from, and how did it become a template for governance? What changed in the 21st century to make automated prediction a new paradigm?</p>
+
+<h3>1. Liberalism, quantification and impartiality (recap)</h3>
+<ul><li><strong>Rule of law:</strong> the liberal state as a neutral, impartial machine (the judge as automaton).</li>
+<li><strong>Trust in numbers:</strong> quantification is a <strong>"technology of distance"</strong> for building trust (Porter, Week 6).</li></ul>
+
+<h3>2. Why did "fairness" take off in the 1970s?</h3>
+<ul><li><strong>John Rawls, <em>A Theory of Justice</em> (1971):</strong> "justice as fairness."</li>
+<li>The <strong>Civil Rights Movement</strong> and <strong>anti-discrimination law</strong>.</li>
+<li>Structural changes in 20th-century politics and economics created problems that statistical risk assessment was designed to solve. Which models of social order does risk assessment carry, and which social orders support it? (The slides cite Bernard Harcourt, <em>Against Prediction</em>, 2007, on risk tools in public agencies.)</li></ul>
+
+<h3>3. A short history of risk</h3>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Stage</th><th>What happened</th><th>Risk is…</th></tr></thead><tbody>
+<tr><td>Early capitalism (17th c.)</td><td data-label="What happened">Actuarial methods and commercial <strong>marine insurance</strong></td><td data-label="Risk is">Priced and traded</td></tr>
+<tr><td>Industrial revolution (19th c.)</td><td data-label="What happened"><strong>Workmen's compensation</strong> for industrial accidents. Quetelet's <strong>"Average Man"</strong> (a characteristic distributed across a population)</td><td data-label="Risk is"><strong>Collectivized</strong>: accidents are a statistical feature of the population, not individual fault</td></tr>
+<tr><td>Welfare state (1930s)</td><td data-label="What happened">New Deal, <strong>Social Security</strong>, social rights, liberal egalitarianism</td><td data-label="Risk is"><strong>Socialized</strong>: shared across society</td></tr>
+<tr><td>Private life insurance</td><td data-label="What happened"><strong>"Actuarial fairness"</strong>, read through <strong>panoptic discipline + biopower</strong> (Foucault)</td><td data-label="Risk is"><strong>Individualized</strong>: you pay for your own risk</td></tr>
+<tr><td>Neoliberalism (1970s–80s on)</td><td data-label="What happened">Erosion of the welfare state. <strong>Automating public welfare</strong> (the slides show Frederick Wiseman's 1975 documentary <em>Welfare</em>)</td><td data-label="Risk is">Your responsibility</td></tr>
+</tbody></table></div>
+<p><strong>Case study: the unisex insurance debates.</strong> Was it fair to price insurance by sex? These legal fights over risk-based discrimination helped legitimize actuarial fairness. (Details are in the optional Horan reading, which isn't covered here.)</p>
+
+<h3>4. The politics of risk assessment and fairness</h3>
+<div class="card key"><span class="label">Core claim</span><p><strong>Risk assessment is a template for neoliberal governance. Actuarial fairness is part of its moral infrastructure.</strong> Actuarial fairness, predictive analytics and neoliberalism <strong>co-produced</strong> one another.</p></div>
+<ul><li>The deck returns to the panoptic sort and eigencapital ("Nosedive") and to <strong>hypernudges</strong>. The shift is <strong>from individualization to personalization at the level of populations</strong>.</li>
+<li><strong>Prediction as paradigm:</strong> automated prediction becomes the default way to decide.</li></ul>
+
+<div class="card"><span class="label">L18 takeaways</span><ul>
+<li><strong>Fairness has a history.</strong> It was <strong>co-produced</strong> with (1) political philosophies of justice as fairness, (2) the legal system (anti-discrimination law), and (3) the growing power of risk assessment in private insurance and its "colonization" of other governance. That third strand includes legal debates that legitimized <strong>actuarial fairness</strong> (fairness as <strong>individual responsibility for one's own risk</strong>), computing and granular data that allow more individualized risk scores, and <strong>the shift from the welfare state to neoliberalism</strong>.</li>
+<li>This history shows how risk assessment and fairness <strong>truncate more radical claims to social equality</strong>, and are co-produced with neoliberalism.</li></ul>
+<p><strong>Tools:</strong> co-production, sociotechnical system, power, classification, identity/positionality. <strong>Terms:</strong> insurance, credit scores, welfare state, Social Security, collectivizing/individualizing risk, actuarial fairness, neoliberalism, prediction paradigm. <strong>Case study:</strong> unisex insurance debates.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Risk assessment</dt><dd>Statistical prediction of a future outcome (reoffending, maltreatment, default) used to make decisions about individuals.</dd>
+<dt>Recidivism</dt><dd>Reoffending. What COMPAS predicts. L16 asks what counts as its "ground truth": what is recidivism, what is a crime?</dd>
+<dt>Fairness as accuracy</dt><dd>The standard framing: an algorithm is fair if its errors are spread evenly across protected groups. It turns a social problem into a technical one.</dd>
+<dt>Bias / accuracy / error</dt><dd>The standard narrative's terms. Error rates (false positives and negatives) matter socially because vulnerability to error depends on positionality.</dd>
+<dt>Anti-discrimination law</dt><dd>The legal frame behind fairness-as-accuracy: does a system treat protected classes differently? Poverty isn't a protected class (Eubanks).</dd>
+<dt>Proxy</dt><dd>A measurable stand-in for what you care about: health costs for health needs (Obermeyer), re-referral and placement for child harm (AFST).</dd>
+<dt>GIGO</dt><dd>"Garbage in, garbage out." It blames biased data, which is a first step that misses representation, ground truth and power.</dd>
+<dt>Intersectionality</dt><dd>A critique of single-axis thinking. Failures can show up only where categories intersect (race and gender together), which one-variable checks miss.</dd>
+<dt>Due process</dt><dd>Fairness as procedure (Fifth and Fourteenth Amendments). Predictive policing raises Fourth Amendment search issues.</dd>
+<dt>Self-fulfilling prophecy</dt><dd>The performativity of predictions: a risk label brings the scrutiny that produces the predicted outcome.</dd>
+<dt>Panoptic sort</dt><dd>Gandy's term for disciplinary surveillance that sorts people into categories and allocates opportunities by routine measurement.</dd>
+<dt>Hypernudge</dt><dd>Yeung's term for continuous, personalized nudging through data feedback loops (cybernetic choice architecture).</dd>
+<dt>Poverty profiling</dt><dd>Eubanks's term for targeting people for scrutiny because they're poor (because they use public services), not because of their behavior.</dd>
+<dt>Classification situation</dt><dd>Fourcade &amp; Healy's term for a position in a machine-generated system of categories that shapes life chances. Behavioral and "postdemographic."</dd>
+<dt>Nominal vs. ordinal</dt><dd>Naming kinds (types, clusters) vs. ranking positions (scores, ranks).</dd>
+<dt>Eigencapital</dt><dd>The advantage that comes from your accumulated digital record. It has embodied, objectified and institutionalized forms.</dd>
+<dt>Actuarial fairness</dt><dd>Fairness as paying for your own risk. The moral infrastructure of neoliberal risk governance.</dd>
+<dt>Collectivizing vs. individualizing risk</dt><dd>Sharing risk across society (workmen's comp, Social Security) vs. pricing it per person (private insurance, credit scores).</dd>
+<dt>Neoliberalism</dt><dd>The post-1970s shift away from the welfare state toward markets and individual responsibility.</dd>
+<dt>Prediction paradigm</dt><dd>Automated prediction as the default model for decisions and governance.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 1 (Winner):</strong> "Is ADM inherently political?" uses Winner's question about artifacts. The AFST is a strong example of politics built into design choices.</li>
+<li><strong>Weeks 2–3 (classification, making people):</strong> Bowker &amp; Star and Hacking explain why being classified has consequences and why categories loop back on the people in them. Fourcade &amp; Healy update this for ML.</li>
+<li><strong>Week 4 (states, statistics):</strong> Quetelet's Average Man and state statistics are the roots of collectivized risk in L18.</li>
+<li><strong>Week 5 (privacy):</strong> AFST data is collected only from those who use public services. Middle-class privacy vs. poor families "parenting in public."</li>
+<li><strong>Week 6 (Foucault, Porter, Yeung):</strong> the Panopticon becomes the "panoptic sort." Porter's trust in numbers explains why agencies prefer scores to caseworkers. Yeung's hypernudge returns as cybernetic choice architecture.</li>
+<li><strong>Week 8:</strong> L19's futuring includes prediction and risk assessment as ways to "preempt" futures (Hildebrandt). L21 and Noble show the same distrust of human judgment in machine design.</li>
+<li><strong>Weeks 9 and 12:</strong> the platform "data imperative" turns the sorting logic into a business model. Sloane's "prediction paradigm" in <em>The Business of AI</em> picks up the L18 term. AI ethics and professional codes ask who answers for the harms.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>ProPublica and Northpointe disagreed about whether COMPAS is fair. What definition did each use, and what assumption did they share?
+<details><summary>Answer</summary>ProPublica: equal error rates across races (it found unequal errors). Northpointe: calibration, meaning the same score means the same reoffense rate for each race (about 60% vs. 61% at a score of 7). Both assumed fairness = accuracy, and the two definitions can't both be met given the data.</details></li>
+<li>Why does L16 say "garbage in, garbage out" isn't enough? Name two questions it adds.
+<details><summary>Answer</summary>GIGO treats bias as a data-cleaning problem. L16 adds questions of representation: what are you actually predicting, what proxies are you using, what counts as ground truth (what is "recidivism," what is a "crime"), who chooses the fairness metric (power), and how vulnerability to errors varies by positionality.</details></li>
+<li>What are the AFST's two outcome proxies, and why does Eubanks think that choice builds in racial bias?
+<details><summary>Answer</summary>Community re-referral (another hotline call within two years) and placement in foster care within two years. The county's own research found that most racial disproportionality enters at the referral (calling) stage, so the model defines harm using the most biased step. It also can't screen out nuisance calls.</details></li>
+<li>Explain "poverty profiling" and how the AFST can be a self-fulfilling prophecy.
+<details><summary>Answer</summary>The data warehouse holds only public-service records, and about a quarter of the variables measure poverty, so poor families who ask for help score as risks while middle-class families with private help are invisible. A high score brings more scrutiny, re-referrals and tougher treatment. If a child is then removed, the model counts it as a successful prediction.</details></li>
+<li>List four ethical dimensions of ADM that L17 says fairness-as-accuracy misses.
+<details><summary>Answer</summary>Procedural rights and due process (including Fourth Amendment issues in predictive policing); stigma and durable, circulating records (representation); performativity and feedback loops; restricted agency; redistributed responsibility (is a human-in-the-loop enough?); and changed institutional goals.</details></li>
+<li>What is a "classification situation," and how is it different from a demographic category?
+<details><summary>Answer</summary>A position in a machine-generated system of categories that affects your life chances (Weber's term). It's built from behavioral, probabilistic data, often can't legally use race or gender, and may match no group people recognize ("postdemographic").</details></li>
+<li>Name the three forms of eigencapital with one example each.
+<details><summary>Answer</summary>Embodied: effortless ease and short waits for the well-scored (customer importance scores, fast border checks). Objectified: work to produce good data (managing a child's credit, an insurance tracking app). Institutionalized: one widely recognized score (US credit scores used for housing, insurance, dating; China's social credit ambitions).</details></li>
+<li>What is "actuarial fairness," and why does L18 say it was co-produced with neoliberalism?
+<details><summary>Answer</summary>Fairness as individual responsibility for your own risk (you pay a price matching your risk). It grew with private insurance, legal debates like the unisex insurance cases, and granular computing, as the welfare state's collectivized risk eroded. Risk assessment became a template for neoliberal governance and actuarial fairness its moral infrastructure, which narrows more radical claims to social equality.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 7 - Automated Decision-Making), the L16–L18 slide decks, the Course Review Guide's Week 7 section, and the two required readings (Eubanks; Fourcade &amp; Healy). Summaries are paraphrased. Optional readings (ProPublica, "mulching," Horan, Sadowski) aren't covered. Image-only slides (e.g. Ofqual, Harcourt's table) are named but not described.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>

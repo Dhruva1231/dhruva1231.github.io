@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data C104 Week 2 TL;DR: Making Data</title>
+<meta name="description" content="Lectures 3–5 (Mon 8/31, Wed 9/2, Fri 9/4) and the required readings. This week was in the Midterm 1 range (Thu 9/24) and in Midterm 2&#x27;s weeks 1–9 range, and it&#x27;s on the final. Representation, classifi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+:root{
+  --bg:#f3f4ef; --surface:#fffefa; --ink:#1c2420; --muted:#5e6a63; --line:#d9ddd3;
+  --accent:#2d5c4c; --accent-soft:#e1ebe4; --warn:#a4492b; --warn-soft:#f4e3da;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --ink:#e7ebe5; --muted:#9aa69f; --line:#323b36;
+  --accent:#86c2a9; --accent-soft:#233a31; --warn:#e59a7c; --warn-soft:#3d2820; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.wrap{max-width:740px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--display);margin:8px 0 8px;text-wrap:balance}
+h2{font:600 clamp(24px,4.5vw,30px)/1.2 var(--display);margin:56px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 20px/1.3 var(--display);margin:32px 0 6px}
+h4{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--accent)}
+p,li{text-wrap:pretty}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+a{color:var(--accent)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:24px 0}
+nav.toc ol{margin:6px 0 0;padding-left:20px}
+nav.toc li{margin:2px 0}
+.meta{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card.key{border-left:4px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:var(--warn)}
+.card p:first-child,.card ul:first-child{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card.note .label{color:var(--warn)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tablewrap{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.q li{margin:10px 0}
+footer{margin-top:64px;font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+details{margin:6px 0 10px}details summary{cursor:pointer;color:var(--accent);font-weight:500}details[open] summary{margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  .wrap{padding-top:20px}
+  h2{margin:40px 0 8px}
+  h3{margin:26px 0 6px}
+  nav.toc,.card{padding:14px 16px}
+  .tablewrap{overflow:visible}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+  table.stack thead{display:none}
+  table.stack{border:0;font-size:15px}
+  table.stack tr{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:10px 14px}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:600;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  details summary{padding:6px 0}
+  .q li{margin:14px 0}
+}
+a.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--surface);text-decoration:none;font:600 14px/1 var(--body);padding:10px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">DATA C104 · Human Contexts &amp; Ethics of Data · Fall 2026</div>
+<h1>Week 2 TL;DR: Making Data</h1>
+<p class="sub">Lectures 3–5 (Mon 8/31, Wed 9/2, Fri 9/4) and the required readings. This week was in the Midterm 1 range (Thu 9/24) and in Midterm 2's weeks 1–9 range, and it's on the final. Representation, classification, vulnerability and performativity are introduced here and used for the rest of the course.</p>
+<p class="meta">Sources: L3 "Making Data," L4 "Making Personal Data" and L5 "Making People Out of Data" slides (bCourses schedule), Bowker &amp; Star "The Case of Race Classification and Reclassification under Apartheid" (ch. 6 of Sorting Things Out, 1999), Hacking "Making Up People" (London Review of Books, 2006). Not read directly: BAAQMD Public Data Center (interactive site). Skipped: L4's optional readings (Benjamin "Coded Exposure," Lemov, Igo).</p>
+
+<nav class="toc"><strong>On this page</strong><ol>
+<li><a href="#tldr">The whole week in 60 seconds</a></li>
+<li><a href="#l3">L3 · Making Data (BAAQMD, representation, classification)</a></li>
+<li><a href="#bowker">Reading · Bowker &amp; Star, "Race Classification under Apartheid"</a></li>
+<li><a href="#baaqmd">Reading · BAAQMD Public Data Center</a></li>
+<li><a href="#l4">L4 · Making Personal Data (relationality, vulnerability)</a></li>
+<li><a href="#l5">L5 · Making People Out of Data (performativity, self-tracking, cyborgs)</a></li>
+<li><a href="#hacking">Reading · Hacking, "Making Up People"</a></li>
+<li><a href="#terms">Key terms cheat sheet</a></li>
+<li><a href="#links">How it connects to the rest of the course</a></li>
+<li><a href="#quiz">Self-test</a></li>
+</ol></nav>
+
+<h2 id="tldr">The whole week in 60 seconds</h2>
+<div class="card key"><span class="label">Thesis</span>
+<p><strong>Data is made, not given.</strong> It <strong>takes work and does work</strong>. Every dataset involves choices about what to see and record (<strong>selection, abstraction, mediation, perspective</strong>), and those choices get <strong>naturalized</strong> until they look like the way the world is. <strong>Representation</strong> is two-sided (knowledge <em>and</em> power: what's counted "counts"), and <strong>classification</strong> both reflects and makes social order. When the data is about people, the stakes rise: personal data is <strong>relational</strong>, it <strong>circulates and endures</strong>, and it makes people <strong>vulnerable</strong>. Classifications can even <strong>make up people</strong> (performativity, Hacking's <strong>looping effect</strong>).</p></div>
+<ul>
+<li><strong>L3:</strong> the Bay Area Air District case (AQI and refinery flares). Data takes work and does work, data travels, representation and classification as new tools, view from above vs. below.</li>
+<li><strong>Bowker &amp; Star:</strong> apartheid's race classification as the extreme case of how classification systems become infrastructure, get naturalized, and twist ("torque") people's lives.</li>
+<li><strong>L4:</strong> personal data. Punch cards and "Do not fold, spindle, or mutilate," abstraction and circulation, DNA testing and relationality, representational harm, and the new tool <strong>vulnerability</strong>.</li>
+<li><strong>L5:</strong> performativity. Personality as a modern invention, the quantified self, "making up people," and the cyborg.</li>
+<li><strong>Hacking:</strong> classifications of people create moving targets. Multiple personality, autism and obesity run through his ten "engines" for making up people.</li>
+</ul>
+
+<h2 id="l3">L3 · Making Data (8/31)</h2>
+<h3>1. Case study: the Bay Area Air Quality Management District (BAAQMD)</h3>
+<p>The lecture worked through the Air District as a case of <strong>making data</strong>, in two parts.</p>
+<ul>
+<li><strong>Part 1, the AQI.</strong> The Air District's live monitoring pages report the <strong>Air Quality Index (AQI)</strong> by site and hour. The slides ask <strong>who has local knowledge</strong>: each area, city, neighborhood or block may have its own <strong>"view from below."</strong> Institutions act on the number (the slides show the Berkeley schools' air-quality response plan).</li>
+<li><strong>History.</strong> Images of a 1954 air-pollution protest in Pasadena, Bay Area smog in 1968, and Nixon signing the Clean Air Act (Dec 31, 1970) show that this data exists because of public pressure and law.</li>
+<li><strong>Part 2, flares.</strong> The Chevron Richmond refinery (formerly Standard Oil), shown in 1913 and 2023. Refinery flaring raises the question of <strong>what counts as a flare</strong> and who gets to define it.</li>
+</ul>
+<div class="card"><span class="label">How to study "making data" (the slides' method)</span><ul>
+<li>Look at <strong>the phenomenon</strong> in the world and the <strong>abstractions</strong> that represent it.</li>
+<li>Look for the <strong>work</strong> that makes the data represent the phenomenon.</li>
+<li>Ask why <em>these</em> questions and <em>this</em> data are being made, <strong>who gets to define and make it</strong>, and who participates, how, and why they care.</li></ul></div>
+
+<h3>2. Data takes work. It does work.</h3>
+<ul>
+<li><strong>Power and data:</strong> what is counted "counts." It becomes "real" and can be the basis for action and power.</li>
+<li>Data is <strong>made, by people, to do work in the world</strong> (world-making), in contexts that shape what it does. It isn't just given: <strong>choices are built into all data</strong>.</li>
+<li><strong>Data travels.</strong> It moves beyond the context where it was made (how, where, why) but carries its world-making effects with it.</li>
+<li>Data must <strong>stand for a phenomenon</strong>. Arbitrary observations aren't data. Making data starts with an act of <strong>seeing and recording</strong>, choosing to notice something that was hidden or unnamed.</li>
+</ul>
+
+<h3>3. Representation is selective</h3>
+<p>Making data always means choosing <strong>what phenomena to know about, what data to capture them with, which aspects to feature, with what instruments, and how to present the result so it's actionable</strong>. The slides insist that <strong>selection is a feature, not a bug</strong>: <strong>selection, abstraction, mediation and perspective</strong> are in the very nature of representation. Think of a map, or of images rendered at different levels of focus.</p>
+<p><strong>Representation, authority and legitimacy go together.</strong> The world is seen as "speaking through" data and data as "speaking for" the world, so the data becomes a <strong>necessary passage point</strong>, and so do the authorities who rely on it. That's why grassroots movements may need to <strong>make data of their own, "from below,"</strong> to be represented at all.</p>
+<div class="card key"><span class="label">Tool · Representation</span><p>How one thing is made to <strong>"stand for"</strong> something else. Data creates representations of social and natural phenomena, and those representations do work and take on lives of their own. It's a <strong>two-sided coin</strong>: <strong>knowledge</strong> (what the world is like) and <strong>power</strong> (authority, legitimacy, "what counts"). Representation affects the <strong>agency and often the identity</strong> of whoever gets represented.</p>
+<p><strong>Ask:</strong> What gets selected and what gets abstracted away? Whose work made it, with what goal? Did the represented have a say, and can they contest it? What makes it authoritative? How is it tied to <em>political</em> representation?</p></div>
+
+<h3>4. Classification</h3>
+<p>For the Air District: which pollutants count as worth measuring? What doesn't count or gets left out? What counts as a monitoring site? What counts as a flare? The slides quote Bowker &amp; Star: a classification is a segmentation of the world in space, time or both, and a <strong>classification system</strong> is a set of boxes into which things are put to do bureaucratic or knowledge-producing work. They also quote that each standard and category <strong>"valorizes some point of view and silences another."</strong></p>
+<ul>
+<li>When people classify, <strong>human assumptions and judgments enter the data</strong>, noticed or not.</li>
+<li>Classifications do work by <strong>ordering, standardizing and coordinating</strong> actions and understandings across groups. They're shared and repeated.</li>
+<li>That repetition is how technologies <strong>"disappear" (get naturalized)</strong> into everyday life.</li>
+</ul>
+<div class="card key"><span class="label">Tool · Classification</span><p>The implicit and explicit organization of things, people and knowledge into discrete categories governed by identifiable principles. Classification systems designed into technologies <strong>shape social order, and social order shapes them</strong>.</p>
+<p><strong>Ask:</strong> What or whom does it classify, and does it depend on classifying to work? Who decided the categories, for what purpose, and can they be revised? What counts? What assumptions about "the way the world is" slipped in, and do we need to <strong>de-naturalize</strong> them? How would things work differently with a different system?</p></div>
+
+<div class="card"><span class="label">L3 takeaways</span><ul>
+<li>Get in the habit of asking <strong>how was this data made?</strong> Who made it, how, why, in what context, and so what?</li>
+<li>Look for choices that are made or taken for granted (<strong>naturalized</strong>) in representations and classification systems.</li>
+<li>See the <strong>two-sided nature of representation</strong> (knowledge and politics/power). What can be counted "counts."</li>
+<li>Reflect on how <strong>data travels</strong>: abstracted from its original context into new places, including ML/AI.</li></ul>
+<p><strong>Tools:</strong> power, representation, classification. <strong>Terms:</strong> Air Quality Index (AQI), view from above / view from below, selection, abstraction, mediation, perspective, naturalize / denaturalize. <strong>Case study:</strong> Bay Area Air Quality Management District (BAAQMD).</p></div>
+
+<h2 id="bowker">Reading · Geoffrey Bowker &amp; Susan Leigh Star, "The Case of Race Classification and Reclassification under Apartheid" (Sorting Things Out, ch. 6, 1999) · required for L3</h2>
+<p><strong>What it is:</strong> a chapter from a book about how classification systems work as infrastructure. Apartheid South Africa is the <strong>extreme case</strong>, chosen because its extremity reveals the quieter politics of everyday classification. The authors compare it to Arendt's "banality of evil": a bureaucrat routinely filling in forms inside a system of destruction.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Classification is political but hard to see.</strong> Politically charged agendas are often presented as <strong>purely technical</strong>. As classifications get layered into working infrastructure, the original political choice becomes entrenched and <strong>naturalized</strong>, taken for granted.</li>
+<li><strong>The system.</strong> After the Nationalists took power in 1948, the <strong>Population Registration Act</strong> and <strong>Group Areas Act</strong> (1950) required everyone to be classified by race, and the category decided where you could live and work, plus voting, movement, schooling, transport and more. There were four basic groups: Europeans, Asiatics, coloureds (mixed race) and "natives"/Bantu (subdivided further). The official justification was <strong>"separate development,"</strong> on a loose eugenic basis. Black South Africans had to carry passbooks, linked to a centralized, cross-referenced database. One illiterate man was jailed for "removing pages" that the printer had actually left out.</li>
+<li><strong>No scientific definition of race existed.</strong> A 1960 legal review concluded the legislature was trying to "define the indefinable." The ambiguity <strong>shifted the burden of proof onto the individual</strong>.</li>
+<li><strong>Aristotelian vs. prototypical categories.</strong> The law demanded precise, mutually exclusive boxes (<strong>Aristotelian</strong>). On the street, sorting ran on appearance and acceptance (<strong>prototypical</strong>), the snap judgments of police, tram conductors and judges. Mixing the two gave those in power ownership of both the formal and the informal.</li>
+<li><strong>Reclassification.</strong> About 100,000 people applied, and few succeeded. Boards used <strong>"appearance and general acceptance and repute"</strong> rather than descent (unlike the U.S. one-drop rule). Appeals averaged 14 months, leaving people in limbo. Hearings were held in secret, and the process worked as a <strong>degradation ceremony</strong> that publicly humiliated people.</li>
+<li><strong>Crude "technologies of classifying."</strong> Combs and barbers testifying about hair, the <strong>pencil test</strong> (does a pencil stay in your hair?), fingering earlobes, a skin-color chart, and questions about whether you ate porridge or slept on the floor.</li>
+<li><strong>Passing and residual categories.</strong> Families split when lighter members passed as white (darker relatives became "window lookers" to avoid greeting them). Watson's study of a Cape Town "buffer" school shows principals rejecting children while claiming "we're full." A hospital put an ambiguous unconscious patient alone in a side ward, a <strong>residual category built into architecture</strong>.</li>
+<li><strong>Borderland cases.</strong> Sandra Laing, raised by white parents, was expelled from her white school at ten and later reclassified white, but her life was torn apart anyway. Vic Wilkinson crossed race lines five times. Boxer Ronnie van der Walt was reclassified on the eve of a big match. Dottie was rejected by African schools for her looks and couldn't attend a coloured school because she spoke only Sotho. An abandoned baby, Lize Venter, had no "acceptance" to judge. David Wong's neighbors swore he was white, which prompted a new amendment.</li>
+<li><strong>Torque.</strong> The twisting that happens when a <strong>formal classification is mismatched with a person's biography</strong>, memberships or location. Each borderland case became a screen for the enforcers' stereotypes.</li>
+<li><strong>U.S. mirror image.</strong> In 1997 the OMB let people check more than one race on federal forms (but not "multiracial"). Some civil-rights groups opposed it because racism is real and the categories are needed for resources and justice (<strong>strategic essentialism</strong>).</li>
+<li><strong>Conclusion.</strong> The lesson applies to <strong>any information system that attaches categories to people</strong>. For the advantaged, classifications feel natural and infrastructure runs smoothly. For everyone else, being made to fit takes a terrible toll.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>The go-to case for the <strong>Classification</strong> tool, plus power and vulnerability. Use it to show (1) categories that seem technical are political, (2) naturalization makes classification <strong>invisible</strong>, and (3) the artificiality becomes <strong>visible again at breakdowns</strong>: borderline cases, reclassification hearings and residual categories. Then apply the same questions to modern data systems that sort people (risk scores, demographic fields, profiles).</p></div>
+
+<h2 id="baaqmd">Reading · BAAQMD Public Data Center (interactive) · required for L3</h2>
+<div class="card note"><span class="label">Not read directly: summarized from the lecture slides</span><p>This is an interactive website, not a text, so there was nothing local to read. What follows is only what the L3 slides show about it.</p></div>
+<ul>
+<li>The Air District publishes <strong>air-monitoring data</strong>, including hourly <strong>AQI highs</strong> by date and site (the slides link the page for Aug 30, 2026).</li>
+<li>The lecture uses it to ask what counts as a pollutant, which sites get monitored, what's left out, and how a single index travels into decisions like school air-quality responses.</li>
+<li>It's the L3 case for <strong>representation, classification and power</strong>, and for the contrast between the official <strong>view from above</strong> and neighborhood <strong>views from below</strong>.</li>
+</ul>
+
+<h2 id="l4">L4 · Making Personal Data (9/2)</h2>
+<h3>1. Punch cards and the bureaucratic view from above</h3>
+<p>The lecture opened by having students "make data" about a neighbor (name, year, major, favorite artist) and asking when you notice the university collecting data on you. Then it went back to <strong>punch cards at Berkeley in the 1960s</strong>. Steven Lubar's cultural history says the cards came to stand for <strong>abstraction, oversimplification and dehumanization</strong>, people turned into numbers for machines and made to adapt to them. A Berkeley student slogan from that era, shown on the slides, read <strong>"Do not fold, spindle, or mutilate me."</strong></p>
+
+<h3>2. Properties of data, now with people in it</h3>
+<p>L4 reuses L3's properties (<strong>representation, classification, abstraction, circulation</strong>) and adds three: <strong>data endures</strong>, <strong>data is relational</strong>, and <strong>data can expose and injure</strong> (vulnerability).</p>
+<ul>
+<li><strong>Representing people:</strong> one thing made to stand for, <em>and speak for</em>, someone else.</li>
+<li><strong>The campus-seal exercise:</strong> how would you count the share of students who intentionally avoid walking over the Berkeley seal? The practical problems show how much judgment goes into "simple" data.</li>
+<li><strong>Classifying people:</strong> judgments made at one moment get <strong>solidified, embedded and reproduced</strong> in infrastructures. Sorting people into boxes <strong>configures how you appear</strong>.</li>
+<li><strong>Abstraction is decontextualization.</strong></li>
+<li><strong>Circulation and durability:</strong> as data circulates it's constantly <strong>decontextualized and recontextualized</strong>, and it lasts.</li>
+</ul>
+
+<h3>3. Relationality: DNA testing</h3>
+<p>Who is entangled when one person takes a <strong>direct-to-consumer (DTC) DNA test</strong>? Their relatives. Personal data doesn't just concern individuals. <strong>Data about you relates you to others</strong>, and a shared attribute can <strong>create new relationships</strong> that didn't exist before.</p>
+
+<h3>4. The stakes: representational harm and vulnerability</h3>
+<ul>
+<li>Ruha Benjamin (Race After Technology): being viewed can put the viewed at risk, a <strong>"scopic vulnerability"</strong> central to being racialized.</li>
+<li>A 2015 Guardian story and Kate Crawford's 2017 talk "The Trouble with Bias" introduce <strong>allocative harm vs. representational harm</strong>. (The slide names the pair. The standard gloss: allocative harm is unfairly withholding resources or opportunities, and representational harm is depicting a group in a demeaning or stereotyped way.)</li>
+</ul>
+<div class="card key"><span class="label">Tool · Vulnerability</span><p>The condition of being <strong>exposed to others and to the risk of injury</strong>. It's central to personhood, part of every social relationship and at the heart of ethics. It is <strong>distributed differentially, hierarchically and systematically</strong> by positionality (race, class, gender, immigration, disability), and <strong>technology shapes who becomes vulnerable and how</strong>.</p>
+<p><strong>Ask:</strong> Which representations or classifications make people more or less vulnerable? Who is made vulnerable, and to what harms?</p></div>
+
+<h3>5. What counts as personal data?</h3>
+<p>A preliminary definition: data <strong>tied to and deriving from individuals</strong>, originating in their bodies and behaviors. That includes biometrics (physiological like faces, irises and fingerprints, and behavioral like voice, gait and typing rhythm), medical data and DNA, census and survey data, institutional profiles (bank, employment, education), web searches, likes, purchases and bCourses clicks, messages and media, and location coordinates. The takeaways push <strong>beyond</strong> the traditional focus on individual identifiability and privacy.</p>
+
+<div class="card"><span class="label">L4 takeaways</span><ul>
+<li>Practice the key properties of data (<strong>representation, classification, circulation, abstraction</strong>) when people are in the data: data <strong>classifies, sorts and ranks people</strong>, abstractions make you <strong>look away from the people</strong>, and data circulates to serve <strong>others' needs</strong>, not just the data subjects'.</li>
+<li>See stakes beyond identifiability and privacy: data is <strong>relational and collective</strong>, it causes <strong>representational harm</strong>, and it's entangled with <strong>vulnerability</strong>.</li>
+<li>Ask yourself: how am I looking for, and listening to, the data subjects?</li></ul>
+<p><strong>Tools:</strong> vulnerability, representation, classification, power, identity/positionality, narratives. <strong>Terms:</strong> database, abstraction, circulation, relationality, representational harm. <strong>Case studies:</strong> "cause we got a nice little database"; Coordinated Entry System and VI-SPDAT scores (the HCE toolkit lists VI-SPDAT as a risk and vulnerability scoring tool; the slide text doesn't describe it further); direct-to-consumer DNA testing.</p></div>
+
+<h2 id="l5">L5 · Making People Out of Data (9/4)</h2>
+<h3>1. Opening: multiple personality and the DSM</h3>
+<p>The lecture starts from <strong>Multiple Personality Disorder</strong>, the psychiatric manual (DSM), and Ian Hacking (1936–2023). Then a provocation: did anyone have a <strong>"personality"</strong> before the 20th century? The slides say personality is a product of the late 19th and early 20th centuries (psychology, measurement practices, industrial organization). Before that, people were described by their <strong>"character."</strong></p>
+
+<h3>2. Performativity</h3>
+<div class="card key"><span class="label">Tool · Performativity</span><p>The way actions that <strong>describe</strong> the world (language, concepts, metaphors, models, classification and measurement systems, predictions, automated decisions) can <strong>shape and even make the very phenomena they set out to describe</strong>.</p>
+<p><strong>Ask:</strong> What does a representation or prediction <em>do</em>? What assumptions does it naturalize? How does it create and impose identities on people? Whose agency or power does it serve? How does performativity let knowledge serve <strong>social control</strong>?</p></div>
+<ul>
+<li><strong>Identity:</strong> classifications (race, gender, mental health) that are practiced, enforced, discussed, internalized and embodied can create <strong>new ways of being a self</strong>. Hacking says introversion wasn't a meaningful way to be a person before the category existed.</li>
+<li><strong>Judith Butler:</strong> gender identity as an <strong>effect, not a cause</strong>, of gender performances.</li>
+<li><strong>What it does NOT mean:</strong> working well (a machine "performed"), expressing an inner state, or pretending (theater, "performative allyship").</li>
+<li><strong>Examples:</strong> saying "I do" or making a promise (language as action). Measurements and indicators like the inch, the <strong>AQI</strong>, and <strong>GDP and "the economy"</strong>.</li>
+</ul>
+
+<h3>3. The quantified self</h3>
+<ul>
+<li><strong>Early modern versions:</strong> Benjamin Franklin's book of virtues (tracking his own conduct), and Santorio Santorio (1561–1636).</li>
+<li><strong>Today:</strong> wearables (phones, Fitbit, Apple Watch), self-tracking apps and "Quantified Self" meetups. The emphasis is on personalization, metrics for <strong>self-optimization</strong>, achievement, and life as something to be <strong>curated</strong>. Looksmaxxing is a current example.</li>
+<li><strong>Counting as a "technique of the self."</strong> "Know thyself" as an ethical maxim (self-knowledge, control, discipline). Writing, counting and mirrors <strong>externalize and objectify the self</strong>. How does quantifying change how we account for ourselves?</li>
+<li><strong>Personality tests:</strong> personality began as a <strong>bundle of measurable traits</strong>, unlike "character," and was the product of tests <strong>administered at scale starting around 1917</strong>. The slides also link 996 "hustle culture" in tech.</li>
+</ul>
+
+<h3>4. Making up people and the cyborg</h3>
+<p>Data-driven classification shapes how we experience and talk about ourselves, even what it means to be a self. There's <strong>no "essential" self prior to</strong> our social practices and artifacts. Colin Koopman (How We Became Our Data): our data are constitutive parts of who we can be, and "we are cyborgs who extend into our data."</p>
+<p>A <strong>cyborg</strong> (cybernetic organism, from Kline and Clynes's 1960 "Cyborgs and Space") treats the human as artificial and plastic, blurring <strong>human/animal, machine/organism and physical/non-physical</strong>.</p>
+
+<div class="card"><span class="label">L5 takeaways</span><ul>
+<li>The <strong>"self" is made, not just found</strong>, together with technology and society, so it's contingent and variable. Quantified self-tracking is one technique for making it. What's unique about self-making through quantitative data?</li>
+<li>Ways of being a person are products of the <strong>performativity</strong> of classifications, sociotechnical systems, norms and practices.</li>
+<li>The <strong>cyborg</strong> is a figure for selfhood as porous and relational, built from personal, social, biological and technical elements.</li></ul>
+<p><strong>Tools:</strong> performativity, power, identity/positionality. <strong>Terms:</strong> self-quantification, self-making, cyborgs. <strong>Case studies:</strong> "Multiple Personality Disorder," personality tests.</p></div>
+
+<h2 id="hacking">Reading · Ian Hacking, "Making Up People" (London Review of Books, 2006) · required for L5</h2>
+<p><strong>What it is:</strong> an essay by a philosopher of science on how <strong>classifications of people</strong> affect the people classified, and how those effects change the classifications in turn. He calls it <strong>dynamic nominalism</strong>: names interact with the named.</p>
+<h4>Key moves to know</h4>
+<ul>
+<li><strong>Looping effect.</strong> Kinds of people studied by the human sciences are <strong>moving targets</strong>: investigating them changes them, so they're no longer quite the same kind of people. Sometimes the sciences create kinds of people that, in a sense, <strong>didn't exist before</strong>. That's "making up people."</li>
+<li><strong>Multiple personality.</strong> Around 1970 a few psychiatrists began diagnosing it. Symptoms grew more elaborate, and within a decade the mean number of personalities was 17. A simple cause (early sexual abuse with repressed memories) spread, and patients "retrieved" those memories. It became a <strong>way to be a person</strong>. Hacking once said there'd never be "split bars" like gay bars, then went to one in 1991.</li>
+<li><strong>Five-part framework:</strong> (a) a <strong>classification</strong>, (b) the <strong>people</strong> classified, (c) <strong>institutions</strong> (clinics, conferences, talk shows, training), (d) <strong>knowledge</strong> (expert and popular), (e) <strong>experts</strong> who make and use the knowledge inside institutions.</li>
+<li><strong>Sentences A and B.</strong> A says there were none of this kind of person in 1955 and many in 1985. B says that in 1955 this wasn't a <em>way to be a person</em> (people didn't experience themselves or interact this way), and in 1985 it was. Making up people is about <strong>B</strong>. For multiple personality he thinks both are true. For <strong>high-functioning autism</strong>, A is false (autism existed before it was named) but B is true.</li>
+<li><strong>Ten engines</strong> of discovery and making up people: <strong>Count, Quantify, Create norms, Correlate, Medicalise, Biologise, Geneticise</strong> (discovery), <strong>Normalise</strong> (practice), <strong>Bureaucratise</strong> (administration), and <strong>Reclaim our identity</strong> (resistance).</li>
+<li><strong>Engine examples:</strong> obesity defined by <strong>BMI</strong> thresholds (WHO, 1998). Quetelet's average man as the root of quantitative norms. Galton's correlation coefficient. School bureaucracies whose criteria <strong>define</strong> who counts as autistic. Resistance through gay pride, autism self-advocacy and fat-acceptance groups.</li>
+<li><strong>Still objective.</strong> Hacking says the engines really do find things out. The point is that the targets <strong>don't stay still</strong>.</li>
+<li><strong>Real vs. finite kinds (Mill).</strong> A parent's view that autism is who their son is, not just a trait, treats autism as a real kind with many shared features. Being overweight is just one characteristic. Speaking about people "in the species mode" can depersonalize them.</li>
+<li><strong>Suicide and genius.</strong> Suicide's modern meanings come from interactions with statistics and medicine since about 1825. IQ tests were built to give a normal curve with a mean of 100. When women first scored higher, the questions were changed until women's mean was also 100.</li>
+</ul>
+<div class="card key"><span class="label">Exam use</span><p>Hacking is the reading for <strong>Performativity</strong> and a sharper version of <strong>Classification</strong>. Use the looping effect for any system that labels people and then changes how they act or are treated (diagnoses, risk scores, rankings). Name the <strong>five elements</strong> and a few <strong>engines</strong>, and use the A/B distinction to dodge "is it real?" debates. Pair it with Bowker &amp; Star: both show categories shaping lives, and Hacking adds that people push back and reshape the categories.</p></div>
+
+<h2 id="terms">Key terms cheat sheet</h2>
+<dl>
+<dt>Data takes work / does work</dt><dd>Data is made by people, with choices built in, to act in the world. It isn't simply given.</dd>
+<dt>Data travels</dt><dd>Data moves beyond its original context (including into ML/AI) but carries its built-in choices and effects with it.</dd>
+<dt>Representation (tool)</dt><dd>How one thing is made to stand for another. Two-sided: knowledge and power ("what counts").</dd>
+<dt>Selection, abstraction, mediation, perspective</dt><dd>The unavoidable features of any representation. Selection is a feature, not a bug.</dd>
+<dt>Classification (tool)</dt><dd>Organizing things, people and knowledge into discrete categories by identifiable principles. Classification and social order shape each other.</dd>
+<dt>Naturalize / denaturalize</dt><dd>When a constructed category comes to seem like the way the world just is / the work of making that construction visible again.</dd>
+<dt>View from above / view from below</dt><dd>The official, aggregate perspective of institutions vs. the local knowledge of the people and places being measured.</dd>
+<dt>AQI</dt><dd>The Air Quality Index, the BAAQMD case's headline number. Also a performativity example (an indicator that shapes action).</dd>
+<dt>Torque (Bowker &amp; Star)</dt><dd>The twisting of a person's life when a formal classification doesn't match their biography.</dd>
+<dt>Aristotelian vs. prototypical categories</dt><dd>Precise, mutually exclusive legal boxes vs. fuzzy, appearance-based everyday judgments. Apartheid used both.</dd>
+<dt>Residual category</dt><dd>The "other" box for what doesn't fit, like the hospital side ward or buffer schools.</dd>
+<dt>Abstraction</dt><dd>Decontextualization: stripping data from the people and settings it came from.</dd>
+<dt>Circulation</dt><dd>Data being constantly decontextualized and recontextualized as it moves, often serving others' needs.</dd>
+<dt>Relationality</dt><dd>Personal data relates you to others and can create new relationships (DNA tests implicate relatives).</dd>
+<dt>Representational harm</dt><dd>Harm from how a group is depicted, contrasted with allocative harm (harm in who gets resources).</dd>
+<dt>Vulnerability (tool)</dt><dd>Being exposed to others and to injury. Unequally distributed by positionality and shaped by technology.</dd>
+<dt>Performativity (tool)</dt><dd>Descriptions, classifications and measurements that shape or create what they describe.</dd>
+<dt>Looping effect (Hacking)</dt><dd>Classifying people changes them, which in turn changes the classification. People are moving targets.</dd>
+<dt>Making up people</dt><dd>Sciences creating new ways to be a person (Hacking's sentence B).</dd>
+<dt>Self-quantification / self-making</dt><dd>Tracking and measuring yourself as a technique for constructing the self.</dd>
+<dt>Cyborg</dt><dd>Cybernetic organism. A figure for the self as porous, blending the human, machine, biological and social.</dd>
+</dl>
+
+<h2 id="links">How it connects to the rest of the course</h2>
+<ul>
+<li><strong>Week 4 (Scott, Quetelet, Galton):</strong> the state's simplifying "view from above," the average man and correlation are Hacking's engines in historical form, and statistics' ties to eugenics.</li>
+<li><strong>Week 5 Privacy:</strong> L4's relational, enduring, circulating data is why PII-based privacy rules fall short. Contextual integrity picks up "data travels."</li>
+<li><strong>L13 Surveillance:</strong> apartheid passbooks linked to a central database are surveillance through classification.</li>
+<li><strong>L14 Porter:</strong> what's counted "counts," and quantification as a source of authority and trust.</li>
+<li><strong>Week 7 ADM (Eubanks, Fourcade &amp; Healy):</strong> risk scores and "classification situations" are performative classification. VI-SPDAT belongs to the same family of scoring tools.</li>
+<li><strong>L27 Environment and L34 Data from Below:</strong> refinery flares, air monitoring and grassroots data-making return.</li>
+<li><strong>L26 Tech Workplace:</strong> positionality and the view from below come back for who fits in tech.</li>
+</ul>
+
+<h2 id="quiz">Self-test</h2>
+<ol class="q">
+<li>What does it mean that data "takes work and does work"? Use the Air District.
+<details><summary>Answer</summary>People choose what to measure (which pollutants, which sites, what counts as a flare), with which instruments, and how to present it (the AQI). That's the work it takes. The resulting numbers then trigger action (school responses, regulation) and confer authority. That's the work it does.</details></li>
+<li>Why is representation called a "two-sided coin"?
+<details><summary>Answer</summary>It's about knowledge (what the world is like) and about power (authority, legitimacy, what counts). Being represented, or not, affects people's agency and identity.</details></li>
+<li>How does Bowker &amp; Star's apartheid case help us "de-naturalize" data?
+<details><summary>Answer</summary>It shows that a category presented as technical and natural (race) had no scientific definition, was enforced through crude tests and bureaucratic judgment, and served a political program. Asking the same questions of any people-classifying system reveals the choices and power built into it.</details></li>
+<li>What do Bowker &amp; Star mean that classification work is often invisible, and when does it become visible again?
+<details><summary>Answer</summary>Once layered into infrastructure, classifications are taken for granted. They become visible at breakdowns: borderline cases, reclassification hearings, passing, residual categories, and when a formal box clashes with a person's life (torque).</details></li>
+<li>What's the difference between Aristotelian and prototypical classification, and why did mixing them matter?
+<details><summary>Answer</summary>Aristotelian categories are precise and mutually exclusive (the law's ideal). Prototypical ones rest on resemblance and appearance (street judgments). Mixing them let officials use whichever suited them and put the burden of proof on individuals.</details></li>
+<li>Name three ways L4 says personal data goes beyond "identifiability and privacy."
+<details><summary>Answer</summary>It's relational and collective (DNA tests implicate relatives), it causes representational harm, and it's entangled with unequally distributed vulnerability. It also circulates and endures to serve others' needs.</details></li>
+<li>Define performativity, and give one example that is NOT performativity in the course's sense.
+<details><summary>Answer</summary>Descriptions, classifications and measures that shape or create what they describe (Hacking's introversion, GDP and "the economy," Butler on gender). Not performativity: a machine performing well, expressing inner feelings, or pretending.</details></li>
+<li>Explain Hacking's looping effect and his A vs. B sentences using autism.
+<details><summary>Answer</summary>Classifying people changes them, which changes the classification. For high-functioning autism, A (none existed in 1950) is false, but B (it wasn't yet a way to be a person, to experience yourself and interact with others) is true. Making up people concerns B.</details></li>
+</ol>
+
+<footer>Built 2026-12-12 from the bCourses schedule (Week 2 - Making Data), the L3, L4 and L5 slide decks, and the required Bowker &amp; Star and Hacking readings. Summaries are paraphrased. The BAAQMD Public Data Center is summarized only from the slides. Optional L4 readings (Benjamin, Lemov, Igo) aren't covered.</footer>
+</main>
+<a class="top" href="#">↑ Top</a>
+</body>
+</html>
