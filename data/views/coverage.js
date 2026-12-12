@@ -23,7 +23,7 @@ function block(c, x, y, w, h) {
   d3.treemap().size([w / WIDE, h]).paddingTop(28).tile(d3.treemapSquarify.ratio(1.1))(root);   // drawn narrow, then stretched, so tiles come out wide
   box.append(el('button', { className: 'cat-head', textContent: `${c.id}. ${c.name}`, title: c.name, onclick: () => pick('category', c.id) }));
   for (const n of root.leaves()) {
-    const s = n.data, left = n.x0 * WIDE, tw = (n.x1 - n.x0) * WIDE - 2, th = n.y1 - n.y0 - 2, edge = s.status === 'unknown' ? 2 : 0, name = s.members ? s.name : s.title, low = fit(name, tw - 12 - edge, th - 22 - edge), f = low || fit(name, tw - 26 - edge, th - 10 - edge);   // status mark below the name, or beside it
+    const s = n.data, left = n.x0 * WIDE, tw = (n.x1 - n.x0) * WIDE - 2, th = n.y1 - n.y0 - 2, edge = s.status === 'unknown' ? 2 : 0, rm = s.real ? 12 : 0, name = s.members ? s.name : s.title, low = fit(name, tw - 12 - edge - rm, th - 22 - edge), f = low || fit(name, tw - 26 - edge - rm, th - 10 - edge);   // status mark below the name, or beside it; rm leaves room for the real-data mark
     const b = el('button', { className: `tile st-${s.status}`, onclick: () => { tip.hide(); pick('source', s.id); }, ariaLabel: `${s.title}, ${STATUS[s.status][0]}, ${count(s)} ${s.unit || ''}` }, glyph(s.status));
     Object.assign(b.style, { left: left + 'px', top: n.y0 + 'px', width: tw + 'px', height: th + 'px', border: s.status === 'unknown' ? '' : 'none' });
     if (f) {
