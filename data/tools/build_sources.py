@@ -29,6 +29,13 @@ def rough(n):
     return int(float(f"{n:.0e}")) if n else n
 
 
+# The only fields a public source may carry. Anything else in the full inventory (private notes, triage routes) stays
+# private. merge_real.py adds data and updated; group tiles add members.
+PUBLIC = ("id", "name", "category", "shape", "status", "count", "countReal", "unit", "range", "rangeReal", "sensitivity",
+          "about", "links")
+PUBLISHED = set(PUBLIC) | {"data", "updated", "members"}
+
+
 def public(full):
     groups, out, home = full["groups"], [], {}
     members = collections.defaultdict(list)
@@ -55,7 +62,7 @@ def public(full):
     for s in full["sources"]:
         if s["sensitivity"] == "restricted":
             continue
-        e = {k: v for k, v in s.items() if k not in ("group", "publicName")}
+        e = {k: v for k, v in s.items() if k in PUBLIC}
         e["name"], e["links"] = s.get("publicName", s["name"]), links[s["id"]]
         out.append(e)
     for g, ms in members.items():
@@ -106,6 +113,12 @@ def check(full):
         if hits:
             bad += hits
             print(f"LEAK: {hits} restricted name(s) in {f}", file=sys.stderr)
+    pub = DATA / "sources.json"
+    if pub.exists():   # only allowed fields, so a private note added to the inventory can't ride along
+        extra = sorted({k for e in json.loads(pub.read_text())["sources"] for k in e} - PUBLISHED)
+        if extra:
+            bad += 1
+            print(f"LEAK: sources.json carries private fields {extra}", file=sys.stderr)
     if bad:
         sys.exit(1)
     print("leak check passed")
