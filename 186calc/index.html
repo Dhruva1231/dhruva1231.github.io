@@ -139,7 +139,7 @@ svg text { fill: var(--muted); font-size: 11px; }
         <li>Midterm stats come from the staff's post-regrade Gradescope distributions linked on Ed. Midterm 1: mean 42.72, median 42.6, SD 14.07 out of 91 (215 students). Midterm 2: mean 61.59, median 61.52, SD 16.07 out of 100 (199 students).</li>
         <li>Default letter shares come from <a href="https://eecs.berkeley.edu/resources/faculty-staff/academic-personnel/grading-guidelines-undergrad/">EECS undergraduate grading guidelines</a>: a typical upper-division GPA is 3.0–3.5, for example 45% A, 40% B, 10% C, 5% D/F. CS 186's own bins are unknown.</li>
         <li>The final is Thu 12/17, 7–10 PM. P6 is due Fri 12/4 at 11:59 PM PT and V13 is due Mon 12/7 at 11:59 PM PT (Ed and Gradescope).</li>
-        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link. and in this browser's local storage. They are never sent to the server or saved in the site.</li>
       </ul>
     </section>
   </div>
@@ -155,7 +155,10 @@ let S = load();
 
 function load() {
   const s = JSON.parse(JSON.stringify(DEF));
-  const h = new URLSearchParams(location.hash.slice(1));
+  // Scores live only in the # link and this browser's localStorage; nothing is sent to the server.
+  let src = location.hash.slice(1);
+  if (!src) { try { src = localStorage.getItem("186calc") || ""; } catch (e) {} }
+  const h = new URLSearchParams(src);
   for (const [k, v] of h) {
     if (k === "v") { const a = v.split(",").map(Number); if (a.length === VIT.length && a.every(x => !isNaN(x))) s.v = a; }
     else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
@@ -166,6 +169,7 @@ function save() {
   const p = new URLSearchParams();
   for (const k of Object.keys(DEF)) p.set(k, k === "v" ? S.v.join(",") : S[k]);
   history.replaceState(null, "", "#" + p.toString());
+  try { localStorage.setItem("186calc", p.toString()); } catch (e) {}
 }
 const $ = id => document.getElementById(id);
 const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
