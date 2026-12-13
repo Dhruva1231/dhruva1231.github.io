@@ -74,8 +74,9 @@ svg text { fill: var(--muted); font-size: 11px; }
     <section class="card">
       <h2>Final exam <span class="muted small">(120 pts, Mon 12/14, 11:30 AM–2:30 PM)</span></h2>
       <div class="row"><label for="f">Your final score</label><input type="range" id="f" min="0" max="100" step="0.5"><input type="number" id="fn" min="0" max="100" step="0.5"> %</div>
-      <div class="row"><label for="fq">Quest-topic subset</label><input type="number" id="fq" min="-1" max="100" step="0.5"> % <span class="small muted">(−1 = same as overall final)</span></div>
-      <div class="small muted">Clobber: if your final % beats your Quest % or Midterm %, that exam is replaced by the score with the same %. The Quest can also be replaced by your % on just the final's Quest-topic questions (number rep, C, floating point). The final can only help an earlier exam, never hurt it.</div>
+      <div class="row"><label for="fq">Final's Quest-topic questions only</label><input type="number" id="fq" min="0" max="100" step="0.5" placeholder="optional"> % <span class="small muted">(optional, blank = same as overall final)</span></div>
+      <div class="small muted">Clobber: if your final % beats your Quest % or Midterm %, that exam is replaced by the score with the same %. The final can only help an earlier exam, never hurt it.</div>
+      <div class="small muted" style="margin-top:6px"><b>About the optional box.</b> Some final questions cover the Quest's topics (number representation, C, floating point). Your Quest can be replaced by your overall final % <i>or</i> by your % on just those questions, whichever is higher. Say you get 60% overall but 85% on the number rep/C/float questions. Then your Quest counts as 85%, not 60%. Leave the box blank if you don't know; the calculator then uses your overall final %.</div>
       <div class="row" style="margin-top:10px"><span class="small">The final effectively counts for <b class="mono" id="fw">–</b> of your 300 points.</span></div>
     </section>
 
@@ -119,7 +120,7 @@ svg text { fill: var(--muted); font-size: 11px; }
     <section class="card span2">
       <h2>Final exam score you need</h2>
       <table><thead><tr><th>Letter</th><th class="n">Bin (rounded points)</th><th class="n">Final needed</th><th class="n">Final points</th></tr></thead><tbody id="need"></tbody></table>
-      <div class="small muted" style="margin-top:6px">Assumes your Quest-topic subset % equals your overall final % unless you set it above. A+ is decided by the instructors and isn't listed.</div>
+      <div class="small muted" style="margin-top:6px">Assumes your % on the final's Quest-topic questions equals your overall final % unless you fill in that box above. A+ is decided by the instructors and isn't listed.</div>
     </section>
 
     <section class="card span2">
@@ -138,7 +139,7 @@ svg text { fill: var(--muted); font-size: 11px; }
         <li>Points, bins, rounding, clobber and late rules come from <a href="https://cs61c.org/fa26/policies">cs61c.org/fa26/policies</a>: Discussion 10, Labs 20, Homework 30, Project 1 10, Project 2 20, Project 3 30, Quest 20, Midterm 40, Final 120 (total 300). A 280+, A− 270, B+ 260, B 250, B− 240, C+ 230, C 220, C− 210, D+ 200, D 190, D− 180. Points are rounded to the nearest integer first (0.5 rounds up). The course says it won't shift the bins, curve or round further.</li>
         <li>Exam format and final logistics come from <a href="https://cs61c.org/fa26/exam/">cs61c.org/fa26/exam</a>: Quest, Midterm Part 1 and Part 2 are 20 points each, CBTF, each with a superscored retake. The final is on paper, Mon 12/14 11:30 AM–2:30 PM PT, and covers Lectures 1–37, Labs 0–7, Discussions 1–13, HW 1–10 and Projects 1–3.</li>
         <li>The extra credit (0.7 course points from the mid-semester survey, 73.7% response rate) is from a staff Ed announcement.</li>
-        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link. and in this browser's local storage. They are never sent to the server or saved in the site.</li>
       </ul>
     </section>
   </div>
@@ -154,7 +155,10 @@ let S = load();
 
 function load() {
   const s = JSON.parse(JSON.stringify(DEF));
-  const h = new URLSearchParams(location.hash.slice(1));
+  // Scores live only in the # link and this browser's localStorage; nothing is sent to the server.
+  let src = location.hash.slice(1);
+  if (!src) { try { src = localStorage.getItem("61ccalc") || ""; } catch (e) {} }
+  const h = new URLSearchParams(src);
   for (const [k, v] of h) {
     if (k in ARR) { const a = v.split(",").map(Number); if (a.length === ARR[k] && a.every(x => !isNaN(x))) s[k] = a; }
     else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
@@ -165,6 +169,7 @@ function save() {
   const p = new URLSearchParams();
   for (const k of Object.keys(DEF)) p.set(k, k in ARR ? S[k].join(",") : S[k]);
   history.replaceState(null, "", "#" + p.toString());
+  try { localStorage.setItem("61ccalc", p.toString()); } catch (e) {}
 }
 const $ = id => document.getElementById(id);
 const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
@@ -212,6 +217,7 @@ function buildGrid(id, labels, key, prefix) {
   $(id).querySelectorAll("input").forEach(el => el.addEventListener("input", () => { S[key][+el.dataset.i] = cl(el.value, 0, 100); render(); }));
 }
 function bind(id, key) { $(id).addEventListener("input", () => { S[key] = +$(id).value; render(); }); }
+function bindOpt(id, key) { $(id).addEventListener("input", () => { const v = $(id).value; S[key] = v === "" ? -1 : cl(v, 0, 100); render(); }); }
 
 function chart() {
   const W = 960, H = 280, L = 46, R = 16, T = 14, B = 34, iw = W - L - R, ih = H - T - B;
@@ -234,7 +240,8 @@ function render() {
   const c = compute(S.f, S.fq), b = c.parts;
   // inputs
   $("f").value = S.f; if (document.activeElement !== $("fn")) $("fn").value = S.f;
-  for (const k of ["fq", "q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  if (document.activeElement !== $("fq")) $("fq").value = S.fq < 0 ? "" : S.fq;
+  for (const k of ["q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec"]) if (document.activeElement !== $(k)) $(k).value = S[k];
   $("sep").value = S.sep ? 1 : 0;
   for (const [id, key] of [["hw", "hw"], ["lab", "lab"]]) $(id).querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S[key][i]; el.classList.toggle("dropped", +S[key][i] === 0); });
   $("discn").textContent = S.disc >= 10 ? "→ full 10 pts" : `→ ${Math.max(0, S.disc)} pts (${10 - Math.max(0, S.disc)} short)`;
@@ -293,7 +300,8 @@ buildGrid("hw", HW, "hw", "HW");
 buildGrid("lab", LAB, "lab", "Lab");
 $("f").addEventListener("input", () => { S.f = +$("f").value; render(); });
 $("fn").addEventListener("input", () => { S.f = cl($("fn").value, 0, 100); render(); });
-for (const k of ["fq", "q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec", "sep"]) bind(k, k);
+bindOpt("fq", "fq");
+for (const k of ["q", "m1", "m2", "p1", "p2a", "p2b", "p3a", "p3b", "disc", "ec", "sep"]) bind(k, k);
 window.addEventListener("hashchange", () => { S = load(); render(); });
 render();
 </script>
