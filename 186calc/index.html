@@ -97,16 +97,20 @@ svg text { fill: var(--muted); font-size: 11px; }
       <div class="row"><label>P1 / P2 / P3 (%)</label><input type="number" id="p1" min="0" max="100" step="1"><input type="number" id="p2" min="0" max="100" step="1"><input type="number" id="p3" min="0" max="100" step="1"></div>
       <div class="row"><label for="p4a">P4 public tests</label><input type="number" id="p4a" min="0" max="80" step="0.5"> / 80 <label for="p4h" style="min-width:auto">hidden</label><input type="number" id="p4h" min="0" max="100" step="5"> %</div>
       <div class="row"><label for="p5a">P5 public tests</label><input type="number" id="p5a" min="0" max="60" step="0.5"> / 60 <label for="p5h" style="min-width:auto">hidden</label><input type="number" id="p5h" min="0" max="100" step="5"> %</div>
+      <div class="row"><label for="p5w">P5 code walkthrough</label>
+        <select id="p5w"><option value="100">no cap (scored 4–6, or not selected)</option><option value="90">capped at 90%</option><option value="80">capped at 80%</option><option value="0">missed walkthrough and retake (0%)</option></select></div>
       <div class="row"><label for="p6">P6 score</label><input type="number" id="p6" min="0" max="100" step="1"> %
         <select id="p6l"><option value="0">within slip time</option><option value="1">1 day past slip (−⅓)</option><option value="2">2 days past slip (−⅔)</option><option value="3">3+ days past slip / not submitted</option></select></div>
       <div class="row"><label for="slip">Slip minutes left for P6</label><input type="number" id="slip" min="0" max="10080" step="1"><span class="small muted" id="slipdl"></span></div>
-      <div class="small muted">Weights: P1 5%, P2 6%, P3 8%, P4 8%, P5 8%, P6 5%. Hidden test results stay hidden until grades are out. P4 Part 2 runs hidden tests worth 20%, and P5's hidden tests are worth 40%. A code walkthrough can cap a project at 90% or lower.</div>
+      <div class="small muted">Weights: P1 5%, P2 6%, P3 8%, P4 8%, P5 8%, P6 5%. Hidden test results stay hidden until grades are out. P4 Part 2 runs hidden tests worth 20%, and P5's hidden tests are worth 40%. A code walkthrough can cap a project at 90% or lower: project grade = min(autograder score, walkthrough cap). P6 has no hidden tests. All projects had to be in by Fri 12/11.</div>
     </section>
 
     <section class="card">
       <h2>Extra credit</h2>
       <div class="row"><label for="disc">Discussions attended</label><input type="number" id="disc" min="0" max="15" step="1"><span class="small muted" id="ec"></span></div>
-      <div class="small muted">2% for 7 discussions (max 1 per week), +0.1% for each one after that. Extra credit is added after the curve, so it raises your total but doesn't move the bins.</div>
+      <div class="small muted">2% for 7 discussions (max 1 per week), +0.1% for each one after that (2.5% max with all 12 weeks). Extra credit is added after the curve, so it raises your total but doesn't move the bins. There were no discussions Thanksgiving week or RRR week.</div>
+      <div class="row" style="margin-top:8px"><label for="sv">Survey EC</label><input type="number" id="sv" min="0" max="1" step="0.5"> final-exam pts <label for="fmax" style="min-width:auto">final out of</label><input type="number" id="fmax" min="10" max="300" step="1"> pts</div>
+      <div class="small muted">End-of-semester survey 0.5 pt + official course evaluation 0.5 pt, each added to your final exam score, if the secret word / screenshot is on Gradescope by Sun 12/13 11:59 PM (Ed #284). The final's point total isn't announced; 100 is a guess, so check the exam cover. The mid-semester survey (1 pt on your better midterm, Ed #188) closed 10/23.</div>
       <details style="margin-top:8px"><summary>Class model assumptions</summary>
         <div class="row"><label for="cn">Typical vitamins + projects</label><input type="number" id="cn" min="0" max="45" step="0.5"> / 45 pts</div>
         <div class="row"><label for="cns">Spread (SD)</label><input type="number" id="cns" min="0" max="15" step="0.5"> pts</div>
@@ -138,7 +142,8 @@ svg text { fill: var(--muted); font-size: 11px; }
         <li>The z-score midterm rule is from the Ed grade report announcement (11/26) and the Gradescope Grade Report: adjusted % = MT2 mean % + z × MT2 SD %, and the final is not adjusted. Staff confirmed on Ed that there's no clobber policy.</li>
         <li>Midterm stats come from the staff's post-regrade Gradescope distributions linked on Ed. Midterm 1: mean 42.72, median 42.6, SD 14.07 out of 91 (215 students). Midterm 2: mean 61.59, median 61.52, SD 16.07 out of 100 (199 students).</li>
         <li>Default letter shares come from <a href="https://eecs.berkeley.edu/resources/faculty-staff/academic-personnel/grading-guidelines-undergrad/">EECS undergraduate grading guidelines</a>: a typical upper-division GPA is 3.0–3.5, for example 45% A, 40% B, 10% C, 5% D/F. CS 186's own bins are unknown.</li>
-        <li>The final is Thu 12/17, 7–10 PM. P6 is due Fri 12/4 at 11:59 PM PT and V13 is due Mon 12/7 at 11:59 PM PT (Ed and Gradescope).</li>
+        <li>The final is Thu 12/17, 7–10 PM (Ed #288). P6 was due Fri 12/4 and V13 Mon 12/7; the last project cutoff for slip time and extensions was Fri 12/11 (Ed #293).</li>
+        <li>Extra credit: discussion EC max 2.5% for all 12 weeks (Ed #272); end-of-semester survey and course evals 0.5 final-exam pt each (Ed #284); A+ bins are set before extra credit (Ed #272). Code walkthrough caps are from the syllabus and Ed #150. Rechecked against the syllabus, Ed and Gradescope on 2026-12-13.</li>
         <li>Your numbers live only in this page's <span class="mono">#</span> link. and in this browser's local storage. They are never sent to the server or saved in the site.</li>
       </ul>
     </section>
@@ -150,7 +155,7 @@ const MT1 = {mu: 42.72, sd: 14.07, max: 91}, MT2 = {mu: 61.59, sd: 16.07, max: 1
 const PW = {p1: 5, p2: 6, p3: 8, p4: 8, p5: 8, p6: 5};
 const P6_DUE = Date.parse("2026-12-04T23:59:00-08:00"), V13_DUE = Date.parse("2026-12-07T23:59:00-08:00");
 const DEF = {v: VIT.map(() => 100), m1: 43, m2: 62, p1: 100, p2: 100, p3: 100, p4a: 80, p4h: 100, p5a: 60, p5h: 100, p6: 100, p6l: 0, slip: 0,
-  disc: 0, fe: 54, mf: 54.3, sf: 15.8, cn: 40, cns: 4, rho: 0.6, ga: 45, gb: 40, gc: 10};
+  disc: 0, sv: 0, fmax: 100, p5w: 100, fe: 54, mf: 54.3, sf: 15.8, cn: 40, cns: 4, rho: 0.6, ga: 45, gb: 40, gc: 10};
 let S = load();
 
 function load() {
@@ -193,7 +198,7 @@ function mtPart() {
   return {z1, z2, a1, a2, best, pts};
 }
 function projPart() {
-  const p4 = clip(S.p4a, 0, 80) + 20 * clip(S.p4h, 0, 100) / 100, p5 = clip(S.p5a, 0, 60) + 40 * clip(S.p5h, 0, 100) / 100;
+  const p4 = clip(S.p4a, 0, 80) + 20 * clip(S.p4h, 0, 100) / 100, p5 = Math.min(clip(S.p5a, 0, 60) + 40 * clip(S.p5h, 0, 100) / 100, clip(S.p5w, 0, 100));
   const p6 = clip(S.p6, 0, 100) * Math.max(0, 1 - clip(S.p6l, 0, 3) / 3);
   const pct = {p1: clip(S.p1, 0, 100), p2: clip(S.p2, 0, 100), p3: clip(S.p3, 0, 100), p4, p5, p6};
   const pts = Object.keys(PW).reduce((a, k) => a + PW[k] * pct[k] / 100, 0);
@@ -226,7 +231,8 @@ function fracBelow(t) { const a = sim().arr; let lo = 0, hi = a.length; while (l
 
 function compute(fe) {
   const vit = vitPart(), mt = mtPart(), pr = projPart(), ec = ecPts(S.disc);
-  const parts = {vit: 5 * vit.pct / 100, proj: pr.pts, mt: mt.pts, fin: 0.25 * clip(fe, 0, 100)};
+  const feEc = clip(clip(fe, 0, 100) + 100 * clip(S.sv, 0, 1) / Math.max(10, S.fmax), 0, 100);
+  const parts = {vit: 5 * vit.pct / 100, proj: pr.pts, mt: mt.pts, fin: 0.25 * feEc};
   const raw = parts.vit + parts.proj + parts.mt + parts.fin, total = raw + ec;
   const s = sim(), below = fracBelow(total), top = 1 - below;
   return {vit, mt, pr, ec, parts, raw, total, below, top, zf: (fe - S.mf) / Math.max(0.5, S.sf), mean: s.mean, sd: s.sd};
@@ -272,7 +278,8 @@ function fmtTime(ms) { return new Date(ms).toLocaleString("en-US", {timeZone: "A
 function render() {
   const c = compute(S.fe);
   $("fe").value = S.fe; if (document.activeElement !== $("fen")) $("fen").value = S.fe;
-  for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p6", "slip", "disc", "cn", "cns", "rho", "ga", "gb", "gc"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  $("p5w").value = [100, 90, 80, 0].includes(+S.p5w) ? S.p5w : 100;
+  for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p6", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc"]) if (document.activeElement !== $(k)) $(k).value = S[k];
   $("p6l").value = clip(S.p6l, 0, 3);
   $("vit").querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S.v[i]; el.classList.toggle("dropped", c.vit.dropped.has(i)); });
   $("zf").textContent = sg(c.zf) + "σ";
@@ -295,6 +302,7 @@ function render() {
   if (now < V13_DUE) al.push(["warn", "Vitamin 13 is due Mon 12/7 at 11:59 PM PT, and vitamins can't be turned in late. The values above assume the score you've entered for V13."]);
   if (c.vit.zeros > 2) al.push(["bad", `${c.vit.zeros} vitamins are at 0 but only 2 can be dropped, so ${c.vit.zeros - 2} zero${c.vit.zeros - 2 > 1 ? "s count" : " counts"} against you (−${fmt(5 * (c.vit.zeros - 2) / 12, 2)} pts).`]);
   if (S.disc < 7) al.push(["warn", `Discussion extra credit needs 7 attended weeks. You have ${S.disc}, so you earn 0 unless you get to 7.`]);
+  if (now < Date.parse("2026-12-14T07:59:00Z") && S.sv < 1) al.push(["bad", "The end-of-semester survey and the course evaluation are worth 0.5 final-exam points each. Both close tonight, Sun 12/13 at 11:59 PM: submit the secret word and the eval screenshot on Gradescope, then set Survey EC below."]);
   $("alerts").innerHTML = al.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join("");
   // need table
   const sh = shares();
@@ -317,11 +325,11 @@ function render() {
     ["Vitamins", 5, c.vit.pct, c.parts.vit, "12 kept, 2 lowest of V1–V13 dropped"],
     ["Project 1", 5, p.p1, 5 * p.p1 / 100, ""], ["Project 2", 6, p.p2, 6 * p.p2 / 100, ""], ["Project 3", 8, p.p3, 8 * p.p3 / 100, ""],
     ["Project 4", 8, p.p4, 8 * p.p4 / 100, `public ${fmt(S.p4a)}/80 + hidden ${S.p4h}% of 20`],
-    ["Project 5", 8, p.p5, 8 * p.p5 / 100, `public ${fmt(S.p5a)}/60 + hidden ${S.p5h}% of 40`],
+    ["Project 5", 8, p.p5, 8 * p.p5 / 100, `public ${fmt(S.p5a)}/60 + hidden ${S.p5h}% of 40` + (+S.p5w < 100 ? `, walkthrough cap ${S.p5w}%` : "")],
     ["Project 6", 5, p.p6, 5 * p.p6 / 100, S.p6l ? `${S.p6}% × ${fmt(Math.max(0, 1 - S.p6l / 3), 2)} late` : "projection"],
     ["Midterm " + c.mt.best + " (better z)", 18, c.mt.best === 2 ? c.mt.a2 : c.mt.a1, 0.18 * (c.mt.best === 2 ? c.mt.a2 : c.mt.a1), "z-adjusted onto the MT2 curve"],
     ["Midterm " + (3 - c.mt.best) + " (worse z)", 12, c.mt.best === 2 ? c.mt.a1 : c.mt.a2, 0.12 * (c.mt.best === 2 ? c.mt.a1 : c.mt.a2), "z-adjusted onto the MT2 curve"],
-    ["Final", 25, S.fe, c.parts.fin, "projection, raw %"],
+    ["Final", 25, 4 * c.parts.fin, c.parts.fin, "projection, raw %" + (S.sv > 0 ? ` + ${S.sv} survey EC pt${S.sv > 0.5 ? "s" : ""}` : "")],
   ];
   if (c.ec) rows.push(["Discussion EC", 0, 100, c.ec, `${S.disc} attended, added after the curve`]);
   $("bd").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${fmt(r[2])}%</td><td class="n">${fmt(r[3], 2)}</td><td class="muted">${r[4]}</td></tr>`).join("")
@@ -333,7 +341,7 @@ function render() {
 buildVit();
 $("fe").addEventListener("input", () => { S.fe = +$("fe").value; render(); });
 $("fen").addEventListener("input", () => { S.fe = clip(+$("fen").value || 0, 0, 100); render(); });
-for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p6", "p6l", "slip", "disc", "cn", "cns", "rho", "ga", "gb", "gc"]) bind(k, k);
+for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p5w", "p6", "p6l", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc"]) bind(k, k);
 window.addEventListener("hashchange", () => { S = load(); render(); });
 render();
 </script>
