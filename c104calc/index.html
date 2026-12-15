@@ -71,7 +71,7 @@ svg text { fill: var(--muted); font-size: 11px; }
     </section>
 
     <section class="card">
-      <h2>Final exam <span class="muted small">(30%, Tue 12/15, 7 PM, 3 hours)</span></h2>
+      <h2>Final exam <span class="muted small">(30%, Tue 12/15, 7–9:30 PM, RSF)</span></h2>
       <div class="row"><label for="fin">Your final exam score</label><input type="range" id="fin" min="0" max="100" step="0.5"><input type="number" id="finn" min="0" max="100" step="0.5"> %</div>
       <div class="small muted">Several short answers plus an analytical essay, closed-note, comprehensive with an emphasis on post-midterm material. If you were accepted for the research project, its grade takes this slot instead.</div>
     </section>
@@ -120,8 +120,8 @@ svg text { fill: var(--muted); font-size: 11px; }
         <li>Warm-ups: "You can skip up to three warm-ups or drop your three lowest warmup scores. The first warm-up is graded on completion" (syllabus); bCourses applies drop_lowest = 3 to the warm-up group.</li>
         <li>Letter cutoffs (syllabus): A ≥93, A− ≥90, B+ ≥87, B ≥83, B− ≥80, C+ ≥77, C ≥73, C− ≥70, D+ ≥67, D ≥63, D− ≥60, F &lt;60; A+ at instructor discretion. "Students just below a certain grade threshold (for example, 92.8) may have their final grade adjusted at the section instructor's discretion."</li>
         <li>Current standing uses bCourses' method: graded categories only, reweighted to 100%. The final exam and the end-of-term participation grade are not in that number yet.</li>
-        <li>Final exam date and format, the research-project alternative and the absence policy are from the syllabus.</li>
-        <li>Your numbers live only in this page's <span class="mono">#</span> link. They are never sent to the server or saved in the site.</li>
+        <li>Final exam format, the research-project alternative and the absence policy are from the syllabus. The exam's time and place (Tue 12/15, 7–9:30 PM, in person at the RSF) are from the 12/10 bCourses announcement; the syllabus had said 3 hours.</li>
+        <li>Your numbers live only in this page's <span class="mono">#</span> link and in this browser's local storage. They are never sent to the server or saved in the site.</li>
       </ul>
     </section>
   </div>
@@ -135,7 +135,10 @@ let S = load();
 
 function load() {
   const s = JSON.parse(JSON.stringify(DEF));
-  const h = new URLSearchParams(location.hash.slice(1));
+  // Scores live only in the # link and this browser's localStorage; nothing is sent to the server.
+  let src = location.hash.slice(1);
+  if (!src) { try { src = localStorage.getItem("c104calc") || ""; } catch (e) {} }
+  const h = new URLSearchParams(src);
   for (const [k, v] of h) {
     if (k === "wu") { const a = v.split(",").map(x => x.trim() === "" ? null : +x); if (a.length === NWU && a.every(x => x === null || !isNaN(x))) s.wu = a; }
     else if (k in s && v !== "" && !isNaN(+v)) s[k] = +v;
@@ -146,6 +149,7 @@ function save() {
   const p = new URLSearchParams();
   for (const k of Object.keys(DEF)) p.set(k, k === "wu" ? S.wu.map(x => x === null ? "" : x).join(",") : S[k]);
   history.replaceState(null, "", "#" + p.toString());
+  try { localStorage.setItem("c104calc", p.toString()); } catch (e) {}
 }
 const $ = id => document.getElementById(id);
 const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
