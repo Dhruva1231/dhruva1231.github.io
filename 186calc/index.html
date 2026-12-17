@@ -58,7 +58,7 @@ svg text { fill: var(--muted); font-size: 11px; }
 <body>
 <main>
   <h1>CS 186 grade calculator</h1>
-  <div class="muted small">Fall 2026 · uses the syllabus weights, the grade report's z-score midterm rule, this term's Midterm 1 and Midterm 2 stats, and the EECS upper-division grading guideline. CS 186 is curved and staff don't publish bins, so this estimates where you'd land, not a guaranteed grade.</div>
+  <div class="muted small">Fall 2026 · uses the syllabus weights, the grade report's z-score midterm rule, this term's Midterm 1 and Midterm 2 stats, and past CS 186 letter-grade shares from Berkeleytime. CS 186 is curved and staff don't publish bins, so this estimates where you'd land, not a guaranteed grade.</div>
 
   <div class="grid">
     <section class="card span2">
@@ -115,9 +115,16 @@ svg text { fill: var(--muted); font-size: 11px; }
         <div class="row"><label for="cn">Typical vitamins + projects</label><input type="number" id="cn" min="0" max="45" step="0.5"> / 45 pts</div>
         <div class="row"><label for="cns">Spread (SD)</label><input type="number" id="cns" min="0" max="15" step="0.5"> pts</div>
         <div class="row"><label for="rho">Exam-to-exam correlation</label><input type="number" id="rho" min="0" max="0.95" step="0.05"></div>
-        <div class="row"><label for="ga">A-range share</label><input type="number" id="ga" min="0" max="100" step="1"> %<label for="gb" style="min-width:auto">B</label><input type="number" id="gb" min="0" max="100" step="1"> %<label for="gc" style="min-width:auto">C</label><input type="number" id="gc" min="0" max="100" step="1"> %</div>
-        <div class="small muted">Class totals come from a simulation of 12,000 students. Their exam z-scores are correlated at ρ, the midterms use the same best-z rule, and the final uses your guessed mean and SD. Staff haven't published a project or vitamin distribution, so the non-exam numbers are guesses. The default letter shares follow the EECS upper-division example: 45% A, 40% B, 10% C, 5% D/F.</div>
+        <div class="row"><label for="gd">Letter-grade shares from</label><select id="gd"><option value="0">8 terms pooled, Sp22–Sp26 (default)</option><option value="1">Spring 2026</option><option value="2">Spring 2025</option><option value="3">Fall 2024</option><option value="4">Spring 2024</option><option value="5">Fall 2023</option><option value="6">Spring 2023</option><option value="7">Fall 2022</option><option value="8">Spring 2022</option><option value="9">Custom A/B/C shares (below)</option></select></div>
+        <div class="row"><label for="ga">Custom A-range share</label><input type="number" id="ga" min="0" max="100" step="1"> %<label for="gb" style="min-width:auto">B</label><input type="number" id="gb" min="0" max="100" step="1"> %<label for="gc" style="min-width:auto">C</label><input type="number" id="gc" min="0" max="100" step="1"> %</div>
+        <div class="small muted">Class totals come from a simulation of 12,000 students. Their exam z-scores are correlated at ρ, the midterms use the same best-z rule, and the final uses your guessed mean and SD. Staff haven't published a project or vitamin distribution, so the non-exam numbers are guesses. Letter shares come from past CS 186 grades on Berkeleytime (see the table below). The custom A/B/C boxes are used only when you pick "Custom". The EECS upper-division example is 45% A, 40% B, 10% C, 5% D/F.</div>
       </details>
+    </section>
+
+    <section class="card span2">
+      <h2>Past CS 186 grades (Berkeleytime)</h2>
+      <div style="overflow-x:auto"><table><thead><tr><th>Term</th><th>Instructor</th><th class="n">Letter grades</th><th class="n">A+</th><th class="n">A</th><th class="n">A-</th><th class="n">B+</th><th class="n">B</th><th class="n">B-</th><th class="n">C range</th><th class="n">D/F</th></tr></thead><tbody><tr><td>Spring 2026</td><td class="muted">Cheung, Crooks</td><td class="n">249</td><td class="n">3%</td><td class="n">31%</td><td class="n">27%</td><td class="n">19%</td><td class="n">11%</td><td class="n">7%</td><td class="n">0%</td><td class="n">2%</td></tr><tr><td>Spring 2025</td><td class="muted">Cheung, Jain</td><td class="n">296</td><td class="n">2%</td><td class="n">28%</td><td class="n">27%</td><td class="n">18%</td><td class="n">15%</td><td class="n">9%</td><td class="n">1%</td><td class="n">0%</td></tr><tr><td>Fall 2024</td><td class="muted">Cheung</td><td class="n">326</td><td class="n">3%</td><td class="n">23%</td><td class="n">20%</td><td class="n">22%</td><td class="n">18%</td><td class="n">8%</td><td class="n">5%</td><td class="n">0%</td></tr><tr><td>Spring 2024</td><td class="muted">Jain</td><td class="n">357</td><td class="n">1%</td><td class="n">24%</td><td class="n">25%</td><td class="n">24%</td><td class="n">15%</td><td class="n">3%</td><td class="n">6%</td><td class="n">2%</td></tr><tr><td>Fall 2023</td><td class="muted">Cheung</td><td class="n">414</td><td class="n">7%</td><td class="n">24%</td><td class="n">20%</td><td class="n">23%</td><td class="n">14%</td><td class="n">5%</td><td class="n">6%</td><td class="n">1%</td></tr><tr><td>Spring 2023</td><td class="muted">Cheung</td><td class="n">498</td><td class="n">6%</td><td class="n">29%</td><td class="n">22%</td><td class="n">17%</td><td class="n">13%</td><td class="n">7%</td><td class="n">4%</td><td class="n">1%</td></tr><tr><td>Fall 2022</td><td class="muted">Cheung</td><td class="n">446</td><td class="n">5%</td><td class="n">30%</td><td class="n">25%</td><td class="n">16%</td><td class="n">9%</td><td class="n">7%</td><td class="n">6%</td><td class="n">1%</td></tr><tr><td>Spring 2022</td><td class="muted">Hellerstein</td><td class="n">542</td><td class="n">6%</td><td class="n">24%</td><td class="n">23%</td><td class="n">17%</td><td class="n">19%</td><td class="n">5%</td><td class="n">4%</td><td class="n">3%</td></tr><tr><td><b>8 terms pooled</b></td><td class="muted"></td><td class="n">3128</td><td class="n">5%</td><td class="n">27%</td><td class="n">23%</td><td class="n">19%</td><td class="n">14%</td><td class="n">6%</td><td class="n">4%</td><td class="n">1%</td></tr></tbody></table></div>
+      <div class="small muted" style="margin-top:6px">Shares are of letter-graded students only. P/NP students are left out (Fall 2022 had 120 P), and they tend to score lower, so the real curve for letter-graded students may be a bit tighter than this. Fall 2025 has no data on Berkeleytime. Pooled: 55% got A- or better, 74% B+ or better, 88% B or better, 94% B- or better. CS 186 doesn't publish bins, so this assumes Fall 2026 grades in the same proportions.</div>
     </section>
 
     <section class="card span2">
@@ -141,7 +148,8 @@ svg text { fill: var(--muted); font-size: 11px; }
         <li>Weights, the vitamin drops, the midterm 18/12 split, slip time (10080 minutes, then −⅓ per day) and discussion extra credit all come from <a href="https://cs186berkeley.net/syllabus/">cs186berkeley.net/syllabus</a>. The syllabus also says the class is curved to EECS guidelines and that bins aren't released.</li>
         <li>The z-score midterm rule is from the Ed grade report announcement (11/26) and the Gradescope Grade Report: adjusted % = MT2 mean % + z × MT2 SD %, and the final is not adjusted. Staff confirmed on Ed that there's no clobber policy.</li>
         <li>Midterm stats come from the staff's post-regrade Gradescope distributions linked on Ed. Midterm 1: mean 42.72, median 42.6, SD 14.07 out of 91 (215 students). Midterm 2: mean 61.59, median 61.52, SD 16.07 out of 100 (199 students).</li>
-        <li>Default letter shares come from <a href="https://eecs.berkeley.edu/resources/faculty-staff/academic-personnel/grading-guidelines-undergrad/">EECS undergraduate grading guidelines</a>: a typical upper-division GPA is 3.0–3.5, for example 45% A, 40% B, 10% C, 5% D/F. CS 186's own bins are unknown.</li>
+        <li>Letter shares: Berkeleytime's CS 186 grade distributions for lecture 001, Spring 2022 to Spring 2026 (8 terms, 3,128 letter grades, pulled 12/16). <a href="https://berkeleytime.com/grades">berkeleytime.com/grades</a>.</li>
+        <li>The custom option's default shares come from <a href="https://eecs.berkeley.edu/resources/faculty-staff/academic-personnel/grading-guidelines-undergrad/">EECS undergraduate grading guidelines</a>: a typical upper-division GPA is 3.0–3.5, for example 45% A, 40% B, 10% C, 5% D/F. CS 186's own bins are unknown.</li>
         <li>The final is Thu 12/17, 7–10 PM (Ed #288). P6 was due Fri 12/4 and V13 Mon 12/7; the last project cutoff for slip time and extensions was Fri 12/11 (Ed #293).</li>
         <li>Extra credit: discussion EC max 2.5% for all 12 weeks (Ed #272); end-of-semester survey and course evals 0.5 final-exam pt each (Ed #284); A+ bins are set before extra credit (Ed #272). Code walkthrough caps are from the syllabus and Ed #150. Rechecked against the syllabus, Ed and Gradescope on 2026-12-13.</li>
         <li>Your numbers live only in this page's <span class="mono">#</span> link. and in this browser's local storage. They are never sent to the server or saved in the site.</li>
@@ -155,7 +163,7 @@ const MT1 = {mu: 42.72, sd: 14.07, max: 91}, MT2 = {mu: 61.59, sd: 16.07, max: 1
 const PW = {p1: 5, p2: 6, p3: 8, p4: 8, p5: 8, p6: 5};
 const P6_DUE = Date.parse("2026-12-04T23:59:00-08:00"), V13_DUE = Date.parse("2026-12-07T23:59:00-08:00");
 const DEF = {v: VIT.map(() => 100), m1: 43, m2: 62, p1: 100, p2: 100, p3: 100, p4a: 80, p4h: 100, p5a: 60, p5h: 100, p6: 100, p6l: 0, slip: 0,
-  disc: 0, sv: 0, fmax: 100, p5w: 100, fe: 54, mf: 54.3, sf: 15.8, cn: 40, cns: 4, rho: 0.6, ga: 45, gb: 40, gc: 10};
+  disc: 0, sv: 0, fmax: 100, p5w: 100, fe: 54, mf: 54.3, sf: 15.8, cn: 40, cns: 4, rho: 0.6, ga: 45, gb: 40, gc: 10, gd: 0};
 let S = load();
 
 function load() {
@@ -237,8 +245,37 @@ function compute(fe) {
   const s = sim(), below = fracBelow(total), top = 1 - below;
   return {vit, mt, pr, ec, parts, raw, total, below, top, zf: (fe - S.mf) / Math.max(0.5, S.sf), mean: s.mean, sd: s.sd};
 }
-function shares() { const a = clip(S.ga, 0, 100) / 100, b = clip(S.gb, 0, 100) / 100, c = clip(S.gc, 0, 100) / 100; return [["A", a], ["B", Math.min(1, a + b)], ["C", Math.min(1, a + b + c)]]; }
-function letterFor(top) { for (const [g, c] of shares()) if (top <= c + 1e-9) return g; return "D/F"; }
+// Past CS 186 letter grades from Berkeleytime (lecture 001, pulled 2026-12-16). Counts in order A+ A A- B+ B B- C+ C C- D+ D D- F; then P, NP.
+const LET = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"];
+const BT = [
+  ["Spring 2026", "Cheung, Crooks", [8, 78, 66, 47, 27, 18, 0, 1, 0, 1, 0, 0, 3], 22, 5],
+  ["Spring 2025", "Cheung, Jain", [7, 83, 81, 52, 43, 26, 0, 3, 0, 0, 0, 0, 1], 20, 3],
+  ["Fall 2024", "Cheung", [11, 76, 66, 71, 59, 27, 6, 6, 3, 1, 0, 0, 0], 10, 2],
+  ["Spring 2024", "Jain", [5, 84, 90, 87, 52, 12, 2, 6, 12, 0, 3, 1, 3], 7, 1],
+  ["Fall 2023", "Cheung", [27, 101, 82, 94, 60, 21, 5, 6, 12, 2, 1, 0, 3], 5, 1],
+  ["Spring 2023", "Cheung", [31, 144, 112, 87, 65, 33, 18, 0, 2, 1, 1, 2, 2], 18, 2],
+  ["Fall 2022", "Cheung", [22, 136, 111, 73, 42, 31, 18, 6, 2, 1, 1, 0, 3], 120, 3],
+  ["Spring 2022", "Hellerstein", [32, 128, 126, 90, 104, 28, 6, 9, 4, 2, 3, 2, 8], 15, 2],
+];
+function counts() {
+  const g = Math.round(S.gd);
+  if (g >= 1 && g <= BT.length) return BT[g - 1][2];
+  return LET.map((_, i) => BT.reduce((a, t) => a + t[2][i], 0));
+}
+const custom = () => Math.round(S.gd) === 9;
+// [letter, share of letter-graded students at this letter or better]
+function dist() {
+  if (custom()) { const a = clip(S.ga, 0, 100) / 100, b = clip(S.gb, 0, 100) / 100, c = clip(S.gc, 0, 100) / 100; return [["A range", a], ["B range", Math.min(1, a + b)], ["C range", Math.min(1, a + b + c)]]; }
+  const c = counts(), n = c.reduce((a, b) => a + b, 0); let cum = 0;
+  return LET.map((l, i) => { cum += c[i]; return [l, cum / n]; });
+}
+// cumulative share for the A/B/C ranges (through A-, B-, C-)
+function shares() {
+  if (custom()) return dist().map(([l, c]) => [l[0], c]);
+  const d = dist(); return [["A", d[2][1]], ["B", d[5][1]], ["C", d[8][1]]];
+}
+function srcLabel() { const g = Math.round(S.gd); return custom() ? `your custom shares (${S.ga}/${S.gb}/${S.gc}%)` : g >= 1 && g <= BT.length ? `${BT[g - 1][0]} grades (Berkeleytime)` : `CS 186 grades, 8 terms Sp22–Sp26 (Berkeleytime)`; }
+function letterFor(top) { const d = dist(); for (const [g, c] of d) if (top <= c + 1e-9) return g; return custom() ? "D/F" : "F"; }
 
 function needFinal(topTarget) {
   let lo = 0, hi = 100;
@@ -261,7 +298,7 @@ function chart() {
   for (const p of [0, .25, .5, .75, 1]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${p * 100}th</text>`;
   for (let x = 0; x <= 100; x += 10) g += `<text x="${X(x)}" y="${H - 12}" text-anchor="middle">${x}%</text>`;
   const sh = shares();
-  const bands = [[1 - sh[0][1], "A-range cutoff"], [1 - sh[1][1], "B-range cutoff"], [1 - sh[2][1], "C-range cutoff"]];
+  const bands = custom() ? [[1 - sh[0][1], "A-range cutoff"], [1 - sh[1][1], "B-range cutoff"], [1 - sh[2][1], "C-range cutoff"]] : (d => [[1 - d[1][1], "A cutoff"], [1 - d[2][1], "A- cutoff"], [1 - d[3][1], "B+ cutoff"], [1 - d[4][1], "B cutoff"], [1 - d[5][1], "B- cutoff"]])(dist());
   for (const [p, lbl] of bands) if (p > 0 && p < 1) g += `<line x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/><text x="${W - R - 4}" y="${Y(p) - 4}" text-anchor="end">${lbl}</text>`;
   let d = "";
   for (let x = 0; x <= 100; x += 1) d += (x ? "L" : "M") + X(x).toFixed(1) + " " + Y(compute(x).below).toFixed(1);
@@ -279,7 +316,7 @@ function render() {
   const c = compute(S.fe);
   $("fe").value = S.fe; if (document.activeElement !== $("fen")) $("fen").value = S.fe;
   $("p5w").value = [100, 90, 80, 0].includes(+S.p5w) ? S.p5w : 100;
-  for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p6", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc"]) if (document.activeElement !== $(k)) $(k).value = S[k];
+  for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p6", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc", "gd"]) if (document.activeElement !== $(k)) $(k).value = S[k];
   $("p6l").value = clip(S.p6l, 0, 3);
   $("vit").querySelectorAll("input").forEach((el, i) => { if (document.activeElement !== el) el.value = S.v[i]; el.classList.toggle("dropped", c.vit.dropped.has(i)); });
   $("zf").textContent = sg(c.zf) + "σ";
@@ -293,8 +330,8 @@ function render() {
   $("k-total-sub").textContent = `class model: mean ${fmt(c.mean)}%, SD ${fmt(c.sd)}` + (c.ec ? ` · includes +${fmt(c.ec)} EC` : "");
   $("k-pct").textContent = "top " + fmt(100 * c.top, 0) + "%";
   $("k-pct-sub").textContent = `about the ${fmt(100 * c.below, 0)}th percentile`;
-  $("k-letter").textContent = letterFor(c.top) + " range";
-  $("k-letter-sub").textContent = `EECS upper-div guideline shares (${S.ga}/${S.gb}/${S.gc}%), not CS 186's real bins`;
+  $("k-letter").textContent = custom() ? letterFor(c.top) : "≈ " + letterFor(c.top);
+  $("k-letter-sub").textContent = `if this term matches ${srcLabel()}`;
   // alerts
   const al = [], now = Date.now();
   if (now < P6_DUE + 3 * 86400000 && S.p6l > 0) al.push(["bad", `Turning in Project 6 ${S.p6l >= 3 ? "3+ days past your slip time (or not at all)" : S.p6l + " day" + (S.p6l > 1 ? "s" : "") + " past your slip time"} costs ${fmt(5 * clip(S.p6, 0, 100) / 100 * Math.min(3, S.p6l) / 3, 2)} points of your total.`]);
@@ -306,13 +343,14 @@ function render() {
   $("alerts").innerHTML = al.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join("");
   // need table
   const sh = shares();
-  const targets = [
-    ["C range or better", `guideline: top ${fmt(100 * sh[2][1], 0)}%`, sh[2][1]],
-    ["B range or better", `guideline: top ${fmt(100 * sh[1][1], 0)}%`, sh[1][1]],
+  let targets;
+  if (custom()) targets = [
+    ["C range or better", `custom: top ${fmt(100 * sh[2][1], 0)}%`, sh[2][1]],
+    ["B range or better", `custom: top ${fmt(100 * sh[1][1], 0)}%`, sh[1][1]],
     ["Above the median", "top 50%", 0.5],
-    ["A range", `guideline: top ${fmt(100 * sh[0][1], 0)}%`, sh[0][1]],
-    ["Top 15%", "a solid A", 0.15],
+    ["A range", `custom: top ${fmt(100 * sh[0][1], 0)}%`, sh[0][1]],
   ];
+  else { const d = dist(); targets = [8, 5, 4, 3, 2, 1].map(i => [`${d[i][0]} or better`, `${fmt(100 * d[i][1], 1)}% got ${d[i][0]} or better`, d[i][1]]); }
   $("need").innerHTML = targets.map(([t, why, top]) => {
     const x = needFinal(top);
     const cell = x === null ? `<span class="pill bad">not reachable</span>` : x === 0 ? `<span class="pill good">already there</span>` : `<span class="mono">${fmt(x)}%</span>`;
@@ -341,7 +379,7 @@ function render() {
 buildVit();
 $("fe").addEventListener("input", () => { S.fe = +$("fe").value; render(); });
 $("fen").addEventListener("input", () => { S.fe = clip(+$("fen").value || 0, 0, 100); render(); });
-for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p5w", "p6", "p6l", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc"]) bind(k, k);
+for (const k of ["mf", "sf", "m1", "m2", "p1", "p2", "p3", "p4a", "p4h", "p5a", "p5h", "p5w", "p6", "p6l", "slip", "disc", "sv", "fmax", "cn", "cns", "rho", "ga", "gb", "gc", "gd"]) bind(k, k);
 window.addEventListener("hashchange", () => { S = load(); render(); });
 render();
 </script>
