@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano Follow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="group">
+    <span class="brand">Piano Follow</span>
+    <label class="btn" title="PDF, MusicXML (.mxl/.musicxml) or MuseScore (.mscz)">
+      Open score
+      <input id="fileInput" type="file" accept=".pdf,.mxl,.musicxml,.xml,.mscz" hidden>
+    </label>
+    <select id="librarySelect" title="Previously imported scores"><option value="">Library…</option></select>
+  </div>
+
+  <div class="group">
+    <button id="listenBtn" class="btn primary" disabled>Listen</button>
+    <label class="btn" id="recordingBtn" title="Follow an audio recording instead of the microphone (for testing)">
+      Follow recording
+      <input id="audioInput" type="file" accept="audio/*" hidden>
+    </label>
+    <button id="restartBtn" class="btn" disabled title="Back to the first measure (Home)">From top</button>
+    <button id="lyricsBtn" class="btn" title="Show lyrics beside the score">Lyrics</button>
+  </div>
+
+  <div class="group">
+    <button id="zoomOut" class="btn small" title="Zoom out (-)">−</button>
+    <button id="zoomIn" class="btn small" title="Zoom in (+)">+</button>
+    <label class="ctl" title="Highlight colour"><input id="colorInput" type="color" value="#e5322d"></label>
+    <label class="ctl" title="Onset sensitivity. Raise it if notes are missed, lower it if it races ahead on noise.">
+      Sensitivity <input id="sensInput" type="range" min="0" max="100" value="55">
+    </label>
+    <label class="ctl" title="Show the note-detection meter"><input id="meterToggle" type="checkbox" checked> Meter</label>
+  </div>
+
+  <div id="status" class="status idle">Open a score to start</div>
+</header>
+
+<div id="split">
+<main id="scroller">
+  <div id="empty">
+    <div class="drop">
+      <h1>Drop sheet music here</h1>
+      <p>PDF, MusicXML (.mxl, .musicxml) or MuseScore (.mscz).</p>
+      <p class="hint">Then press <b>Listen</b> and play. The red box marks the measure coming up next.
+        It follows you as you play, stops when you stop, and jumps to wherever you start playing.
+        Click any measure to start from there.</p>
+      <p class="hint" id="serverHint"></p>
+    </div>
+  </div>
+  <div id="score"></div>
+</main>
+
+<section id="lyrics" aria-label="Lyrics">
+  <div class="lyr-bar">
+    <span id="lyrSource">No lyrics yet</span>
+    <span class="lyr-actions">
+      <button id="lyrFromScore" class="lbtn" hidden>From score</button>
+      <button id="lyrFind" class="lbtn">Find</button>
+      <button id="lyrPaste" class="lbtn">Paste</button>
+      <button id="lyrSync" class="lbtn" hidden title="Line the lyrics up with the score">Sync</button>
+    </span>
+  </div>
+
+  <form id="lyrFindForm" class="lyr-form" hidden>
+    <div class="row">
+      <input id="lyrTrack" placeholder="Song title" autocomplete="off">
+      <input id="lyrArtist" placeholder="Artist" autocomplete="off">
+      <button class="lbtn solid" type="submit">Search</button>
+      <button class="lbtn" type="button" data-close-form>Close</button>
+    </div>
+    <div id="lyrResults"></div>
+    <p class="fine">Lyrics come from LRCLIB, a free synced-lyrics database. Only the title and artist are sent.</p>
+  </form>
+
+  <div id="lyrPasteForm" class="lyr-form" hidden>
+    <textarea id="lyrPasteText" rows="8" placeholder="Paste lyrics, one line per line. Timed .lrc lyrics ([01:23.45] line) work too."></textarea>
+    <div class="row">
+      <button id="lyrPasteUse" class="lbtn solid" type="button">Use these lyrics</button>
+      <button class="lbtn" type="button" data-close-form>Close</button>
+    </div>
+  </div>
+
+  <div id="lyrSyncBar" class="lyr-form" hidden>
+    <p>Play, and press <b>Enter</b> as the outlined line starts. Or click the spot in the score where it starts.
+      Click a line to choose which one to set next. Lines in between follow the song's timing.</p>
+    <div class="row">
+      <button id="lyrSyncUndo" class="lbtn" type="button">Undo</button>
+      <button id="lyrSyncReset" class="lbtn" type="button">Clear sync</button>
+      <button id="lyrSyncDone" class="lbtn solid" type="button">Done</button>
+    </div>
+  </div>
+
+  <div id="lyrScroll"><div id="lyrLines"></div></div>
+</section>
+</div>
+
+<aside id="meter" hidden>
+  <canvas id="meterCanvas" width="264" height="96"></canvas>
+  <div class="legend"><span class="sw heard"></span>heard <span class="sw want"></span>expected next</div>
+</aside>
+
+<div id="toast" hidden></div>
+
+<script src="vendor/opensheetmusicdisplay.min.js"></script>
+<script src="store.js"></script>
+<script src="follow.js"></script>
+<script src="lyrics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
