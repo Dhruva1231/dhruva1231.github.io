@@ -395,8 +395,9 @@ function jumpToMeasure(mi) {
 }
 
 // ---------------------------------------------------------------- import
-const MAC_PDF_HELP = 'PDFs are turned into notes on your Mac: double-click start.command in the piano-follow folder '
-  + 'and open the PDF there. It saves a .mxl in piano-follow/library, which you can open here on any device.';
+const MAC_PDF_HELP = 'To open a PDF, start Piano Follow on your Mac (double-click start.command in the piano-follow '
+  + 'folder), then reload this page and open the PDF again. The website uses the Mac app to read the notes. '
+  + 'MusicXML (.mxl) files work without it.';
 
 async function importFile(file) {
   const ext = (file.name.split('.').pop() || '').toLowerCase();
@@ -516,8 +517,9 @@ function init() {
 
   Store.ready.then(has => {
     $('#serverHint').textContent = has
-      ? (Store.audiveris ? 'PDF import is ready.' : 'PDF import needs Audiveris installed (see README). MusicXML and .mscz work now.')
-      : 'Scores you open are kept in this browser, not uploaded. PDFs and .mscz files are converted on your Mac first.';
+      ? (Store.audiveris ? (Store.remote ? 'Connected to Piano Follow on your Mac: PDF import is ready.' : 'PDF import is ready.')
+        : 'PDF import needs Audiveris installed (see README). MusicXML and .mscz work now.')
+      : 'Scores you open are kept in this browser, not uploaded. For PDFs, start Piano Follow on your Mac and reload.';
   });
   refreshLibrary();
 

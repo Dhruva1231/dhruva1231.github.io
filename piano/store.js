@@ -48,24 +48,38 @@
     /** Find out whether the local server is behind this page. Resolves to true/false. */
     ready: null,
 
+    base: '',        // where the Mac app answers: '' (same site) or 'http://127.0.0.1:8770/'
+    remote: false,   // true when this is the website talking to the Mac app
+
     async probe() {
-      try {
-        const r = await fetch('api/status', { cache: 'no-store' });
-        if (!r.ok) throw new Error(r.status);
-        const s = await r.json();
-        this.hasServer = true;
-        this.audiveris = !!s.audiveris;
-        this.mscore = !!s.mscore;
-      } catch (e) {
-        this.hasServer = false;
+      const tries = [''];
+      // On the website, also look for the Mac app (it accepts requests from dhruvasharma.com only).
+      if (location.protocol === 'https:') tries.push('http://127.0.0.1:8770/');
+      for (const base of tries) {
+        try {
+          const ctl = new AbortController();
+          const timer = setTimeout(() => ctl.abort(), base ? 2500 : 4000);
+          const r = await fetch(base + 'api/status', { cache: 'no-store', signal: ctl.signal });
+          clearTimeout(timer);
+          if (!r.ok) continue;
+          const s = await r.json();
+          if (!s || typeof s.audiveris !== 'boolean') continue;
+          this.base = base;
+          this.remote = !!base;
+          this.hasServer = true;
+          this.audiveris = s.audiveris;
+          this.mscore = !!s.mscore;
+          return true;
+        } catch (e) { /* not there */ }
       }
-      return this.hasServer;
+      this.hasServer = false;
+      return false;
     },
 
     /** Keep a copy of a score. Returns {name, url?}. */
     async saveScore(file, buf) {
       if (this.hasServer) {
-        const r = await fetch('api/import?name=' + encodeURIComponent(file.name), { method: 'POST', body: file });
+        const r = await fetch(this.base + 'api/import?name=' + encodeURIComponent(file.name), { method: 'POST', body: file });
         const j = await r.json().catch(() => ({ error: 'Bad server response' }));
         if (!r.ok || j.error) throw new Error(j.error || r.statusText);
         return j;
@@ -83,7 +97,7 @@
     /** [{name, kind:'score'|'audio', ref}] */
     async list() {
       if (this.hasServer) {
-        const items = await (await fetch('api/library')).json();
+        const items = await (await fetch(this.base + 'api/library')).json();
         return items.map(it => ({ name: it.name, kind: it.kind, ref: it.url }));
       }
       const all = (await tx('scores', 'readonly', s => s.getAll())) || [];
@@ -99,7 +113,8 @@
         if (!it) throw new Error('Not in this browser any more');
         return { name, buf: it.data };
       }
-      const r = await fetch(ref);
+      const url = ref.startsWith('/') && this.base ? this.base + ref.slice(1) : ref;
+      const r = await fetch(url);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return { name: decodeURIComponent(ref.split('/').pop()), buf: await r.arrayBuffer() };
     },
@@ -112,29 +127,32 @@
 
     async loadLyrics(scoreName) {
       if (this.hasServer) {
-        return (await fetch('api/lyrics?score=' + encodeURIComponent(scoreName))).json();
+        return (await fetch(this.base + 'api/lyrics?score=' + encodeURIComponent(scoreName))).json();
       }
       return (await tx('lyrics', 'readonly', s => s.get(scoreName))) || null;
     },
 
     async saveLyrics(scoreName, doc) {
       if (this.hasServer) {
-        return fetch('api/lyrics?score=' + encodeURIComponent(scoreName), { method: 'POST', body: JSON.stringify(doc) });
+        return fetch(this.base + 'api/lyrics?score=' + encodeURIComponent(scoreName), { method: 'POST', body: JSON.stringify(doc) });
       }
       return tx('lyrics', 'readwrite', s => (doc ? s.put(doc, scoreName) : s.delete(scoreName)));
     },
 
     /** Search LRCLIB. Only the title and artist leave the page. */
-    async searchLyrics(track, artist) {
+    async searchLyrics(track, artist, freeText) {
       if (this.hasServer) {
-        const r = await fetch(`api/lyrics/search?track=${encodeURIComponent(track)}&artist=${encodeURIComponent(artist)}`);
+        const r = await fetch(this.base + `api/lyrics/search?track=${encodeURIComponent(track || '')}&artist=${encodeURIComponent(artist || '')}&q=${encodeURIComponent(freeText || '')}`);
         const items = await r.json();
         if (!r.ok || items.error) throw new Error(items.error || r.statusText);
         return items;
       }
       const q = new URLSearchParams();
-      q.set('track_name', track);
-      if (artist) q.set('artist_name', artist);
+      if (freeText) q.set('q', freeText);
+      else {
+        q.set('track_name', track);
+        if (artist) q.set('artist_name', artist);
+      }
       let data;
       try {
         const r = await fetch(LRCLIB + q.toString());
@@ -143,8 +161,8 @@
       } catch (e) {
         throw new Error('Lyrics search failed (are you online?): ' + (e.message || e));
       }
-      return data.slice(0, 20).filter(d => !d.instrumental).map(d => ({
-        id: d.id, track: d.trackName, artist: d.artistName, album: d.albumName,
+      return data.slice(0, 20).map(d => ({
+        instrumental: !!d.instrumental, id: d.id, track: d.trackName, artist: d.artistName, album: d.albumName,
         duration: d.duration, synced: d.syncedLyrics, plain: d.plainLyrics,
       }));
     },

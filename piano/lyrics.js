@@ -102,18 +102,46 @@ const L = {
   async onScoreLoaded() {
     const app = this.app;
     this.doc = null; this.current = -2; this.history = []; this.setSyncing(false);
+    this.instrumental = false;
+    const token = this.loadToken = (this.loadToken || 0) + 1;
     this.scoreLines = lyricsFromEvents(app.events);
     $('#lyrFromScore').hidden = !this.scoreLines;
     const meta = app.scoreMeta || {};
-    $('#lyrTrack').value = (meta.title || '').replace(/\s*\((hook|piano|arr\.?.*|.*version)\)\s*$/i, '').trim();
+    $('#lyrTrack').value = (meta.title || '').replace(/\s*\((hook|piano|arr\.?.*|.*version)\)\s*$/i, '').trim()
+      || window.PianoFollowMatch.guessSong(app.scoreName);
     $('#lyrArtist').value = meta.composer || '';
     $('#lyrResults').innerHTML = '';
     let saved = null;
     try { await window.PianoFollowStore.ready; saved = await window.PianoFollowStore.loadLyrics(app.scoreName); } catch (e) {}
+    if (token !== this.loadToken) return;
     if (saved && saved.lines && saved.lines.length) this.setDoc(saved, false);
     else if (this.scoreLines) this.useScoreLyrics(false);
-    else { this.render(); if (document.body.classList.contains('lyrics-on')) this.showForm('find'); }
+    else { this.render(); this.autoFind(token); }
     this.updateSourceLabel();
+  },
+
+  /** No lyrics yet: look the song up from the file name and title, and use the best match. */
+  async autoFind(token) {
+    const app = this.app, meta = app.scoreMeta || {};
+    const Match = window.PianoFollowMatch, Store = window.PianoFollowStore;
+    const q = Match.guessSong(app.scoreName, meta.title, meta.composer);
+    if (!q) return;
+    $('#lyrSource').textContent = 'Looking up lyrics…';
+    let items;
+    try { items = await Store.searchLyrics('', '', q); } catch (e) { this.updateSourceLabel(); return; }
+    if (token !== this.loadToken || this.doc) return;
+    const pick = Match.pickLyrics(items, q);
+    if (pick.best) {
+      const it = pick.best, lines = parseLyrics(it.synced || it.plain);
+      if (!lines.length) { this.updateSourceLabel(); return; }
+      this.setDoc({ source: { kind: 'lrclib', auto: true, id: it.id, track: it.track, artist: it.artist, duration: it.duration }, lines, anchors: {} });
+      if (!document.body.classList.contains('lyrics-on')) this.toggle(true);
+      app.toast(`Lyrics: ${it.track} · ${it.artist}. Wrong song? Press Find in the lyrics panel.`, 7000);
+    } else {
+      this.instrumental = pick.instrumental;
+      this.updateSourceLabel();
+      if (pick.instrumental && document.body.classList.contains('lyrics-on')) this.toggle(false);
+    }
   },
 
   useScoreLyrics(save = true) {
@@ -134,7 +162,7 @@ const L = {
 
   updateSourceLabel() {
     const d = this.doc, el = $('#lyrSource');
-    if (!d) { el.textContent = 'No lyrics yet'; return; }
+    if (!d) { el.textContent = this.instrumental ? 'Instrumental: no lyrics' : 'No lyrics yet'; return; }
     const n = Object.keys(d.anchors).length;
     const src = d.source.kind === 'score' ? 'From the score'
       : d.source.kind === 'lrclib' ? `${d.source.track || ''} · ${d.source.artist || ''}`
@@ -288,6 +316,7 @@ const L = {
       await window.PianoFollowStore.ready;
       items = await window.PianoFollowStore.searchLyrics(track, artist);
     } catch (e) { res.textContent = String(e.message || e); return; }
+    items = items.filter(it => !it.instrumental && (it.synced || it.plain));
     if (!items.length) { res.textContent = 'No lyrics found. Try a different spelling, leave the artist blank, or paste them.'; return; }
     items.sort((a, b) => (b.synced ? 1 : 0) - (a.synced ? 1 : 0));
     res.innerHTML = '';
