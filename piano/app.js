@@ -515,11 +515,19 @@ function init() {
     rt = setTimeout(relayout, 250);
   });
 
-  Store.ready.then(has => {
+  const showHint = () => {
+    const has = Store.hasServer;
     $('#serverHint').textContent = has
       ? (Store.audiveris ? (Store.remote ? 'Connected to Piano Follow on your Mac: PDF import is ready.' : 'PDF import is ready.')
         : 'PDF import needs Audiveris installed (see README). MusicXML and .mscz work now.')
       : 'Scores you open are kept in this browser, not uploaded. For PDFs, start Piano Follow on your Mac and reload.';
+  };
+  Store.ready.then(showHint);
+  // the website connected to the Mac app after the page loaded (e.g. once Chrome's permission was allowed)
+  window.addEventListener('pf-store-change', () => {
+    showHint();
+    refreshLibrary();
+    toast('Connected to Piano Follow on your Mac: PDFs and your Mac library work here now.');
   });
   refreshLibrary();
 

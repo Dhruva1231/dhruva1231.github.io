@@ -52,28 +52,42 @@
     remote: false,   // true when this is the website talking to the Mac app
 
     async probe() {
-      const tries = [''];
-      // On the website, also look for the Mac app (it accepts requests from dhruvasharma.com only).
-      if (location.protocol === 'https:') tries.push('http://127.0.0.1:8770/');
-      for (const base of tries) {
-        try {
-          const ctl = new AbortController();
-          const timer = setTimeout(() => ctl.abort(), base ? 2500 : 4000);
-          const r = await fetch(base + 'api/status', { cache: 'no-store', signal: ctl.signal });
-          clearTimeout(timer);
-          if (!r.ok) continue;
-          const s = await r.json();
-          if (!s || typeof s.audiveris !== 'boolean') continue;
-          this.base = base;
-          this.remote = !!base;
-          this.hasServer = true;
-          this.audiveris = s.audiveris;
-          this.mscore = !!s.mscore;
-          return true;
-        } catch (e) { /* not there */ }
-      }
+      if (await this.tryBase('', 4000)) return true;
       this.hasServer = false;
+      // On the website, also look for the Mac app (it accepts requests from dhruvasharma.com only). Chrome asks
+      // once whether this site may connect to apps on this device, and holds the request until you answer, so
+      // don't wait for it here: switch over whenever it connects.
+      if (location.protocol === 'https:') {
+        this.tryBase('http://127.0.0.1:8770/', 0).then(ok => {
+          if (ok) window.dispatchEvent(new Event('pf-store-change'));
+        });
+      }
       return false;
+    },
+
+    async tryBase(base, timeoutMs) {
+      try {
+        const opts = { cache: 'no-store' };
+        let timer = null;
+        if (timeoutMs) {
+          const ctl = new AbortController();
+          timer = setTimeout(() => ctl.abort(), timeoutMs);
+          opts.signal = ctl.signal;
+        }
+        const r = await fetch(base + 'api/status', opts);
+        clearTimeout(timer);
+        if (!r.ok) return false;
+        const s = await r.json();
+        if (!s || typeof s.audiveris !== 'boolean') return false;
+        this.base = base;
+        this.remote = !!base;
+        this.hasServer = true;
+        this.audiveris = s.audiveris;
+        this.mscore = !!s.mscore;
+        return true;
+      } catch (e) {
+        return false;
+      }
     },
 
     /** Keep a copy of a score. Returns {name, url?}. */
